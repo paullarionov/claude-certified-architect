@@ -122,6 +122,7 @@ Thanks to [Silvan Mühlemann](https://github.com/silvanm) and the team at mühle
 - Claude Code: Commands Cheatsheet https://claude-guides.com
 - Top 80 Claude Skills, Agents & GitHub Repos for AI — The Complete Guide https://x.com/paullarionov/status/2038254131849134220
 - Claude Certified Architect in Spanish — study guides for Foundations and Professional, an EN→ES glossary, and a free 163-question practice simulator (no signup) https://github.com/juanmartincoma-collab/claude-certified-architect-es
+- ClaudeArena offers free practice for both exams: timed mock exams, a diagnostic, and a page on where the exam guide and today's docs differ (no signup) https://claudearena.dev
 
 ## How to Contribute
 
