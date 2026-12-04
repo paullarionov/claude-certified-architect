@@ -29,6 +29,7 @@ This repository contains study materials for the **Claude Certified Architect â€
 - **Turkish guide**: [`guide_tr.md`](./guide_tr.md)
 - **French guide**: [`guide_fr.md`](./guide_fr.md)
 - **Portuguese (Brazil) guide**: [`guide_pt-br.md`](./guide_pt-br.md)
+- **German guide**: [`guide_de.md`](./guide_de.md)
 
 ## PDF Version
 
@@ -47,6 +48,7 @@ This repository contains study materials for the **Claude Certified Architect â€
 - **Turkish guide**: [`guide_tr.pdf`](./pdf/guide_tr.pdf)
 - **French guide**: [`guide_fr.pdf`](./pdf/guide_fr.pdf)
 - **Portuguese (Brazil) guide**: [`guide_pt-br.pdf`](./pdf/guide_pt-br.pdf)
+- **German guide**: [`guide_de.pdf`](./pdf/guide_de.pdf)
 
 ## EPUB Version
 
@@ -65,6 +67,7 @@ This repository contains study materials for the **Claude Certified Architect â€
 - **Turkish guide**: [`guide_tr.epub`](./epub/guide_tr.epub)
 - **French guide**: [`guide_fr.epub`](./epub/guide_fr.epub)
 - **Portuguese (Brazil) guide**: [`guide_pt-br.epub`](./epub/guide_pt-br.epub)
+- **German guide**: [`guide_de.epub`](./epub/guide_de.epub)
 
 ## Anki Deck (Practical Test)
 
