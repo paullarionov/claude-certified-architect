@@ -2,6 +2,8 @@
 
 This repository contains study materials for the **Claude Certified Architect — Foundations** certification.
 
+Maintained by **Paul Larionov**, Lead Engineer working on applied AI and agentic engineering with Claude Code and MCP. Questions, ideas or feedback: [connect on LinkedIn](https://www.linkedin.com/in/paullarionov/).
+
 ![alt text](image.png)
 
 ## Certificate Example
