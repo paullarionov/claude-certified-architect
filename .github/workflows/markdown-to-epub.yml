@@ -48,26 +48,4 @@ jobs:
       - name: Commit EPUBs back to repo
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          git config --global user.name "GitHub Actions"
-          git config --global user.email "actions@github.com"
-          git add epub/*.epub
-          if ! git diff --cached --quiet; then
-            git commit -m "Update guide EPUBs [skip ci]"
-            REMOTE="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-            BRANCH="${{ github.ref_name }}"
-            for attempt in 1 2 3 4 5; do
-              if git push "$REMOTE" "HEAD:${BRANCH}"; then
-                echo "Push succeeded on attempt $attempt"
-                exit 0
-              fi
-              echo "Push rejected on attempt $attempt; rebasing onto latest ${BRANCH}"
-              git fetch "$REMOTE" "${BRANCH}"
-              git rebase "FETCH_HEAD"
-              sleep $((attempt * 2))
-            done
-            echo "Push failed after retries" >&2
-            exit 1
-          else
-            echo "No changes in EPUBs, skipping commit."
-          fi
+        run: .github/scripts/commit-generated.sh "Update guide EPUBs [skip ci]" epub
