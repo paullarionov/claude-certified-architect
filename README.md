@@ -33,6 +33,7 @@ Maintained by **Paul Larionov**, Lead Engineer working on applied AI and agentic
 - **Portuguese (Brazil) guide**: [`guide_pt-br.md`](./guide_pt-br.md)
 - **Ukrainian guide**: [`guide_uk.md`](./guide_uk.md)
 - **German guide**: [`guide_de.md`](./guide_de.md)
+- **Hindi guide**: [`guide_hi.md`](./guide_hi.md)
 
 ## PDF Version
 
@@ -53,6 +54,7 @@ Maintained by **Paul Larionov**, Lead Engineer working on applied AI and agentic
 - **Portuguese (Brazil) guide**: [`guide_pt-br.pdf`](./pdf/guide_pt-br.pdf)
 - **Ukrainian guide**: [`guide_uk.pdf`](./pdf/guide_uk.pdf)
 - **German guide**: [`guide_de.pdf`](./pdf/guide_de.pdf)
+- **Hindi guide**: [`guide_hi.pdf`](./pdf/guide_hi.pdf)
 
 ## EPUB Version
 
@@ -73,6 +75,7 @@ Maintained by **Paul Larionov**, Lead Engineer working on applied AI and agentic
 - **Portuguese (Brazil) guide**: [`guide_pt-br.epub`](./epub/guide_pt-br.epub)
 - **Ukrainian guide**: [`guide_uk.epub`](./epub/guide_uk.epub)
 - **German guide**: [`guide_de.epub`](./epub/guide_de.epub)
+- **Hindi guide**: [`guide_hi.epub`](./epub/guide_hi.epub)
 
 ## Anki Deck (Practical Test)
 
