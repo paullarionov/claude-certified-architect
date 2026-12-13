@@ -1,0 +1,51 @@
+# Claude certification exams
+
+Anthropic's Claude certification program has five exams on three tracks. Each exam below has its own page with the official format, the domain weights, a map from every exam objective to practice questions, and links to free Anthropic Academy courses.
+
+| Exam | Track and level | Who it is for | Fee | Practice |
+|---|---|---|---:|---:|
+| [CCAO-F](ccao-f/README.md) · Associate – Foundations | Associate · Foundations | Knowledge workers using Claude in day-to-day work | $99 | [50 questions](ccao-f/practice.en.md) |
+| [CCDV-F](ccdv-f/README.md) · Developer – Foundations | Developer · Foundations | Developers building on the Claude API, Agent SDK and Claude Code | $125 | [50 questions](ccdv-f/practice.en.md) |
+| [CCDV-P](ccdv-p/README.md) · Developer – Professional | Developer · Professional | Engineers running Claude systems in production | $175 | [50 questions](ccdv-p/practice.en.md) |
+| [CCAR-F](ccar-f/README.md) · Architect – Foundations | Architect · Foundations | Solution architects designing Claude applications | $125 | [60 questions](ccar-f/practice.en.md) |
+| [CCAR-P](ccar-p/README.md) · Architect – Professional | Architect · Professional | Technical leads who own Claude solutions end to end | $175 | [50 questions](ccar-p/practice.en.md) |
+
+All five are proctored, last 120 minutes, pass at a scaled 720 out of 1,000 and stay valid for 12 months. Fees and formats come from the official exam guides as of December 2026; check the guide linked on each exam page before booking.
+
+## Which exam to take
+
+- **You use Claude for writing, analysis, planning or operations, not code:** start with CCAO-F.
+- **You write code that calls Claude:** CCDV-F. Move on to CCDV-P once you run Claude systems for real users or supervise coding agents.
+- **You design systems around Claude for a team or a client:** CCAR-F. Move on to CCAR-P once you own a Claude solution from design through governance.
+
+No exam requires another. The Professional guides recommend the matching Foundations exam as preparation.
+
+The [study guide](../README.md#study-guide) at the root of this repository was written for CCAR-F and is available in 18 languages. The other exams have practice questions only so far.
+
+## About the practice questions
+
+The 260 questions in this folder are original: written for this repository from Anthropic's public documentation, not taken from any real exam. The official sample questions in each guide informed the format only.
+
+- One best answer per question. Each option has an explanation, and each question links the documentation section it is based on.
+- Questions per domain follow the blueprint weights, rounded to whole questions. Each correct letter (A–D) is used about equally.
+- Status `ai-checked` means AI review only; a human review is still to come. Questions marked `volatile` depend on prices, limits or model support that change, so check their sources.
+- CCAR-F and CCDV-P blueprints are dated November 2026 only; their `version` field uses `2026-11-01`. The other three are dated December 7, 2026.
+
+## Files
+
+```
+exams/
+  questions.schema.json        format of every question bank
+  <exam>/README.md             exam overview and objective map
+  <exam>/questions.en.json     the question bank (source of truth)
+  <exam>/practice.en.md        readable version, generated from the JSON
+```
+
+After editing a bank, run:
+
+```bash
+python3 utils/validate_questions.py          # format, sources, balance (add --urls to check every link)
+python3 utils/build_exam_pages.py            # regenerate practice.<lang>.md
+```
+
+CI runs both on every pull request and fails if a practice page is out of date.

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Validate questions/<exam>.<lang>.json files (format: questions/schema.json).
+"""Validate exams/<exam>/questions.<lang>.json files (format: exams/questions.schema.json).
 
 Errors fail the run; warnings point at things a reviewer should look at.
-Usage: python3 utils/validate_questions.py [--urls] [files...]   (default: questions/*.json)
+Usage: python3 utils/validate_questions.py [--urls] [files...]   (default: exams/*/questions.*.json)
   --urls  also requests every source URL once and requires HTTP 200 (needs network)
 """
 import json
@@ -43,7 +43,7 @@ def is_date(s):
         return False
 
 
-def check(data, name):
+def check(data, path):
     errors, warnings = [], []
     err, warn = errors.append, warnings.append
 
@@ -52,8 +52,10 @@ def check(data, name):
     exam = data.get("exam", "")
     if not re.fullmatch(r"[a-z]{4}-[fp]", exam):
         err(f"bad exam code {exam!r}")
-    if name.split(".")[0] != exam:
-        err(f"file name must start with the exam code {exam!r}")
+    if path.parent.name != exam or not re.fullmatch(r"questions\.[a-z]{2}(-[a-z]{2})?\.json", path.name):
+        err(f"file must be exams/{exam}/questions.<lang>.json")
+    elif path.name != f"questions.{data.get('lang')}.json":
+        err("file name language must match lang")
     if not data.get("title") or not re.fullmatch(r"[a-z]{2}(-[a-z]{2})?", str(data.get("lang", ""))):
         err("title and lang are required")
 
@@ -144,7 +146,7 @@ def dead_urls(urls):
 def main(argv):
     check_urls = "--urls" in argv
     files = [a for a in argv if a != "--urls"] or sorted(
-        str(p) for p in Path("questions").glob("*.json") if p.name != "schema.json")
+        str(p) for p in Path("exams").glob("*/questions.*.json"))
     if not files:
         print("no question files found")
         return 1
@@ -156,7 +158,7 @@ def main(argv):
             print(f"{f}: cannot read: {e}")
             failed = True
             continue
-        errors, warnings = check(data, Path(f).name)
+        errors, warnings = check(data, Path(f))
         urls |= {s.get("url", "") for q in data.get("questions", []) for s in q.get("sources") or []}
         print(f"{f}: {len(data.get('questions', []))} questions, {len(errors)} errors, {len(warnings)} warnings")
         for e in errors:
