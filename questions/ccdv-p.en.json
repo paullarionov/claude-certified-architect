@@ -1,0 +1,1055 @@
+{
+  "exam": "CCDV-P",
+  "exam_name": "Claude Certified Developer – Professional",
+  "language": "en",
+  "status": "ai-checked",
+  "verified_on": "2026-12-13",
+  "guide": {
+    "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794947325/Claude_Certified_Developer-Professional_Exam_Guide.pdf",
+    "version": "1.0 (effective November 2026)"
+  },
+  "questions": [
+    {
+      "id": "ccdv-p-d1-01",
+      "domain": 1,
+      "domain_name": "Advanced Agent Architecture and Orchestration",
+      "task_statement": "Multi-Agent Orchestration",
+      "scenario": "A coordinator agent built on the Agent SDK delegates failure analysis to a custom log-analyzer subagent. Earlier in the conversation the user pasted a 300-line stack trace, and the coordinator then asked the subagent to find the root cause. The subagent consistently replies that no error details were provided, even though its tools and system prompt are correct.",
+      "question": "What should you change to fix the delegation?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Raise the subagent's maxTurns so it has enough turns to discover the error details on its own.",
+          "explanation": "maxTurns only bounds how long the subagent runs. It cannot surface content that lives only in the parent's conversation, so more turns would not change the outcome."
+        },
+        {
+          "letter": "B",
+          "text": "Put the stack trace and the relevant file paths directly into the prompt string the coordinator passes through the Agent tool.",
+          "explanation": "A non-fork subagent starts with a fresh context. The Agent tool's prompt string is the only content passed from parent to subagent, and the parent's conversation history and tool results are not inherited."
+        },
+        {
+          "letter": "C",
+          "text": "Copy the coordinator's system prompt into the subagent definition so both agents share the same instructions.",
+          "explanation": "A subagent does not receive the parent's system prompt, but copying it would not help here. The missing information is conversation content (the pasted trace), not instructions."
+        },
+        {
+          "letter": "D",
+          "text": "Resume the subagent by its agentId so it continues from its earlier work.",
+          "explanation": "Resuming restores the subagent's own prior transcript. That transcript never contained the stack trace, so the subagent would still have nothing to analyze."
+        }
+      ],
+      "answer": "B",
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/agent-sdk/subagents",
+          "section": "Benefits of using subagents (context isolation) and What subagents inherit"
+        }
+      ],
+      "volatile": false
+    },
+    {
+      "id": "ccdv-p-d1-02",
+      "domain": 1,
+      "domain_name": "Advanced Agent Architecture and Orchestration",
+      "task_statement": "Durable Execution and State Management",
+      "scenario": "A nightly Agent SDK job runs in Kubernetes pods. When a pod is evicted mid-run, the replacement pod starts on a different node and calls query() with the captured session ID and resume set. The call cannot find the session, so the agent restarts the task from scratch and repeats hours of analysis.",
+      "question": "Which change makes the job resumable across pod restarts?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Set continue to true on the replacement pod so the SDK picks up the most recent session automatically.",
+          "explanation": "Continue finds the most recent session in the current directory on the local machine. A fresh pod has no local session files, so there is nothing to continue."
+        },
+        {
+          "letter": "B",
+          "text": "Start the replacement run with fork_session so the new pod gets a copy of the original history.",
+          "explanation": "Forking copies the history of an existing session that the SDK can already load. It does not move session files between hosts, so it fails for the same reason resume does."
+        },
+        {
+          "letter": "C",
+          "text": "Enable file checkpointing so the agent can restore its progress on the new pod.",
+          "explanation": "Sessions persist the conversation, not the filesystem. File checkpointing snapshots and reverts file changes and does not carry the conversation history to another host."
+        },
+        {
+          "letter": "D",
+          "text": "Attach a session store adapter so transcripts are mirrored to shared storage, and resume from a working directory that matches the original run.",
+          "explanation": "Session files are local to the machine that created them. A SessionStore adapter mirrors transcripts to your own backend so another host can resume, and the store lookup key derives from the working directory."
+        }
+      ],
+      "answer": "D",
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/agent-sdk/sessions",
+          "section": "Resume across hosts"
+        },
+        {
+          "url": "https://code.claude.com/docs/en/agent-sdk/sessions",
+          "section": "Choose an approach (Continue, resume, and fork)"
+        }
+      ],
+      "volatile": false
+    },
+    {
+      "id": "ccdv-p-d1-03",
+      "domain": 1,
+      "domain_name": "Advanced Agent Architecture and Orchestration",
+      "task_statement": "Architecture Selection at Scale",
+      "scenario": "A ticket-triage system runs as a fully autonomous agent loop. Thirty days of production data show 92% of runs follow the same four steps (classify, look up the account, draft a reply, validate), while the remaining 8% wander through many tool calls and account for most of the p95 cost and the majority of quality complaints. The team must choose the next architecture step.",
+      "question": "Which evolution is best supported by this data?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Add a routing step: send recognized ticket categories to a fixed workflow and keep the agent loop only for requests that fit no known category, checking the split with evals.",
+          "explanation": "Workflows give predictability and consistency for well-defined tasks, and routing works well when distinct categories are better handled separately. Agents stay for the open-ended residual where flexibility is needed."
+        },
+        {
+          "letter": "B",
+          "text": "Replace the agent with an orchestrator-workers design that spawns more subagents per ticket.",
+          "explanation": "Orchestrator-workers suits tasks whose subtasks cannot be predicted in advance. The data shows the opposite for 92% of runs, and extra subagents would add cost and latency."
+        },
+        {
+          "letter": "C",
+          "text": "Adopt a full agent framework to manage the loop, since the wandering runs show the hand-written loop is the problem.",
+          "explanation": "Frameworks can add abstraction layers that obscure the underlying prompts, and the guidance is to start with direct API calls. The problem here is the pattern choice, not the loop implementation."
+        },
+        {
+          "letter": "D",
+          "text": "Keep the fully agentic design and upgrade to a larger model so fewer runs wander.",
+          "explanation": "Agentic systems trade cost and latency for task performance, and complexity should only grow when it demonstrably improves outcomes. A bigger model raises cost on the predictable majority too."
+        }
+      ],
+      "answer": "A",
+      "sources": [
+        {
+          "url": "https://www.anthropic.com/engineering/building-effective-agents",
+          "section": "Workflows vs. agents; Routing; Start simple; Frameworks"
+        }
+      ],
+      "volatile": false
+    },
+    {
+      "id": "ccdv-p-d1-04",
+      "domain": 1,
+      "domain_name": "Advanced Agent Architecture and Orchestration",
+      "task_statement": "Context and Memory Architecture",
+      "scenario": "A platform agent aggregates six MCP servers and exposes about 140 tools. Tool definitions alone occupy roughly 60k tokens of every request, and traces show a growing rate of wrong-tool selections as new servers are added. Most conversations use fewer than five distinct tools.",
+      "question": "Which change most directly addresses both the context cost and the selection errors?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Enable context editing with clear_tool_uses so old tool activity is cleared as the context grows.",
+          "explanation": "Context editing clears older tool results and inputs from the conversation history. It does not remove the tool definitions that make up the fixed 60k-token cost and it does not improve tool choice."
+        },
+        {
+          "letter": "B",
+          "text": "Move to a larger model, since it will choose correctly among 140 tools.",
+          "explanation": "Selection accuracy degrades as the available catalog exceeds roughly 30 to 50 tools. The fix documented for this is loading a focused subset on demand, not relying on model size."
+        },
+        {
+          "letter": "C",
+          "text": "Add the tool search tool, set defer_loading to true on rarely used tools, and keep the three to five most frequently used tools non-deferred.",
+          "explanation": "Tool search loads only the tools Claude discovers by search, which removes most definition tokens and keeps selection accuracy high across large catalogs. Keeping a few frequent tools non-deferred avoids needless searches."
+        },
+        {
+          "letter": "D",
+          "text": "Shorten every tool description to the minimum to cut the definition tokens.",
+          "explanation": "Tool names, descriptions and argument descriptions are what the model and the search tool match on. Stripping them would hurt both selection and discoverability."
+        }
+      ],
+      "answer": "C",
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool",
+          "section": "How tool search works; Deferred tool loading; When to use tool search"
+        }
+      ],
+      "volatile": false
+    },
+    {
+      "id": "ccdv-p-d2-01",
+      "domain": 2,
+      "domain_name": "Production Integration, Reliability, and Knowledge Grounding",
+      "task_statement": "Reliability Engineering for Claude Services",
+      "scenario": "A service calls Claude through Amazon Bedrock with an Anthropic SDK. Its resilience wrapper retries RateLimitError and OverloadedError with backoff. After enabling a newer model, users report empty or half-finished answers, yet the wrapper's error counters stay at zero. Traces show HTTP 200 responses with stop_reason set to refusal. The team wants refused requests retried on another model without hand-written plumbing.",
+      "question": "What is the best next step?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Set the fallbacks parameter to default on each request so the API retries refused requests itself.",
+          "explanation": "Server-side fallback is a beta feature on the Claude API and Claude Models on Google Cloud (Anthropic managed). On other platforms you must use the client-side middleware instead, so this relies on a feature the platform does not offer."
+        },
+        {
+          "letter": "B",
+          "text": "Treat stop_reason refusal as a transient error and retry the same request on the same model with exponential backoff.",
+          "explanation": "Refusals come from safety classifiers, not from load. Retrying the same request on the same model repeats the decline and, in some categories, is billed."
+        },
+        {
+          "letter": "C",
+          "text": "Configure the SDK's refusal-fallback middleware with a fallback model list, because it works on any platform, while keeping the existing backoff only for rate-limit and overload errors.",
+          "explanation": "A refusal is a normal HTTP 200 response, not an exception, so the retry wrapper never sees it. Server-side fallback is only in beta on the Claude API and Google Cloud (Anthropic managed), while the SDK middleware retries refusals on any platform."
+        },
+        {
+          "letter": "D",
+          "text": "Raise max_tokens and widen the backoff window so more responses eventually complete.",
+          "explanation": "max_tokens governs truncation, which is a different stop reason. A refused response has not been cut off by length, so a bigger output budget changes nothing."
+        }
+      ],
+      "answer": "C",
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback",
+          "section": "Picking a fallback approach"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback",
+          "section": "Server-side fallback"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback",
+          "section": "What a refusal looks like"
+        }
+      ],
+      "volatile": true
+    },
+    {
+      "id": "ccdv-p-d2-02",
+      "domain": 2,
+      "domain_name": "Production Integration, Reliability, and Knowledge Grounding",
+      "task_statement": "Scale and Throughput Management",
+      "scenario": "A contract-review service answers many user questions against the same 45k-token policy document sent with every request. Under load it returns 429 errors. The error messages name the input-tokens-per-minute limit, while request volume sits at about a quarter of the RPM limit and output tokens are far below the OTPM limit. Answers are shown to users in real time.",
+      "question": "Which change most effectively removes the binding constraint?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Cache the shared policy-document prefix with prompt caching, because tokens read from the cache do not count toward the ITPM limit.",
+          "explanation": "The binding limit is ITPM. Only uncached input tokens and cache writes count toward it, so cache reads of the repeated document raise effective throughput."
+        },
+        {
+          "letter": "B",
+          "text": "Move the traffic to the Message Batches API to get around per-minute limits.",
+          "explanation": "Batches are meant for work that does not need immediate responses, and results can take up to 24 hours. These answers are shown to users in real time."
+        },
+        {
+          "letter": "C",
+          "text": "Add a queue that spreads requests out to stay under the RPM limit.",
+          "explanation": "RPM is not the binding constraint here, at about a quarter of its limit. Throttling requests would add latency without reducing the tokens counted against ITPM."
+        },
+        {
+          "letter": "D",
+          "text": "Lower max_tokens so each request consumes less of the rate limit.",
+          "explanation": "OTPM is evaluated on tokens actually generated and max_tokens does not factor into it. Output is also not the limit that is being hit."
+        }
+      ],
+      "answer": "A",
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/api/rate-limits",
+          "section": "Cache-aware ITPM"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+          "section": "Batch limitations"
+        }
+      ],
+      "volatile": false
+    },
+    {
+      "id": "ccdv-p-d2-03",
+      "domain": 2,
+      "domain_name": "Production Integration, Reliability, and Knowledge Grounding",
+      "task_statement": "Production MCP and Change Management",
+      "scenario": "A team deploys a remote MCP server that wraps an internal billing API. To avoid a second OAuth flow, the server accepts any valid access token from the company identity provider and forwards it unchanged to the billing API. A penetration test shows that a token minted for an unrelated internal app can call the MCP tools and reach billing data.",
+      "question": "Which change fixes the underlying authentication flaw?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Shorten the lifetime of the tokens the identity provider issues.",
+          "explanation": "A shorter lifetime narrows the window of misuse but does not stop tokens issued for other services from being accepted and forwarded."
+        },
+        {
+          "letter": "B",
+          "text": "Restrict the server to the corporate network with an IP allowlist.",
+          "explanation": "Network location is not token validation. A token issued for another internal app would still be accepted from inside the allowed network."
+        },
+        {
+          "letter": "C",
+          "text": "Log the audience of every accepted token and review the logs weekly.",
+          "explanation": "Logging detects misuse after the fact but leaves the confused deputy path open. The control must reject tokens with the wrong audience at the server."
+        },
+        {
+          "letter": "D",
+          "text": "Validate that each incoming token was issued for the MCP server itself (audience validation), reject all others, and use a separate credential for calls to the billing API instead of forwarding the client's token.",
+          "explanation": "Token passthrough is an anti-pattern that the MCP authorization specification explicitly forbids. MCP servers must not accept tokens that were not explicitly issued for them."
+        }
+      ],
+      "answer": "D",
+      "sources": [
+        {
+          "url": "https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices",
+          "section": "Token Passthrough (Risks and Mitigation)"
+        }
+      ],
+      "volatile": false
+    },
+    {
+      "id": "ccdv-p-d2-04",
+      "domain": 2,
+      "domain_name": "Production Integration, Reliability, and Knowledge Grounding",
+      "task_statement": "Retrieval and Knowledge Grounding at Scale",
+      "scenario": "A support assistant retrieves the top 20 chunks with embeddings only. Error analysis shows that natural-language questions are answered well, but queries containing an exact identifier such as an error code like TS-999 often return articles about error codes in general. The correct article is not in the 20 retrieved chunks, and the answers built from them are confidently wrong.",
+      "question": "At which stage is the failure and what change fixes it?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Generation: add a stronger instruction telling the model to answer only from the retrieved text.",
+          "explanation": "The correct article never reaches the model, so a stricter generation prompt cannot supply it. It may reduce invented answers but does not fix retrieval."
+        },
+        {
+          "letter": "B",
+          "text": "Retrieval: add lexical BM25 search alongside the embeddings and combine the results, so exact identifier matches are retrieved.",
+          "explanation": "Embeddings can miss exact matches, while BM25 uses lexical matching and is effective for unique identifiers and technical terms. Combining both outperforms embeddings alone."
+        },
+        {
+          "letter": "C",
+          "text": "Retrieval: add a reranker over the same 20 chunks so the best one rises to the top.",
+          "explanation": "Reranking reorders candidates that were already retrieved. When the right chunk is absent from the candidate set, there is nothing to promote."
+        },
+        {
+          "letter": "D",
+          "text": "Generation: move to a larger model that can infer the correct article from context.",
+          "explanation": "A larger model cannot read a document it was never given. The defect is in the retrieval stage, so it is diagnosed and fixed there."
+        }
+      ],
+      "answer": "B",
+      "sources": [
+        {
+          "url": "https://www.anthropic.com/news/contextual-retrieval",
+          "section": "A primer on RAG (BM25 and embeddings); Further boosting performance with Reranking"
+        }
+      ],
+      "volatile": false
+    },
+    {
+      "id": "ccdv-p-d3-01",
+      "domain": 3,
+      "domain_name": "Observability and Production Monitoring",
+      "task_statement": "Telemetry and Instrumentation",
+      "scenario": "A healthcare company runs Agent SDK agents under a zero-data-retention agreement and may not store PHI in any observability backend. On-call needs to find slow tool calls, per-tool failure rates and token cost per task, and to follow one delegated run end to end.",
+      "question": "Which telemetry setup meets both the debuggability and privacy requirements?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Set OTEL_LOG_RAW_API_BODIES to write full request and response bodies to local disk and purge them after seven days.",
+          "explanation": "Raw bodies can contain the whole conversation history. Writing PHI to disk, even briefly, conflicts with the zero-retention constraint."
+        },
+        {
+          "letter": "B",
+          "text": "Set OTEL_LOG_USER_PROMPTS and OTEL_LOG_TOOL_CONTENT, then redact PHI in the collector.",
+          "explanation": "Prompt and tool content would leave the agent process before the redaction step and depends on the redactor catching everything. The structural data already answers the on-call questions."
+        },
+        {
+          "letter": "C",
+          "text": "Disable telemetry and rely on application logs written from inside the agent's tools.",
+          "explanation": "This drops the spans and token metrics that show agent loop timing and cost, and it still leaves the team writing its own content logs."
+        },
+        {
+          "letter": "D",
+          "text": "Enable OpenTelemetry traces, metrics and log events with the default settings, leave the content-capture variables unset, and correlate runs through spans and the session.id attribute.",
+          "explanation": "By default telemetry is structural: durations, model names, tool names and token counts are recorded, while prompt and tool content is not. Content capture is opt-in through separate variables, so leaving them unset keeps PHI out."
+        }
+      ],
+      "answer": "D",
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/agent-sdk/observability",
+          "section": "Control sensitive data in exports"
+        },
+        {
+          "url": "https://code.claude.com/docs/en/agent-sdk/observability",
+          "section": "Read agent traces"
+        }
+      ],
+      "volatile": false
+    },
+    {
+      "id": "ccdv-p-d3-02",
+      "domain": 3,
+      "domain_name": "Observability and Production Monitoring",
+      "task_statement": "Production Monitoring and Alerting",
+      "scenario": "An extraction service is pinned to a dateless Claude model ID, and nothing was deployed this week. Even so, the tool-call success rate SLI dropped about six points on Tuesday, and the share of responses with a refusal stop reason moved. A colleague argues that a pinned model ID means behavior cannot change, so the alert must be wrong.",
+      "question": "What is the most defensible response?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Conclude that the SLI is wrong, since a pinned model ID guarantees identical behavior, and look only at application code.",
+          "explanation": "The pinned-ID guarantee covers the model weights. The documentation states that infrastructure updates can change observable behavior even when the ID and weights have not changed."
+        },
+        {
+          "letter": "B",
+          "text": "Treat it as possible serving-infrastructure drift: replay a fixed golden set through the same pinned ID, compare it with the stored baseline, and keep SLI alerts on live traffic.",
+          "explanation": "The weights for a given model ID are fixed, but infrastructure such as the request router, safety classifiers and sampling logic can change and cause minor behavior differences. Replaying a golden set against a baseline confirms the shift."
+        },
+        {
+          "letter": "C",
+          "text": "Assume the weights were silently swapped and ask for a rollback to the previous snapshot.",
+          "explanation": "Anthropic does not update the weights or configuration of an existing model ID. A rollback target does not exist, and the unexpected difference is more likely from infrastructure."
+        },
+        {
+          "letter": "D",
+          "text": "Raise the alert threshold so natural variation stops paging the team.",
+          "explanation": "Widening the threshold hides a measured regression instead of diagnosing it. Drift detection is the purpose of the SLI."
+        }
+      ],
+      "answer": "B",
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions",
+          "section": "Model weights versus serving infrastructure"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions",
+          "section": "Dateless IDs are pinned snapshots"
+        }
+      ],
+      "volatile": false
+    },
+    {
+      "id": "ccdv-p-d3-03",
+      "domain": 3,
+      "domain_name": "Observability and Production Monitoring",
+      "task_statement": "Trace Analysis at Scale",
+      "scenario": "A support agent emits about two million traces a day. After a release, p95 token usage per task rose, but reading a dozen random traces shows nothing wrong, because each looks like a plausible run. The team has tagged runs with the agent version through OpenTelemetry resource attributes and records tool names, token counts and latency on spans.",
+      "question": "Which approach best surfaces the systemic cause?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Aggregate span attributes (tool calls per task, tokens per interaction, error rates) by version and other tags, compare the high-cost cohort with the baseline, then read traces sampled from the over-represented cohort.",
+          "explanation": "Systemic issues show up in aggregate cohort differences rather than in individual traces. Version tags on resource attributes let you split the data, and structural span attributes can be monitored without reading conversation contents."
+        },
+        {
+          "letter": "B",
+          "text": "Read more random traces until a pattern emerges.",
+          "explanation": "Random reading scales poorly against millions of traces and tends to miss rare failure cohorts. It is useful for building intuition after aggregation has told you where to look."
+        },
+        {
+          "letter": "C",
+          "text": "Turn on raw API body capture for all traffic and search the conversation text for the failure.",
+          "explanation": "This stores full conversation contents at huge volume and raises privacy exposure, while the structural attributes already contain the signal you need."
+        },
+        {
+          "letter": "D",
+          "text": "Sample 1% of traces uniformly at the start of each trace and discard the rest.",
+          "explanation": "Uniform head sampling keeps few of the rare high-cost runs, so the failing cohort is nearly invisible. Tail or outlier-aware sampling keeps them for comparison."
+        }
+      ],
+      "answer": "A",
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/agent-sdk/observability",
+          "section": "Tag telemetry from your agent"
+        },
+        {
+          "url": "https://code.claude.com/docs/en/agent-sdk/observability",
+          "section": "Read agent traces"
+        },
+        {
+          "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+          "section": "Production reliability and engineering challenges"
+        }
+      ],
+      "volatile": false
+    },
+    {
+      "id": "ccdv-p-d4-01",
+      "domain": 4,
+      "domain_name": "Advanced Debugging and Incident Response",
+      "task_statement": "Complex Failure Diagnosis",
+      "scenario": "A multi-step research agent started ending runs with short, unfinished answers after a prompt change that asked the model to write its full step-by-step reasoning verbatim into a scratchpad field of every tool input. Traces show HTTP 200 on every call, tools returning correct data, and healthy retrieval. In the failing turns the response has stop_reason set to refusal with a stop category of reasoning_extraction.",
+      "question": "Which change addresses the root cause?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Retry each refused request with exponential backoff, since refusals are usually transient.",
+          "explanation": "The refusal is deterministic for this prompt pattern, not a load problem. Retrying repeats the decline, and requests in this category are billed even before any output."
+        },
+        {
+          "letter": "B",
+          "text": "Route refused requests to a fallback model.",
+          "explanation": "This category has no recommended fallback model, and the guidance is to change the prompt rather than retry the request."
+        },
+        {
+          "letter": "C",
+          "text": "Remove the verbatim-reasoning scratchpad from the prompt and tool schema, and use adaptive thinking with summarized display to get a reasoning summary in thinking blocks.",
+          "explanation": "This category is triggered by prompts that ask the model to reproduce its internal reasoning in the output text, including fields in tool inputs. The documented fix is to change the prompt and read reasoning from thinking blocks."
+        },
+        {
+          "letter": "D",
+          "text": "Raise max_tokens and add error handling for tool failures in the harness.",
+          "explanation": "Neither truncation nor tool errors are involved: the tools succeeded and the stop reason is a refusal, so the origin is the model-side classifier reacting to the prompt."
+        }
+      ],
+      "answer": "C",
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback",
+          "section": "Keep reasoning in thinking blocks"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback",
+          "section": "What a refusal looks like"
+        }
+      ],
+      "volatile": true
+    },
+    {
+      "id": "ccdv-p-d4-02",
+      "domain": 4,
+      "domain_name": "Advanced Debugging and Incident Response",
+      "task_statement": "Incident Response and Learning Loops",
+      "scenario": "A routing change sent a share of production requests to a misconfigured backend, and output quality dropped for eight days. The offline regression suite stayed green throughout, and the team found the problem only after customers complained. The change is now rolled back and the incident is in the postmortem.",
+      "question": "Which follow-up actions best turn this incident into lasting protection?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Build regression evals that separate working from broken behavior using the incident's cases, run quality evaluations continuously against live production traffic, and add alerting that connects feedback spikes to recent changes.",
+          "explanation": "The documented lessons from a comparable incident were more sensitive evaluations that distinguish working from broken implementations, continuous quality evaluation on true production systems, and a clear way to connect negative reports to recent changes."
+        },
+        {
+          "letter": "B",
+          "text": "Enlarge the existing offline suite with more of the same cases and raise the average-score pass threshold.",
+          "explanation": "The existing evaluations did not capture the degradation, and more noisy average-score checks of the same kind will not either. Averages can hide a shift that affects a share of traffic."
+        },
+        {
+          "letter": "C",
+          "text": "Close the incident after the rollback, since the green suite shows existing coverage was adequate.",
+          "explanation": "A green suite during a customer-visible regression is the coverage gap, not evidence of adequacy. Rollback mitigates but does not learn."
+        },
+        {
+          "letter": "D",
+          "text": "Require engineers to read all production conversations after each deploy.",
+          "explanation": "This does not scale, and privacy controls usually limit how and when engineers may access user interactions. Monitoring should rely on structural signals and sampled, consented data."
+        }
+      ],
+      "answer": "A",
+      "sources": [
+        {
+          "url": "https://www.anthropic.com/engineering/a-postmortem-of-three-recent-issues",
+          "section": "Why detection was difficult; What we're changing"
+        }
+      ],
+      "volatile": false
+    },
+    {
+      "id": "ccdv-p-d5-01",
+      "domain": 5,
+      "domain_name": "Evaluation Engineering and Quality Assurance",
+      "task_statement": "Evaluation System Design",
+      "scenario": "A team gates prompt releases on a 400-task suite that has scored 100% on each of the last six candidates. Meanwhile support tickets show regressions on long multi-step refund flows that the suite does not contain. Leadership asks whether the gate is still working.",
+      "question": "What is the best action?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Lower the pass threshold so small differences between candidates show up as failures.",
+          "explanation": "At 100% pass the issue is not the threshold. The tasks cannot discriminate and do not cover the failing flows, so a different threshold would still miss the regressions."
+        },
+        {
+          "letter": "B",
+          "text": "Double the number of samples per task to increase statistical power.",
+          "explanation": "More trials of tasks that every candidate already passes add cost without adding coverage or discrimination."
+        },
+        {
+          "letter": "C",
+          "text": "Replace the suite with a user-satisfaction survey, since the offline suite has stopped being informative.",
+          "explanation": "Surveys are sparse and slow, and they complement rather than replace automated evals. The suite still protects against backsliding on tasks it covers."
+        },
+        {
+          "letter": "D",
+          "text": "Treat the capability tasks as saturated: keep them as a regression guard, and add new harder tasks drawn from recent production failures and the uncovered long-flow behaviors.",
+          "explanation": "An eval at 100% tracks regressions but gives no signal for improvement, and saturated capability evals can graduate into the regression suite. New tasks from real failures restore coverage of what the suite misses."
+        }
+      ],
+      "answer": "D",
+      "sources": [
+        {
+          "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+          "section": "Capability vs. regression evals"
+        },
+        {
+          "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+          "section": "Step 7: Monitor for capability eval saturation"
+        }
+      ],
+      "volatile": false
+    },
+    {
+      "id": "ccdv-p-d5-02",
+      "domain": 5,
+      "domain_name": "Evaluation Engineering and Quality Assurance",
+      "task_statement": "LLM-as-Judge Engineering",
+      "scenario": "A team uses Claude to judge its own chatbot answers with the prompt 'Rate how good this answer is and explain your impression.' The judge's free-text verdicts are impossible to threshold, rerunning the judge on the same answer sometimes flips between positive and negative, and the generating model is also used as the judge. The release gate depends on these verdicts.",
+      "question": "Which approach should the team take?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Keep the free-text prompt and average several reruns to smooth out the flips.",
+          "explanation": "Averaging does not fix a vague rubric or the unmeasured agreement with human raters, and free-text verdicts remain hard to assess at scale."
+        },
+        {
+          "letter": "B",
+          "text": "Rewrite the judge with a detailed rubric and a constrained output (such as correct or incorrect, or a 1 to 5 score), let it reason before giving the verdict, use a different model than the generator, and check agreement against human labels before scaling.",
+          "explanation": "These are the documented practices for LLM-based grading: clear rubrics, specific outputs, reasoning first, and testing reliability before scaling. Model-based graders also need calibration against human graders."
+        },
+        {
+          "letter": "C",
+          "text": "Keep the generating model as the judge, since it understands its own outputs best.",
+          "explanation": "The documentation recommends evaluating with a different model from the one that generated the output. Using the same model invites favorable grading."
+        },
+        {
+          "letter": "D",
+          "text": "Drop human review entirely once the judge is automated and consistent.",
+          "explanation": "Consistency is not validity. Model-based graders require calibration with human graders, and periodic human review is how judge quality is checked over time."
+        }
+      ],
+      "answer": "B",
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+          "section": "Tips for LLM-based grading"
+        },
+        {
+          "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+          "section": "Model-based graders"
+        }
+      ],
+      "volatile": false
+    },
+    {
+      "id": "ccdv-p-d5-03",
+      "domain": 5,
+      "domain_name": "Evaluation Engineering and Quality Assurance",
+      "task_statement": "Online Quality Measurement",
+      "scenario": "A retrieval-grounded support assistant passes its offline suite. After launch, users start asking about a new product line that is absent from the golden set. Only about 2% of conversations receive a thumbs rating, mostly negative on severe failures, and the team has too little traffic to A/B test every prompt tweak.",
+      "question": "Which online measurement approach best detects quality problems on live traffic?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Use the thumbs-down rate as the primary quality metric.",
+          "explanation": "Feedback is sparse, self-selected and skewed toward severe issues, and users rarely explain why something failed. It is a useful supplement, not a sole indicator."
+        },
+        {
+          "letter": "B",
+          "text": "A/B test every prompt change with a 50/50 split and decide only on statistical significance.",
+          "explanation": "A/B tests can take days or weeks to reach significance and need enough traffic, and they only test changes you deploy. This team lacks the traffic for that to be the main method."
+        },
+        {
+          "letter": "C",
+          "text": "Sample live conversations and grade them with a calibrated model-based grader on task-appropriate criteria such as groundedness in retrieved sources, spot-check against human review, and read a sample of transcripts weekly.",
+          "explanation": "Production monitoring catches distribution drift and unanticipated failures that offline evals miss. Groundedness suits retrieval-grounded tasks, LLM graders need human calibration, and routine transcript review fills the gaps."
+        },
+        {
+          "letter": "D",
+          "text": "Rerun the offline golden set nightly and treat a stable score as proof of live quality.",
+          "explanation": "The offline set does not contain the new product line, so a stable score says nothing about the traffic that has shifted. Online sampling is needed to see distribution drift."
+        }
+      ],
+      "answer": "C",
+      "sources": [
+        {
+          "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+          "section": "Production monitoring, A/B testing, User feedback (comparison of evaluation methods)"
+        },
+        {
+          "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+          "section": "Evaluating research agents"
+        }
+      ],
+      "volatile": false
+    },
+    {
+      "id": "ccdv-p-d6-01",
+      "domain": 6,
+      "domain_name": "Cost and Latency Optimization at Scale",
+      "task_statement": "Cost Architecture at Scale",
+      "scenario": "A chat service places a 14k-token static instruction block first, then a per-request block containing the current timestamp and the user's message. The cache_control breakpoint is set on that last, per-request block. Usage data shows large cache_creation_input_tokens on every request and cache_read_input_tokens always at zero, so costs are higher than expected.",
+      "question": "Which change fixes the cache misses?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Switch to the 1-hour cache duration so entries live longer.",
+          "explanation": "A longer lifetime does not help when each request writes an entry keyed to a prefix that differs every time. There is never a matching entry to keep alive."
+        },
+        {
+          "letter": "B",
+          "text": "Move the cache_control breakpoint to the end of the static instruction block, ahead of the timestamp and user message.",
+          "explanation": "Cache writes occur only at the marked block, so the prefix hash includes the timestamp and never matches the next request. The breakpoint belongs on the last block that is identical across requests."
+        },
+        {
+          "letter": "C",
+          "text": "Add a second breakpoint on the user message so both blocks are cached.",
+          "explanation": "The user message and timestamp change on every request, so a breakpoint there can never produce a read. The fix is a breakpoint at the stable boundary."
+        },
+        {
+          "letter": "D",
+          "text": "Move the traffic to the Message Batches API for the discount.",
+          "explanation": "This is an interactive chat service, and batch results can take up to 24 hours. It also leaves the cache-design defect in place."
+        }
+      ],
+      "answer": "B",
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+          "section": "How automatic prefix checking works"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+          "section": "Tracking cache performance"
+        }
+      ],
+      "volatile": false
+    },
+    {
+      "id": "ccdv-p-d6-02",
+      "domain": 6,
+      "domain_name": "Cost and Latency Optimization at Scale",
+      "task_statement": "Latency Engineering",
+      "scenario": "A support chat widget calls Claude without streaming and renders each answer when the full response arrives. Replies are about 700 tokens and total latency is roughly seven seconds. The product SLO is that users see the first words within 1.5 seconds at p95. The client-side time to first token equals the total latency.",
+      "question": "Which change meets the SLO with no quality tradeoff?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Switch to a smaller model at the lowest effort level.",
+          "explanation": "This reduces latency but also changes answer quality, and the SLO can be met without that tradeoff. It also leaves non-streamed delivery in place."
+        },
+        {
+          "letter": "B",
+          "text": "Lower max_tokens to 300 so responses finish faster.",
+          "explanation": "This truncates answers and changes the product's output. The SLO concerns the first words, not the length of the reply."
+        },
+        {
+          "letter": "C",
+          "text": "Trim the system prompt by 30%.",
+          "explanation": "A shorter prompt trims a little processing time, but with a non-streamed response the user still waits for the entire generation before seeing anything."
+        },
+        {
+          "letter": "D",
+          "text": "Stream the response and render tokens as they arrive.",
+          "explanation": "Streaming lets the model send output before it is complete, which cuts time to first token and perceived latency while leaving the answer unchanged. Total generation time is unaffected, but the SLO is about the first words."
+        }
+      ],
+      "answer": "D",
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency",
+          "section": "How to measure latency (TTFT)"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency",
+          "section": "3. Stream responses"
+        }
+      ],
+      "volatile": false
+    },
+    {
+      "id": "ccdv-p-d7-01",
+      "domain": 7,
+      "domain_name": "Runtime Guardrails and Production Security",
+      "task_statement": "Runtime Guardrail Systems",
+      "scenario": "An unattended deployment agent built on Claude Code has a CLAUDE.md rule: never run destructive SQL against the production database. During a long run it executed a DROP TABLE through a shell command against the production connection string. The rule was in context the whole time.",
+      "question": "Which control most directly prevents recurrence?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Add a PreToolUse hook on the shell tool that inspects each command and denies destructive statements aimed at production, so the block does not depend on the model complying.",
+          "explanation": "Hooks give deterministic control: the action is blocked by code rather than left to the LLM's choice. A PreToolUse hook that returns a deny decision stops the tool call before it runs."
+        },
+        {
+          "letter": "B",
+          "text": "Restate the rule in capital letters at the top of CLAUDE.md and repeat it in the system prompt.",
+          "explanation": "This is still an instruction the model may not follow. The rule was already in context during the incident, so repeating it is not an enforceable boundary."
+        },
+        {
+          "letter": "C",
+          "text": "Add a PostToolUse hook that alerts the team whenever a DROP statement appears.",
+          "explanation": "PostToolUse runs after the tool call has already executed. For an irreversible action, detection after the fact is too late."
+        },
+        {
+          "letter": "D",
+          "text": "Ask the agent to restate its plan before each command and trust its judgment on safety.",
+          "explanation": "A self-report is again a model-compliance control. It adds no code-enforced check on what actually runs."
+        }
+      ],
+      "answer": "A",
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/hooks-guide",
+          "section": "Automate actions with hooks (deterministic control)"
+        },
+        {
+          "url": "https://code.claude.com/docs/en/hooks",
+          "section": "Exit code 2 behavior per event (PostToolUse: the tool already ran)"
+        }
+      ],
+      "volatile": false
+    },
+    {
+      "id": "ccdv-p-d7-02",
+      "domain": 7,
+      "domain_name": "Runtime Guardrails and Production Security",
+      "task_statement": "Threat Defense and Adversarial Testing for Agentic Systems",
+      "scenario": "A research agent browses untrusted pages inside a container with no direct network. Its host proxy allowlists a general-purpose object-storage domain where anyone can create public buckets, because package downloads use that domain. In a red-team exercise, hidden text on a page made the agent upload an environment file containing a service credential to an attacker's bucket on that domain.",
+      "question": "Which mitigation best closes the demonstrated exfiltration path?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Add a system prompt warning that content on web pages is untrusted and must never be treated as instructions.",
+          "explanation": "Models are designed to resist injection, but the guidance remains to use defense in depth. A prompt warning does not stop an allowed network path."
+        },
+        {
+          "letter": "B",
+          "text": "Switch to the most capable model, which is better at resisting prompt injection.",
+          "explanation": "A better model may lower the success rate of an attack but cannot remove the network path or the credential in the environment."
+        },
+        {
+          "letter": "C",
+          "text": "Narrow the proxy allowlist to the exact hosts the agent needs, drop the shared storage domain, and keep the credential outside the agent boundary so a proxy injects it into requests.",
+          "explanation": "Within a proxy's allowlist the agent can send data to any allowed domain, so only needed domains should be allowed. Keeping credentials outside the boundary means the agent never holds them to leak."
+        },
+        {
+          "letter": "D",
+          "text": "Log all outbound requests and review them daily.",
+          "explanation": "Logging detects exfiltration after the data has left. It does not prevent the upload."
+        }
+      ],
+      "answer": "C",
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/agent-sdk/secure-deployment",
+          "section": "Containers (proxy allowlist)"
+        },
+        {
+          "url": "https://code.claude.com/docs/en/agent-sdk/secure-deployment",
+          "section": "Security boundaries"
+        },
+        {
+          "url": "https://code.claude.com/docs/en/agent-sdk/secure-deployment",
+          "section": "Sandbox runtime (credentials for allowed domains)"
+        }
+      ],
+      "volatile": false
+    },
+    {
+      "id": "ccdv-p-d7-03",
+      "domain": 7,
+      "domain_name": "Runtime Guardrails and Production Security",
+      "task_statement": "Identity, Secrets, and Audit at Scale",
+      "scenario": "Fourteen agent workloads on Kubernetes authenticate to the Claude API with one shared workspace API key stored in a cluster secret. The key has leaked once through a debug log, and auditors cannot tell which workload made which calls. Security wants no long-lived secrets and per-workload attribution.",
+      "question": "Which design meets these requirements?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Rotate the shared API key every 30 days and mask it in logs.",
+          "explanation": "The key stays static and shared, so a leak is valid until rotation and calls still cannot be attributed to a workload."
+        },
+        {
+          "letter": "B",
+          "text": "Store the shared key in an external vault that all fourteen workloads read at startup.",
+          "explanation": "A vault improves storage, but it is still one long-lived shared secret with no per-workload identity."
+        },
+        {
+          "letter": "C",
+          "text": "Tell each agent in its system prompt never to print environment variables.",
+          "explanation": "This is a prompt-level instruction, not an enforceable control. It does not remove the static secret or add attribution."
+        },
+        {
+          "letter": "D",
+          "text": "Use workload identity federation: each workload presents its Kubernetes service-account token as a JWT, and federation rules map each workload to its own service account for short-lived access tokens.",
+          "explanation": "Federation exchanges the workload's IdP-issued token for a short-lived Anthropic token bound to a service account, so there are no static secrets to store or leak and each workload can be audited by service account."
+        }
+      ],
+      "answer": "D",
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/manage-claude/workload-identity-federation",
+          "section": "Concepts: Service accounts and Federation rules"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/manage-claude/workload-identity-federation",
+          "section": "How it works"
+        }
+      ],
+      "volatile": false
+    },
+    {
+      "id": "ccdv-p-d8-01",
+      "domain": 8,
+      "domain_name": "Agent Fleet Operations for Software Delivery",
+      "task_statement": "Parallel Agent Orchestration for Engineering Work",
+      "scenario": "A team fans out ten coding agents to migrate modules of a monorepo, all working in the same checkout. Merged results show overwritten edits, and tests fail because one agent reads files that another has half-written. The agents' tasks partly overlap on shared utility files.",
+      "question": "Which change best fixes the fleet-level failure?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Add an instruction telling each agent to check git status before editing any file.",
+          "explanation": "A prompt instruction does not prevent races between agents that read and write concurrently in one checkout. Isolation has to be structural."
+        },
+        {
+          "letter": "B",
+          "text": "Run the agents one at a time in the shared checkout.",
+          "explanation": "This removes the collisions but gives up the parallelism that justified the fan-out."
+        },
+        {
+          "letter": "C",
+          "text": "Give each agent its own git worktree and branch, and split the tasks so each agent owns a distinct set of files, with shared files assigned to one owner.",
+          "explanation": "Each worktree is a separate checkout on its own branch, so concurrent edits do not collide. Two agents editing the same file leads to overwrites, so work should be broken up with distinct file ownership."
+        },
+        {
+          "letter": "D",
+          "text": "Add an eleventh agent that resolves conflicts in the shared checkout after the others finish.",
+          "explanation": "Overwritten edits and half-written reads happen during the runs, and a resolver cannot recover work that was lost."
+        }
+      ],
+      "answer": "C",
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/common-workflows",
+          "section": "Run parallel sessions with worktrees"
+        },
+        {
+          "url": "https://code.claude.com/docs/en/agent-teams",
+          "section": "Avoid file conflicts"
+        }
+      ],
+      "volatile": false
+    },
+    {
+      "id": "ccdv-p-d8-02",
+      "domain": 8,
+      "domain_name": "Agent Fleet Operations for Software Delivery",
+      "task_statement": "Verification and AI Code Review Operations",
+      "scenario": "Coding agents now open about 60 pull requests a day, and human reviewers have a backlog. The team wants an AI code review to gate merges but has no data on how often it catches real bugs or how noisy it is on healthy changes.",
+      "question": "What is the best rollout plan?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Run the review as a non-blocking reviewer alongside human review first. Measure recall on past bug-introducing pull requests and noise on healthy ones, compare with human verdicts, tune its rules, and gate merges only when the numbers are acceptable.",
+          "explanation": "By itself a Code Review result neither approves nor blocks a pull request, which suits an advisory first phase. Recall and noise measured against known bugs show whether it is ready to gate."
+        },
+        {
+          "letter": "B",
+          "text": "Make the AI review a required check immediately, and let authors override it when they disagree.",
+          "explanation": "Without measured recall and noise the team cannot know whether the gate blocks good changes or passes bad ones, and overrides erode the gate."
+        },
+        {
+          "letter": "C",
+          "text": "Reduce human review to only the pull requests the AI flags, to clear the backlog.",
+          "explanation": "This removes human oversight before the AI's miss rate is known, so unflagged bugs would ship unseen."
+        },
+        {
+          "letter": "D",
+          "text": "Have the coding agent that wrote each pull request review it as the merge gate.",
+          "explanation": "The author gives no independent signal. The documented approach tests the reviewer against known past bugs."
+        }
+      ],
+      "answer": "A",
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/code-review",
+          "section": "Code Review (a review does not approve or block by itself)"
+        },
+        {
+          "url": "https://code.claude.com/docs/en/eval-builder",
+          "section": "Read eval scores (Recall and Noise)"
+        },
+        {
+          "url": "https://code.claude.com/docs/en/eval-builder",
+          "section": "Tune REVIEW.md"
+        }
+      ],
+      "volatile": false
+    },
+    {
+      "id": "ccdv-p-d8-03",
+      "domain": 8,
+      "domain_name": "Agent Fleet Operations for Software Delivery",
+      "task_statement": "Unattended and Event-Driven Agent Operations",
+      "scenario": "A CI incident responder built with the Agent SDK is triggered whenever main fails its pipeline. One open-ended run kept investigating overnight and consumed far more spend than any other run, while no human was told. The team wants unattended runs to stay bounded and recoverable.",
+      "question": "Which design should they adopt?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Tell the agent in its prompt to stop after 20 tool calls.",
+          "explanation": "A prompt instruction is not an enforced cap and gives no spend ceiling. The SDK limits are the enforced mechanism."
+        },
+        {
+          "letter": "B",
+          "text": "Set maxTurns and maxBudgetUsd on every unattended run, handle the error_max_turns and error_max_budget_usd result subtypes by notifying a human, and resume the captured session with higher limits once approved.",
+          "explanation": "Without limits the loop runs until Claude finishes, which can run long on open-ended prompts, and a budget is a good default for production agents. A run that hits a limit can be resumed by session ID with a higher limit."
+        },
+        {
+          "letter": "C",
+          "text": "Automatically restart the whole task from scratch whenever it hits a limit.",
+          "explanation": "Restarting discards the context and repeats the spend. Resuming the session keeps the work done so far."
+        },
+        {
+          "letter": "D",
+          "text": "Run the job with no limits but add a six-hour workflow timeout.",
+          "explanation": "A wall-clock timeout bounds time but not spend, and it does not provide a result subtype to branch on or a clean resume point."
+        }
+      ],
+      "answer": "B",
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/agent-sdk/agent-loop",
+          "section": "Turns and budget"
+        },
+        {
+          "url": "https://code.claude.com/docs/en/agent-sdk/sessions",
+          "section": "Resume by ID (recover from a limit)"
+        }
+      ],
+      "volatile": false
+    },
+    {
+      "id": "ccdv-p-d8-04",
+      "domain": 8,
+      "domain_name": "Agent Fleet Operations for Software Delivery",
+      "task_statement": "Organization-Wide Coding Agent Configuration",
+      "scenario": "A platform team wants only approved MCP servers available to every developer's Claude Code. They add the allowManagedMcpServersOnly lock set to true, plus an allowedMcpServers list, to the repository's shared .claude/settings.json. Developers can still add and use unapproved servers.",
+      "question": "Why does it fail, and what is the fix?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Set the same keys in each developer's user settings file instead.",
+          "explanation": "User settings are the lowest level of the precedence stack and the lock key is managed-only. They would also be left to each developer to maintain."
+        },
+        {
+          "letter": "B",
+          "text": "Add a CLAUDE.md instruction that lists the approved servers and forbids others.",
+          "explanation": "CLAUDE.md is guidance the model may weigh, not an enforced allowlist."
+        },
+        {
+          "letter": "C",
+          "text": "Use deniedMcpServers in project settings to list every unapproved server.",
+          "explanation": "A denylist cannot enumerate servers that have not been created yet. The documented allowlist lock is the right control and it must come from managed settings."
+        },
+        {
+          "letter": "D",
+          "text": "The allowManagedMcpServersOnly lock is read only from a managed source, so placing it in a project settings file has no effect. Deploy the lock and the allowlist through managed settings (a managed-settings.json file, MDM policy or server-managed settings).",
+          "explanation": "Some keys, including allowManagedMcpServersOnly, are honored only from managed sources. Managed settings also have the highest precedence, so developers cannot override them from their own files."
+        }
+      ],
+      "answer": "D",
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/managed-settings",
+          "section": "Keys only a managed source can set"
+        },
+        {
+          "url": "https://code.claude.com/docs/en/settings",
+          "section": "Settings precedence"
+        }
+      ],
+      "volatile": false
+    }
+  ]
+}

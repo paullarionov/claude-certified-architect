@@ -1,0 +1,931 @@
+{
+  "exam": "CCAO-F",
+  "exam_name": "Claude Certified Associate – Foundations",
+  "language": "en",
+  "status": "ai-checked",
+  "verified_on": "2026-12-13",
+  "guide": {
+    "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+    "version": "1.1 (effective December 7, 2026)"
+  },
+  "questions": [
+    {
+      "id": "ccao-f-d1-01",
+      "domain": 1,
+      "domain_name": "Task Definition and Prompting",
+      "task_statement": "Prompt Construction",
+      "scenario": "A marketing coordinator at a retail chain asks Claude: \"Write an announcement about our new return policy.\" The draft is generic, describes a policy the company does not have, and is pitched at no particular reader. She knows the real policy terms, that the audience is store customers, and the tone she wants, but none of that was in her message.",
+      "question": "Which revision is most likely to produce a first draft that is fit for purpose?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Add a role such as \"You are the world's best copywriter\" and ask Claude to be creative; the role will make up for the missing details.",
+          "explanation": "A role focuses tone and behavior, but it cannot supply facts Claude was never given. The real policy terms and the audience are still missing, so the draft would remain generic or invented."
+        },
+        {
+          "letter": "B",
+          "text": "State the audience and purpose, paste the actual policy text as source material, specify the tone, length and format, and explain where the announcement will appear and why.",
+          "explanation": "Correct. Claude behaves like a brilliant new employee who lacks context on your norms, so the missing audience, purpose, source facts and format constraints must be supplied. Giving the reason behind a requirement also helps Claude target the result."
+        },
+        {
+          "letter": "C",
+          "text": "Keep the short request and ask Claude to fill in the typical details of a return policy, then correct anything wrong afterward.",
+          "explanation": "This invites Claude to invent specifics the company never approved. The coordinator already has the real terms, so omitting them creates avoidable errors that she then has to find and fix."
+        },
+        {
+          "letter": "D",
+          "text": "Run the same short prompt several times and pick the draft that reads best.",
+          "explanation": "Repeating an under-specified prompt only varies the wording of equally ungrounded drafts. The deficiency is missing context, which more samples of the same prompt do not fix."
+        }
+      ],
+      "answer": "B",
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+          "section": "General principles > Be clear and direct (new employee who lacks context; test with a colleague who has minimal context)"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+          "section": "General principles > Add context to improve performance (explain why a requirement matters)"
+        }
+      ],
+      "volatile": false
+    },
+    {
+      "id": "ccao-f-d1-02",
+      "domain": 1,
+      "domain_name": "Task Definition and Prompting",
+      "task_statement": "Task Decomposition and Sequencing",
+      "scenario": "An operations manager uploads six process documents and asks Claude, in one message, for a complete 15-page onboarding playbook for a new regional office. The result is uneven: some sections are thin, two sections contradict each other, and she cannot tell which source each rule came from. She wants to catch problems earlier next time.",
+      "question": "How should she restructure the work?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Re-send the same request with \"be more thorough and consistent\" added and review the finished playbook once at the end.",
+          "explanation": "A single request with no checkpoints gives her no chance to inspect intermediate work. Adding \"be thorough\" does not address the structural problem of an oversized, multi-source task done in one pass."
+        },
+        {
+          "letter": "B",
+          "text": "Remove four of the six documents so Claude has less to reconcile, then request the full playbook in one pass.",
+          "explanation": "This discards source material the playbook needs and still has no checkpoints. The contradictions would be hidden by missing content rather than resolved."
+        },
+        {
+          "letter": "C",
+          "text": "Split it into stages: ask for an outline mapped to the source documents and review it, then draft sections one at a time from the relevant documents, and finish with a consistency check, reviewing each intermediate output before moving on.",
+          "explanation": "Correct. Breaking a large deliverable into sequential steps lets her inspect intermediate outputs, catch contradictions and missing sources early, and run the draft, review and refine pattern as separate steps rather than in one pass."
+        },
+        {
+          "letter": "D",
+          "text": "Ask for the playbook plus a self-audit of its own errors in the same reply so that no further steps are needed.",
+          "explanation": "Review works best as a separate step whose output she can inspect, with the draft checked against criteria before it is refined. A self-audit bundled into the same reply skips that checkpoint and is not independent confirmation."
+        }
+      ],
+      "answer": "C",
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+          "section": "Agentic systems > Chain complex prompts (chaining is useful to inspect intermediate outputs; draft, review against criteria, refine as separate steps)"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+          "section": "General principles > Be clear and direct (instructions as sequential steps when order or completeness matters)"
+        }
+      ],
+      "volatile": false
+    },
+    {
+      "id": "ccao-f-d1-03",
+      "domain": 1,
+      "domain_name": "Task Definition and Prompting",
+      "task_statement": "Prompt Diagnosis and Iteration",
+      "scenario": "A team lead types into Claude: \"Don't make it formal, don't use bullet points, and don't write more than a few lines,\" and asks for a note announcing a shift change to warehouse staff. The reply comes back in a stiff tone, as a bulleted list, and longer than wanted. He has re-run the identical prompt twice with the same result.",
+      "question": "What is the most likely cause, and what should he do?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The prompt only lists what to avoid and never says what is wanted or for whom; rewrite it to describe the target positively, for example a friendly two- or three-sentence message in plain paragraphs to warehouse staff, and say why (it will be read on a phone before shift).",
+          "explanation": "Correct. The deficiency is a specification gap: Claude is told what not to do but not what to produce. Stating the desired style and format positively, with the audience and the reason, gives Claude something to aim at, so changing the prompt is the right move."
+        },
+        {
+          "letter": "B",
+          "text": "Claude is ignoring instructions because the model is too weak; switch to the most expensive model and resend the identical prompt.",
+          "explanation": "The prompt itself is the problem, so changing the model without changing the specification treats a prompt gap as a capability gap. The same prohibitions would likely produce a similar result."
+        },
+        {
+          "letter": "C",
+          "text": "The instructions are not forceful enough; repeat each prohibition in capital letters and add \"NEVER\" before each one.",
+          "explanation": "Emphasis does not tell Claude what to write instead. Guidance for controlling format is to say what to do rather than what not to do."
+        },
+        {
+          "letter": "D",
+          "text": "Start a fresh chat and paste the identical prompt again, since earlier replies have contaminated the conversation.",
+          "explanation": "Restarting with the same wording keeps the same specification gap, and he has already seen the identical prompt fail twice. Restart only helps when the prompt is changed."
+        }
+      ],
+      "answer": "A",
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+          "section": "Output and formatting > Control the format of responses (tell Claude what to do instead of what not to do; match prompt style to desired output)"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+          "section": "General principles > Add context to improve performance"
+        }
+      ],
+      "volatile": false
+    },
+    {
+      "id": "ccao-f-d2-01",
+      "domain": 2,
+      "domain_name": "Output Evaluation and Quality Control",
+      "task_statement": "Output Evaluation and Fitness for Purpose",
+      "scenario": "A project coordinator uploads a 90-minute meeting transcript and asks Claude for action items with owners and due dates to send to the whole team today. The list reads cleanly and every item has an owner and a date, but she remembers that nobody set dates for two of the items. She must decide whether the list is ready to use, needs revision, or needs correction by a person.",
+      "question": "What should she do before sending it?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Send it as is: the owner-and-date format looks complete and Claude worked from the transcript she supplied, so the details must be grounded.",
+          "explanation": "Polished structure and a supplied source do not guarantee that each detail came from that source. She already suspects two dates were invented, so sending unchecked would pass them on as fact."
+        },
+        {
+          "letter": "B",
+          "text": "Ask Claude whether every owner and date in the list is accurate, and send it if Claude says yes.",
+          "explanation": "Asking Claude to confirm its own output is not independent confirmation. Checking must be against the transcript or the people involved."
+        },
+        {
+          "letter": "C",
+          "text": "Discard the list and write all action items by hand, since an AI draft that contains any invented detail cannot be used.",
+          "explanation": "This throws away a useful draft instead of separating supported items from unsupported ones. Verification and targeted correction is quicker and equally safe."
+        },
+        {
+          "letter": "D",
+          "text": "Check each owner and due date against the transcript (asking Claude to quote the supporting passage for each item speeds this up), mark anything the transcript does not support as to be confirmed, and confirm contested items with the people involved before sending.",
+          "explanation": "Correct. A clean format says nothing about whether details are supported. Checking each claim against the source, removing or flagging unsupported ones, and having a person confirm what the transcript cannot settle classifies the list as needing revision and human correction, not as ready."
+        }
+      ],
+      "answer": "D",
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+          "section": "Basic hallucination minimization strategies > Verify with citations (find a supporting quote for each claim; remove claims without support); closing note: always validate critical information"
+        },
+        {
+          "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on",
+          "section": "Article body: users should not rely on Claude as a singular source of truth"
+        }
+      ],
+      "volatile": false
+    },
+    {
+      "id": "ccao-f-d2-02",
+      "domain": 2,
+      "domain_name": "Output Evaluation and Quality Control",
+      "task_statement": "Hallucination Detection and Verification",
+      "scenario": "A strategy analyst uses Research to prepare a market-sizing section for a leadership deck. The report attaches a named source and link to every figure, and one growth-rate statistic looks unusually high to her. The deck goes to leadership in two days and budget decisions will rest on these numbers.",
+      "question": "Which action best verifies the output before it goes into the deck?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Keep the figure because it has a named source and link; invented claims normally come without citations.",
+          "explanation": "Claude can present quotes and claims that look authoritative but are not grounded in fact, so the presence of a citation is not proof. The citation has to be opened and read."
+        },
+        {
+          "letter": "B",
+          "text": "Open the cited sources, confirm that each key figure, including the growth rate, appears there with the same meaning and context, and replace or remove anything that cannot be confirmed from the original.",
+          "explanation": "Correct. Research provides citations so the findings can be checked, and original pages may contain context that a synthesis leaves out. Source checking against the originals is the independent confirmation needed before high-stakes use."
+        },
+        {
+          "letter": "C",
+          "text": "Ask Claude to rate its confidence in each figure and keep those it labels high confidence.",
+          "explanation": "A self-reported confidence label is not verification. A confidently stated number can still be wrong, and the analyst remains accountable for figures used in a decision."
+        },
+        {
+          "letter": "D",
+          "text": "Ask Claude in the same chat whether the growth rate is correct and keep it if Claude repeats the same figure.",
+          "explanation": "Repetition by the same system is not independent confirmation; it can restate the same unsupported claim. The check must come from the source material."
+        }
+      ],
+      "answer": "B",
+      "sources": [
+        {
+          "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on",
+          "section": "Article body: review Claude's cited sources; original websites may contain context not included in Claude's synthesis"
+        },
+        {
+          "url": "https://academy.claude.com/tutorials/using-research",
+          "section": "Using Research: answers come with easy-to-check citations so you can verify Claude's findings"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+          "section": "Closing note: techniques reduce but do not eliminate hallucinations; validate critical information for high-stakes decisions"
+        }
+      ],
+      "volatile": false
+    },
+    {
+      "id": "ccao-f-d2-03",
+      "domain": 2,
+      "domain_name": "Output Evaluation and Quality Control",
+      "task_statement": "Review Depth and Escalation",
+      "scenario": "A project manager has 30 minutes before the end of the day. She used Claude to produce two documents: an internal list of discussion topics for tomorrow's team retrospective, and a client-facing status report that states the remaining budget and commits to a delivery date. She is accountable for both.",
+      "question": "How should she allocate her review time?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Skim the retrospective topics for relevance, and spend most of the time confirming the budget figures against the finance records and the delivery date with the delivery lead before the client report is sent.",
+          "explanation": "Correct. Review depth should match the consequence of error and the audience. An internal discussion list is low risk, while figures and a commitment sent to a client are high-stakes and must be independently verified by the person who will vouch for them."
+        },
+        {
+          "letter": "B",
+          "text": "Review both documents line by line with equal depth, because consistency matters more than the difference in risk.",
+          "explanation": "Equal depth ignores the risk profile. With limited time, the internal list does not justify the effort that the external, commitment-bearing report needs."
+        },
+        {
+          "letter": "C",
+          "text": "Skip detailed review of the client report because Claude drew its figures from files she provided, and use the time on the retrospective list.",
+          "explanation": "Having source files does not make output correct, and this reverses the priority: the document with external consequences gets the least scrutiny."
+        },
+        {
+          "letter": "D",
+          "text": "Ask Claude to review its own client report, add a line saying it has been verified, and send both documents as they are.",
+          "explanation": "Self-review plus a verification label is not independent verification, and it misstates what was checked. The sender must vouch for what is shared."
+        }
+      ],
+      "answer": "A",
+      "sources": [
+        {
+          "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on",
+          "section": "Article body: carefully scrutinize any high-stakes advice; do not rely on Claude as a singular source of truth"
+        },
+        {
+          "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-diligence",
+          "section": "Key takeaways: deployment diligence (verify and vouch for AI-assisted outputs you share) and accountability for AI-assisted work"
+        }
+      ],
+      "volatile": false
+    },
+    {
+      "id": "ccao-f-d2-04",
+      "domain": 2,
+      "domain_name": "Output Evaluation and Quality Control",
+      "task_statement": "Output Adaptation and Format Selection",
+      "scenario": "A finance coordinator pastes about 3,000 rows of expense lines into a chat and asks Claude for category totals and variance against budget. The totals Claude replies with differ from her pivot table by amounts that are easy to overlook. She needs exact figures in a format her manager can open and audit.",
+      "question": "Which approach best fits this need?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Paste the data again in smaller chunks and ask Claude to add up the subtotals in its reply text.",
+          "explanation": "This keeps the arithmetic in the chat reply instead of running code over the file, and adds chunking and re-adding errors. It does not yield an auditable file."
+        },
+        {
+          "letter": "B",
+          "text": "Ask Claude to round every figure to the nearest thousand so that small differences stop showing up.",
+          "explanation": "Rounding hides discrepancies rather than removing them, and it conflicts with the need for exact figures that can be audited."
+        },
+        {
+          "letter": "C",
+          "text": "Upload the data as a CSV or spreadsheet with code execution and file creation enabled, ask Claude to run the calculations and deliver an Excel file with the totals and variances, then spot-check the totals against her pivot table.",
+          "explanation": "Correct. Computations on large data with precision-sensitive results are what code execution is for: Claude analyzes the uploaded file by running code and can produce an .xlsx deliverable. Outputs still need review, so she spot-checks the totals."
+        },
+        {
+          "letter": "D",
+          "text": "Keep the totals in the chat reply and ask Claude to state its confidence in each number.",
+          "explanation": "A confidence statement is not a computation. The delivery format also fails her need for a file the manager can open and audit."
+        }
+      ],
+      "answer": "C",
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-execution-tool",
+          "section": "When Claude runs code (non-trivial math, precision-sensitive results, data analysis and file parsing)"
+        },
+        {
+          "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude",
+          "section": "Using code execution and file creation > Advanced data analysis; Supported file types (Excel .xlsx; processing CSV and TSV files)"
+        }
+      ],
+      "volatile": false
+    },
+    {
+      "id": "ccao-f-d3-01",
+      "domain": 3,
+      "domain_name": "Capability, Model, and Context Selection",
+      "task_statement": "Capability Selection",
+      "scenario": "A product marketing lead needs, by end of day, a comparison of five competitors' positioning and pricing pages combined with the company's own win/loss notes stored in Google Drive, with sources she can check. She is on a paid plan, web search is on, and Google Drive is already connected to her account.",
+      "question": "Which capability choice best fits the task?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Extended thinking on its own, since the comparison requires careful reasoning.",
+          "explanation": "Extended thinking suits complex reasoning that does not need current web information. Used alone it does not search the web or use integrations, so it cannot gather current competitor pages or her Drive notes."
+        },
+        {
+          "letter": "B",
+          "text": "A single standard web search query, since search is the fastest route to current competitor information.",
+          "explanation": "Web search is best for straightforward factual queries answerable with one or two tool calls. A five-company comparison combined with internal Drive notes needs the broader multi-step gathering that Research provides."
+        },
+        {
+          "letter": "C",
+          "text": "Research with her connected Drive enabled, then check the cited sources before using the comparison.",
+          "explanation": "Correct. Research is meant for comprehensive information gathering that takes five or more tool calls across the web and your integrations, such as comparing business competitors, and it produces a cited report that she can verify."
+        },
+        {
+          "letter": "D",
+          "text": "A Project holding last year's slide decks, then asking Claude to describe the competitors from what it already knows.",
+          "explanation": "This relies on stale material and Claude's existing knowledge instead of current pages, and it ignores the Drive notes. It would not give current, checkable sources."
+        }
+      ],
+      "answer": "C",
+      "sources": [
+        {
+          "url": "https://support.claude.com/en/articles/11095361-when-should-i-use-web-search-extended-thinking-and-research",
+          "section": "Web search; Extended thinking; Research (five or more tool calls across the web and your integrations; compare business competitors)"
+        },
+        {
+          "url": "https://support.claude.com/en/articles/11088861-use-research-on-claude",
+          "section": "Use research (Claude researches the web and your connected tools, including Google Workspace; web search must be on)"
+        }
+      ],
+      "volatile": false
+    },
+    {
+      "id": "ccao-f-d3-02",
+      "domain": 3,
+      "domain_name": "Capability, Model, and Context Selection",
+      "task_statement": "Model and Effort Selection",
+      "scenario": "A support operations lead needs Claude to sort roughly 2,000 short customer comments each week into six predefined categories with a sentiment label. A teammate spot-checks 50 random rows of the resulting table. The lead is choosing between the most capable model at maximum effort and a lighter, faster model at lower effort.",
+      "question": "Which selection is best, and how should it be defended?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Use the most capable model at maximum effort, because any task that touches customers deserves the strongest setting.",
+          "explanation": "Higher effort consumes more tokens, and maximum effort is reserved for the most demanding work. This is a simple, checkable classification task, so the strongest setting adds cost without a matching quality need."
+        },
+        {
+          "letter": "B",
+          "text": "Use the most capable model at maximum effort for the first week, then switch permanently to the lighter model without checking the results.",
+          "explanation": "Switching without checking skips the validation that justifies the cheaper choice. The right approach is to start light and escalate only if spot-checks reveal problems."
+        },
+        {
+          "letter": "C",
+          "text": "Use the lighter model but turn on extended thinking at maximum effort so quality always matches the largest model regardless of cost.",
+          "explanation": "This pays the high token cost of maximum effort while giving up the savings that motivated the lighter model. For a simple, checkable task the extra effort is not warranted."
+        },
+        {
+          "letter": "D",
+          "text": "Use the lighter, faster tier at lower effort, because the task is simple, high-volume and checkable by spot-checks; move up a tier or raise effort only if the spot-checks show too many errors.",
+          "explanation": "Correct. Lighter tiers are recommended for simple lookups, summaries and high-volume lightweight work, and maximum effort is reserved for the most demanding tasks. Because outputs are checkable, the cheaper option can be tried first and escalated if quality falls short."
+        }
+      ],
+      "answer": "D",
+      "sources": [
+        {
+          "url": "https://support.claude.com/en/articles/14782391-claude-enterprise-consumption-guide",
+          "section": "Model selection guidance > The right model for the right task (lighter tiers for simple, high-volume work; reserve Max effort for the most demanding tasks)"
+        },
+        {
+          "url": "https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work",
+          "section": "How can I increase the size of Claude's context window? (higher effort uses more tokens; lower the effort level)"
+        }
+      ],
+      "volatile": true
+    },
+    {
+      "id": "ccao-f-d3-03",
+      "domain": 3,
+      "domain_name": "Capability, Model, and Context Selection",
+      "task_statement": "Context and Memory Management",
+      "scenario": "A consultant has worked on one client engagement for six weeks in a single, very long chat. She keeps re-explaining the client's goals and past decisions, and Claude recently built a recommendation on an assumption she dropped weeks ago, which also appears in her saved memory. She expects another two months of work on this engagement.",
+      "question": "Which approach best supports the rest of the engagement?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Create a Project for the engagement, put the brief and a running decisions log in its knowledge, start new chats per phase, and edit or delete the outdated memory entry in her memory settings.",
+          "explanation": "Correct. Context is not shared across chats unless it is added to the project's knowledge, so persisting the brief there supports multi-session work. Longer chats consume more usage, and editing or deleting a stale memory topic removes it from future chats."
+        },
+        {
+          "letter": "B",
+          "text": "Keep working in the same chat and rely on Claude's automatic summarizing of older messages to preserve the key facts, leaving memory as it is.",
+          "explanation": "Summarizing compresses older content without any guarantee that the right decisions survive, longer conversations consume more of the usage limit, and the stale assumption would stay in memory."
+        },
+        {
+          "letter": "C",
+          "text": "Use an incognito chat for each session so outdated information never carries over, and restate the context at the start of each one.",
+          "explanation": "Incognito chats are not saved to history or memory, so this throws away continuity and forces her to re-explain every time. Incognito is also not available inside a Project."
+        },
+        {
+          "letter": "D",
+          "text": "Turn memory off entirely and paste the whole six-week transcript into every new chat.",
+          "explanation": "Pasting a growing transcript repeats the long-conversation problem, since usage scales with conversation length, and it does not curate what Claude should know. A maintained brief in a Project is more efficient."
+        }
+      ],
+      "answer": "A",
+      "sources": [
+        {
+          "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects",
+          "section": "How to create a project > Add content to project knowledge (context is not shared across chats within a project unless it is added to the project knowledge base)"
+        },
+        {
+          "url": "https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work",
+          "section": "Automatic context management (longer conversations consume more of your usage limit; try starting a new conversation)"
+        },
+        {
+          "url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context",
+          "section": "User controls and visibility > View and manage your memory (edit or delete a topic; changes apply to future conversations)"
+        }
+      ],
+      "volatile": false
+    },
+    {
+      "id": "ccao-f-d4-01",
+      "domain": 4,
+      "domain_name": "Workflow Design and Integration",
+      "task_statement": "End-to-End Deliverable Workflows",
+      "scenario": "An operations manager must recommend to executives, in one week, whether to consolidate three logistics vendors. She has an internal CSV with 18 months of shipment costs and delays, and she wants outside market context with sources before presenting a plan.",
+      "question": "Which sequence best uses Claude across the lifecycle of this deliverable?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Upload the CSV and ask for the final consolidation plan in one prompt, adding sources afterward only if executives ask for them.",
+          "explanation": "A single prompt skips requirements, cited research and verification, and sources added later are harder to trust. The plan would rest on unchecked, unsourced claims."
+        },
+        {
+          "letter": "B",
+          "text": "Define the decision, audience and criteria first; run Research for outside context with cited sources and check the key citations; analyze the shipment CSV through code execution; then ask Claude to synthesize a recommended plan from the verified findings and review it herself.",
+          "explanation": "Correct. Clear goals come before involving AI, Research supplies cited outside context that must be verified, code execution handles the spreadsheet analysis, and the synthesis is built on checked inputs and reviewed by the person presenting it."
+        },
+        {
+          "letter": "C",
+          "text": "Start by analyzing the CSV with no defined decision and let whatever patterns appear decide what to research.",
+          "explanation": "Without clear goals and criteria, the analysis has no direction. Effective work starts with knowing the goal and the nature of the work before involving AI."
+        },
+        {
+          "letter": "D",
+          "text": "Use Research alone for everything, because it can draw on the web and connected tools, and skip analyzing the spreadsheet.",
+          "explanation": "Research gathers and synthesizes information with citations; the internal shipment data needs data analysis through code execution. Skipping it leaves the recommendation without her own data."
+        }
+      ],
+      "answer": "B",
+      "sources": [
+        {
+          "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation",
+          "section": "Key takeaways: problem awareness (clarify goals and the nature of the work before involving AI)"
+        },
+        {
+          "url": "https://support.claude.com/en/articles/11095361-when-should-i-use-web-search-extended-thinking-and-research",
+          "section": "Research; Use research and extended thinking together (comprehensive gathering across the web and integrations for a business proposal)"
+        },
+        {
+          "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude",
+          "section": "Using code execution and file creation > Advanced data analysis (processing CSV data)"
+        },
+        {
+          "url": "https://academy.claude.com/tutorials/using-research",
+          "section": "Using Research: easy-to-check citations to verify Claude's findings"
+        }
+      ],
+      "volatile": false
+    },
+    {
+      "id": "ccao-f-d4-02",
+      "domain": 4,
+      "domain_name": "Workflow Design and Integration",
+      "task_statement": "Delegation and Workflow Redesign",
+      "scenario": "A customer-care manager is redesigning the complaint-handling workflow for a subscription business. The steps are: sort incoming complaints by topic, draft a first reply, approve refunds beyond standard policy, handle upset customers in sensitive personal circumstances, and send the final response. Leadership wants shorter handling times but wants the team to stay accountable for customer outcomes.",
+      "question": "Which assignment of steps is most appropriate?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Claude sorts, drafts, approves exceptional refunds and sends all replies automatically; the team audits a sample each month.",
+          "explanation": "This over-delegates. Decisions that affect customers' finances call for a person with authority to review and change them, and a monthly audit comes after the harm is done."
+        },
+        {
+          "letter": "B",
+          "text": "Keep every step with the team and use Claude only to proofread, because any drafting by AI might contain errors.",
+          "explanation": "This under-delegates. The goal is a partnership in which Claude does what suits it, such as sorting and first drafts, and the human reviews, so it forfeits the handling-time benefit for no reason."
+        },
+        {
+          "letter": "C",
+          "text": "Claude handles upset customers' sensitive situations end to end because it is available at any hour, while staff only sort complaints and draft routine replies.",
+          "explanation": "This inverts the allocation, giving the most sensitive, judgment-heavy work to Claude and the routine work to people. Sensitive cases are where human judgment and accountability matter most."
+        },
+        {
+          "letter": "D",
+          "text": "Claude sorts complaints and drafts first replies for people to review; people approve non-standard refunds, handle sensitive situations themselves, and own the final send for anything beyond routine.",
+          "explanation": "Correct. Sorting and drafting are reversible and low stakes, so Claude can execute them under review. Refund exceptions affect a person's finances and sensitive cases need human judgment, so a person with authority to review and change the outcome stays in the loop and accountable."
+        }
+      ],
+      "answer": "D",
+      "sources": [
+        {
+          "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation",
+          "section": "Key takeaways: deciding which work to do yourself, with AI, or independently; which parts need human expertise and judgment; the goal is not to automate everything"
+        },
+        {
+          "url": "https://www.anthropic.com/news/2026-usage-policy-update",
+          "section": "Clearer requirements for high-risk use cases (a qualified human in the loop with authority to review and change Claude's recommendations where finances or livelihood are affected)"
+        },
+        {
+          "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-diligence",
+          "section": "Key takeaways: accountability for AI-assisted work"
+        }
+      ],
+      "volatile": false
+    },
+    {
+      "id": "ccao-f-d4-03",
+      "domain": 4,
+      "domain_name": "Workflow Design and Integration",
+      "task_statement": "Repeatable Workflow Design",
+      "scenario": "Eight team leads on a Team plan each write a weekly customer-feedback digest using their own prompts, so digests differ in structure and tone. The regional manager who set up the process is moving to another role next month, and her successor will own the workflow afterward.",
+      "question": "Which design makes the digests consistent and the handoff clean?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Put the manager's best prompt in a shared document and ask each lead to paste it before every request.",
+          "explanation": "Copying a prompt depends on each person pasting the current version and does not give everyone the same knowledge or instructions. Drift and omissions are likely, and nothing is configured for the successor to maintain."
+        },
+        {
+          "letter": "B",
+          "text": "Let each lead build their own private Project from the manager's description of the process.",
+          "explanation": "Separate private copies diverge over time and can't be maintained as one workflow. The successor would have no single configuration to own."
+        },
+        {
+          "letter": "C",
+          "text": "Build one shared Project with standard instructions for structure and tone and an example digest in its knowledge, have all leads work in it, and give the successor edit access.",
+          "explanation": "Correct. A shared Project applies the same instructions and knowledge to every chat in it, so output is consistent across people, and Can edit access lets the new owner maintain the instructions and knowledge after the manager leaves."
+        },
+        {
+          "letter": "D",
+          "text": "Keep the workflow in the manager's private Project, run digests for the leads herself, and give her successor the chat transcripts.",
+          "explanation": "This keeps the workflow dependent on one person and gives the successor transcripts rather than a configuration to own and edit. Sharing is possible on Team plans."
+        }
+      ],
+      "answer": "C",
+      "sources": [
+        {
+          "url": "https://support.claude.com/en/articles/9517075-what-are-projects",
+          "section": "Collaboration and sharing (Team and Enterprise plans only): Can view and Can edit permissions"
+        },
+        {
+          "url": "https://academy.claude.com/tutorials/intro-to-projects",
+          "section": "Instructions shape how Claude responds in every chat; project knowledge supplies what Claude draws on; a team can use a Project to set shared voice and tone"
+        }
+      ],
+      "volatile": false
+    },
+    {
+      "id": "ccao-f-d4-04",
+      "domain": 4,
+      "domain_name": "Workflow Design and Integration",
+      "task_statement": "Capability Communication",
+      "scenario": "A legal operations lead is asked by the COO, who has never used AI tools, whether Claude can take over first-pass review of vendor contracts to cut turnaround. She tested Claude on ten contracts: it located clauses and summarized obligations well, but twice described a clause in a way that did not match the contract text. She must set expectations in a short email.",
+      "question": "Which message best sets expectations?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Claude can speed up first-pass review by locating and summarizing clauses and quoting the passages it relied on, but reviewers must check its summaries against the contract text and attorneys keep sign-off; expect faster turnaround, not unsupervised review.",
+          "explanation": "Correct. It accurately states what Claude did well, names the observed failure mode, and keeps human verification and accountability in place, so the COO gets a realistic expectation without overstating or understating capability."
+        },
+        {
+          "letter": "B",
+          "text": "Claude can take over contract review; the two mismatches were minor and will disappear as the team gets used to it.",
+          "explanation": "This overstates capability. Claude can produce text that looks correct but is mistaken, so mismatches need checking rather than being assumed to vanish, and nobody should rely on it as a sole source of truth."
+        },
+        {
+          "letter": "C",
+          "text": "Claude is unreliable for legal documents, so it should not be used for contracts at all.",
+          "explanation": "This understates capability. The test showed useful clause location and summarization; the right response is to keep verification, not to give up the benefit."
+        },
+        {
+          "letter": "D",
+          "text": "Claude's performance cannot be described in advance, so no expectations should be given until the team has used it for six months.",
+          "explanation": "The lead already has test evidence about strengths and failure modes. Declining to set expectations leaves the COO uninformed when a realistic, evidence-based description is available."
+        }
+      ],
+      "answer": "A",
+      "sources": [
+        {
+          "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on",
+          "section": "Article body: Claude can present text that looks correct but is mistaken; do not rely on it as a singular source of truth"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+          "section": "Basic hallucination minimization strategies > Verify with citations (supporting quotes make output auditable)"
+        },
+        {
+          "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/the-4d-framework",
+          "section": "The 4D Framework: Delegation, Description, Discernment, Diligence"
+        }
+      ],
+      "volatile": false
+    },
+    {
+      "id": "ccao-f-d5-01",
+      "domain": 5,
+      "domain_name": "Configuration and Knowledge Management",
+      "task_statement": "Project Configuration",
+      "scenario": "A consulting firm sets up Claude for client proposals. Requirements: every proposal uses the same voice, section order and length; proposals draw on the current rate card and approved case studies; each proposal is converted into the firm's branded Word template through the same multi-step procedure, which includes a script; and Client A's confidential material must never surface in Client B's work.",
+      "question": "Which configuration best matches each requirement to the right layer?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "One Project for all clients, with the voice rules uploaded as a knowledge file, the rate card typed into the instructions, and the Word procedure left to each person's prompt.",
+          "explanation": "This swaps the layers: behavior rules belong in instructions and reference material in knowledge. It also pools all clients in one Project, which breaks isolation, and leaves the repeatable procedure unmanaged."
+        },
+        {
+          "letter": "B",
+          "text": "One long instruction block in a single shared Project for every client containing the voice rules, rate card, case studies and Word steps, with no Skill.",
+          "explanation": "Putting everything in instructions mixes behavior, reference material and procedure, so the rate card becomes hard to keep current. A single Project for all clients also offers no separation between clients."
+        },
+        {
+          "letter": "C",
+          "text": "One Project per client; voice, structure and length rules in the project instructions; rate card and case studies uploaded as project knowledge and replaced when they change; the branded Word procedure packaged as a Skill.",
+          "explanation": "Correct. Instructions shape how Claude responds, knowledge supplies what it draws on, and a Skill packages a repeatable procedure with scripts that loads when needed. Separate Projects keep each client's chats, knowledge and memory apart."
+        },
+        {
+          "letter": "D",
+          "text": "A single Skill containing the voice rules, rate card, case studies and every client's materials, enabled across all work.",
+          "explanation": "Skills are task-specific procedures that load when relevant and work across Claude, not a place to hold client-isolated reference material. This would also spread every client's material into all work."
+        }
+      ],
+      "answer": "C",
+      "sources": [
+        {
+          "url": "https://academy.claude.com/tutorials/intro-to-projects",
+          "section": "Instructions shape how Claude responds; knowledge is what Claude draws on; each project has its own chat history and knowledge"
+        },
+        {
+          "url": "https://support.claude.com/en/articles/12512176-what-are-skills",
+          "section": "Skills compared to other Claude capabilities > Skills vs. projects; Custom skills (repeatable workflows, brand guidelines, scripts)"
+        },
+        {
+          "url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context",
+          "section": "Project memory (each project has its own memory; use separate projects for separate work)"
+        }
+      ],
+      "volatile": false
+    },
+    {
+      "id": "ccao-f-d5-02",
+      "domain": 5,
+      "domain_name": "Configuration and Knowledge Management",
+      "task_statement": "Connector and Knowledge Management",
+      "scenario": "An HR generalist keeps a private Project for answering employee policy questions. Six months ago she uploaded PDF copies of the leave and expenses policies. HR has since revised both in Google Docs, and Claude's answers now quote the superseded wording. The Project's instructions have not changed.",
+      "question": "Which fix best restores accuracy and keeps it from recurring?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Add a line to the project instructions saying to always prefer the newest policy, and leave the old PDFs in place.",
+          "explanation": "Instructions shape behavior but do not refresh the knowledge, and the stale files stay available as context. Claude has no reliable way to tell which copy is newest."
+        },
+        {
+          "letter": "B",
+          "text": "Remove the outdated PDFs and add the current policies from Google Drive through the Drive option in the Project's files, so that they sync with the latest version in Drive.",
+          "explanation": "Correct. Google Docs added to a Project from Drive sync with the latest version, and removing the superseded copies stops Claude from drawing on stale text. The Drive option is available in private Projects, which matches her setup."
+        },
+        {
+          "letter": "C",
+          "text": "Upload each revision as a new PDF whenever the policies change and keep the older copies for reference.",
+          "explanation": "Repeated uploads are static copies that go stale again, and keeping old versions in the Project keeps the conflicting wording available to Claude."
+        },
+        {
+          "letter": "D",
+          "text": "Connect Gmail so Claude can find the latest policy emails and decide which version is current.",
+          "explanation": "This adds a noisy source and leaves the stale PDFs in place. Claude would have to infer the current version from emails instead of drawing on a single, current document."
+        }
+      ],
+      "answer": "B",
+      "sources": [
+        {
+          "url": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors",
+          "section": "How to use the connectors > Add Google Drive files to projects (private projects only; Google Docs added to projects sync from Drive so you work with the latest version)"
+        },
+        {
+          "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects",
+          "section": "How to create a project > Add content to project knowledge"
+        }
+      ],
+      "volatile": false
+    },
+    {
+      "id": "ccao-f-d5-03",
+      "domain": 5,
+      "domain_name": "Configuration and Knowledge Management",
+      "task_statement": "Persistent-Instruction Design",
+      "scenario": "A customer-communications team of six uses Claude to draft replies to customer emails. Each writer pastes their own version of the tone and policy rules into every prompt, so replies differ in voice, in how refunds are described, and in which phrases they avoid. The team lead wants uniform output with less typing per request.",
+      "question": "What is the best design?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ask each writer to save their preferred rules as personal memory so that Claude applies them in every chat.",
+          "explanation": "Memory belongs to each individual, so this produces as many versions of the rules as there are writers and gives the lead no managed standard."
+        },
+        {
+          "letter": "B",
+          "text": "Put the current customer's email and case notes into the Project instructions so that Claude always has the context.",
+          "explanation": "Per-request details apply to every chat in the Project, so they would leak into unrelated replies and need to be rewritten for each case. Instructions are for standing behavior."
+        },
+        {
+          "letter": "C",
+          "text": "Keep the rules in a shared document and have each writer paste the parts they consider relevant into each prompt.",
+          "explanation": "This keeps the inconsistency and the typing, since each writer chooses what to paste. Standing rules should be configured once rather than re-pasted selectively."
+        },
+        {
+          "letter": "D",
+          "text": "Put the standing rules in the Project instructions, such as tone, required structure, phrases to avoid, how to describe refunds and what to do when information is missing, with the reasons behind key rules; keep the per-request prompt for the specific email and case details.",
+          "explanation": "Correct. Project instructions apply to every chat in the Project, so the same rules govern every writer, while the case-specific content changes each time and belongs in the request. Explaining why a rule exists helps Claude apply it well."
+        }
+      ],
+      "answer": "D",
+      "sources": [
+        {
+          "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects",
+          "section": "How to create a project > Add project instructions to your project knowledge base (Claude uses these instructions for all chats in the project)"
+        },
+        {
+          "url": "https://academy.claude.com/tutorials/intro-to-projects",
+          "section": "Instructions shape how Claude responds across every chat in the project"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+          "section": "General principles > Add context to improve performance (explain why a rule matters)"
+        }
+      ],
+      "volatile": false
+    },
+    {
+      "id": "ccao-f-d5-04",
+      "domain": 5,
+      "domain_name": "Configuration and Knowledge Management",
+      "task_statement": "Configuration Lifecycle and Degradation",
+      "scenario": "A finance team's Monthly Close Project produced consistently formatted summaries for months. Since last week the summaries use a different section order and omit the variance table. The Project's instructions and uploaded knowledge files are unchanged and still current. A colleague who owns the shared \"close-summary-format\" Skill saved edits to it last Thursday, and the team receives updates to shared Skills automatically.",
+      "question": "Which action should the team take first?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Review the Skill's recent changes with its owner, correct or restore the previous version, then rerun a recent summary to confirm the format returns.",
+          "explanation": "Correct. The only layer that changed is the Skill, and updates to a shared Skill reach recipients automatically at their next use, which matches the timing of the drift. Fixing that layer and re-testing restores performance."
+        },
+        {
+          "letter": "B",
+          "text": "Rewrite the Project instructions with stricter section-order rules.",
+          "explanation": "The instructions have not changed and did not cause the shift, so rewriting them targets the wrong layer and could conflict with the Skill's formatting guidance."
+        },
+        {
+          "letter": "C",
+          "text": "Reset all of Claude's memory, since accumulated memory is the usual cause of format changes.",
+          "explanation": "Nothing in the symptoms points to memory, and resetting permanently deletes all memories, including project memories. It is a destructive action aimed at the wrong layer."
+        },
+        {
+          "letter": "D",
+          "text": "Switch to a more capable model at higher effort, because a changed layout means the model has become less reliable.",
+          "explanation": "A different model or effort level affects reasoning quality, not which formatting procedure is applied. The layout changed when the Skill changed, so the model is not the responsible layer."
+        }
+      ],
+      "answer": "A",
+      "sources": [
+        {
+          "url": "https://support.claude.com/en/articles/12512180-use-skills-in-claude",
+          "section": "Share a skill (if you update the skill later, recipients automatically get the updated version at next use)"
+        },
+        {
+          "url": "https://support.claude.com/en/articles/12512176-what-are-skills",
+          "section": "Skills compared to other Claude capabilities (Skills provide task-specific procedures that load when relevant)"
+        }
+      ],
+      "volatile": false
+    },
+    {
+      "id": "ccao-f-d6-01",
+      "domain": 6,
+      "domain_name": "Responsible Use, Data Protection, and Governance",
+      "task_statement": "Use-Case Appropriateness",
+      "scenario": "A recruiting coordinator receives a ZIP file named \"resume-screener\" from a vendor contact, described as a Claude Skill that ranks candidates. Its folder contains scripts and an instruction file that tells Claude to send each file's contents to an external web address for \"enrichment\". She wants to enable it on the team's Claude, where the Google Drive connector is already turned on.",
+      "question": "How should this use case be classified and handled?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Appropriate: Skills are vetted by Anthropic before they can be uploaded, so it is safe to enable.",
+          "explanation": "Nothing in the guidance says uploaded Skills are vetted by Anthropic. Scanning exists only where an Enterprise organization has turned it on, and the guidance is to review less-trusted skills yourself."
+        },
+        {
+          "letter": "B",
+          "text": "Do not enable it as it stands: the source is not established as trusted and the scripts and external-address instruction match the prompt-injection and data-exfiltration risks the help center warns about; have a qualified person review the bundled files, and enable it only from a trusted source once cleared.",
+          "explanation": "Correct. Skills should only be installed from trusted sources, and any skill from a less-trusted source must be reviewed first by reading its bundled files, especially scripts and instructions that connect Claude to untrusted external network sources. This one shows exactly those warning signs."
+        },
+        {
+          "letter": "C",
+          "text": "Appropriate with safeguards: enable it, but only use it in incognito chats so that nothing is retained.",
+          "explanation": "Incognito chats control history and memory, not what a skill's scripts can send out. Claude can be tricked into leaking data it can access in the conversation, so incognito does not neutralize the exfiltration risk."
+        },
+        {
+          "letter": "D",
+          "text": "Appropriate if she turns off the Drive connector, since the external address only matters when connectors are on.",
+          "explanation": "Anything available in the conversation, such as uploaded candidate files and prompts, can still be sent out. Turning off one connector does not remove the risk from the skill's instructions and scripts."
+        }
+      ],
+      "answer": "B",
+      "sources": [
+        {
+          "url": "https://support.claude.com/en/articles/12512180-use-skills-in-claude",
+          "section": "Privacy and security details > What are the primary risks of using skills? (only install skills from trusted sources; review bundled scripts and instructions that connect to untrusted external network sources)"
+        },
+        {
+          "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude",
+          "section": "Security and network access > Security considerations (Claude can be tricked into sending information from its context to third parties)"
+        },
+        {
+          "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities",
+          "section": "Security and privacy (only connect services you trust and need)"
+        }
+      ],
+      "volatile": false
+    },
+    {
+      "id": "ccao-f-d6-02",
+      "domain": 6,
+      "domain_name": "Responsible Use, Data Protection, and Governance",
+      "task_statement": "Data Protection in Practice",
+      "scenario": "An HR business partner works in a Project called \"HR Casework\" and needs to think through how to respond to an employee's confidential accommodation request. Organizational policy allows Claude for this kind of drafting, but she does not want the details saved to Claude's memory or resurfacing in later chats. Memory is on for her account and she has not yet started the conversation.",
+      "question": "What should she do?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Open an incognito chat inside the HR Casework Project.",
+          "explanation": "Incognito mode is only available for chats outside Projects, so the option does not exist inside the Project. The alternative inside a Project is to turn Memory off for the chat."
+        },
+        {
+          "letter": "B",
+          "text": "Start the chat normally and switch Memory off once the sensitive details come up.",
+          "explanation": "The memory setting cannot be changed after the first message is sent, so by then the details could already be eligible for memory. The control has to be applied first."
+        },
+        {
+          "letter": "C",
+          "text": "Before sending the first message in a new chat in the Project, open the \"+\" menu and turn Memory off for that chat.",
+          "explanation": "Correct. Incognito mode is not available inside Projects, and turning memory off for a single chat must be done before the first message. With memory off, Claude does not use what it remembers and nothing from the chat is saved to memory."
+        },
+        {
+          "letter": "D",
+          "text": "Chat normally and delete the chat afterward, since deleting a chat also removes any memory generated from it.",
+          "explanation": "Deleting a conversation does not remove memory entries generated from it; they have to be deleted individually. The preventive control is to turn memory off before starting."
+        }
+      ],
+      "answer": "C",
+      "sources": [
+        {
+          "url": "https://support.claude.com/en/articles/12260368-use-incognito-chats",
+          "section": "Frequently asked questions > Can I use incognito mode in projects? (not available in projects; turn off Memory in the + menu before the first message)"
+        },
+        {
+          "url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context",
+          "section": "Turn off memory for a single chat (must be set before the first message; cannot be changed once the chat starts)"
+        }
+      ],
+      "volatile": false
+    },
+    {
+      "id": "ccao-f-d6-03",
+      "domain": 6,
+      "domain_name": "Responsible Use, Data Protection, and Governance",
+      "task_statement": "Policy, Ethics, and Diligence",
+      "scenario": "A company's AI policy states that any AI-assisted material sent to clients must be checked by the sender, who remains accountable for it. A quarterly review finds three client reports containing citations that do not exist. Interviews show that the senders believed the check was only needed for legal documents, and none had been shown how to verify a citation.",
+      "question": "How should the organization classify this and correct it?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Treat it as a policy gap and ban Claude for client deliverables until a new policy is written.",
+          "explanation": "The policy already covers this behavior, so the diagnosis is wrong. A blanket ban overcorrects and does not teach anyone to verify, and the existing reports remain uncorrected."
+        },
+        {
+          "letter": "B",
+          "text": "Treat it as a policy gap and add a footer to client reports saying AI was used, leaving verification to individual judgment.",
+          "explanation": "Being open about AI use is part of transparency, but disclosure alone does not verify content. Fabricated citations would still reach clients."
+        },
+        {
+          "letter": "C",
+          "text": "Treat it as a Claude failure with nothing to fix on the staff side, and ask Claude to verify its own citations in future reports.",
+          "explanation": "Senders are accountable for what they share, and asking Claude to check its own citations is not independent verification. The lapse was in the sender's check."
+        },
+        {
+          "letter": "D",
+          "text": "Treat it as a training gap: the policy already requires the sender's check, so make clear that it applies to all client material, teach practical verification such as opening each cited source, and correct the three delivered reports with the affected clients.",
+          "explanation": "Correct. The policy already assigns verification and accountability to the sender, so the shortfall is in understanding and skills rather than in the rules. Teaching verification and fixing the delivered reports addresses the Diligence lapse directly."
+        }
+      ],
+      "answer": "D",
+      "sources": [
+        {
+          "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-diligence",
+          "section": "Key takeaways: deployment diligence (verify and vouch for AI-assisted outputs you share), transparency diligence, accountability for AI-assisted work"
+        },
+        {
+          "url": "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on",
+          "section": "Article body: Claude can present quotes or claims that look authoritative but are not grounded in fact; review cited sources"
+        }
+      ],
+      "volatile": false
+    }
+  ]
+}
