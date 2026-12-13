@@ -35,6 +35,10 @@ Maintained by **Paul Larionov**, Lead Engineer working on applied AI and agentic
 - **German guide**: [`guide_de.md`](./guide_de.md)
 - **Hindi guide**: [`guide_hi.md`](./guide_hi.md)
 
+## Download Ebooks
+
+- **Latest release**: [PDF + EPUB archives per language](https://github.com/paullarionov/claude-certified-architect/releases/latest). Each zip contains one language; `claude-certified-architect-guide-all-languages.zip` contains all of them.
+
 ## PDF Version
 
 - **English guide**: [`guide_en.pdf`](./pdf/guide_en.pdf)
