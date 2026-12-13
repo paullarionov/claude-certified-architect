@@ -11,6 +11,7 @@ on:
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
   group: release-ebooks
@@ -29,7 +30,24 @@ jobs:
         with:
           ref: main
 
+      - name: Wait for the other builds
+        id: builds
+        if: github.event_name == 'workflow_run'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: .github/scripts/builds-busy.sh
+
+      - uses: actions/setup-python@v5
+        if: steps.builds.outputs.busy == '0' || github.event_name == 'workflow_dispatch'
+        with:
+          python-version: '3.12'
+
+      - name: Install PyMuPDF
+        if: steps.builds.outputs.busy == '0' || github.event_name == 'workflow_dispatch'
+        run: pip install pymupdf
+
       - name: Publish release
+        if: steps.builds.outputs.busy == '0' || github.event_name == 'workflow_dispatch'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: .github/scripts/release-ebooks.sh
