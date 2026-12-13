@@ -41,8 +41,16 @@ jobs:
             if [ -z "$TITLE" ]; then
               TITLE="${file%.*}"
             fi
+            # Language from the file name as a BCP 47 tag (guide_pt-br.md -> pt-BR),
+            # so readers pick the right fonts, hyphenation and text-to-speech.
+            LANG_CODE="${file#guide_}"; LANG_CODE="${LANG_CODE%.*}"
+            LANG_TAG=$(echo "$LANG_CODE" | awk -F- '{ print (NF > 1) ? $1 "-" toupper($2) : $1 }')
+            DIR_ARGS=()
+            case "$LANG_CODE" in
+              ar|he|ur) DIR_ARGS=(-V dir=rtl --metadata page-progression-direction=rtl) ;;
+            esac
             # Use -f markdown-yaml_metadata_block to avoid issues with --- in some files
-            pandoc "$file" -o "epub/${file%.*}.epub" -f markdown-yaml_metadata_block+lists_without_preceding_blankline --lua-filter .github/workflows/epub-pre-to-lines.lua --metadata title="$TITLE" --css .github/workflows/epub-style.css
+            pandoc "$file" -o "epub/${file%.*}.epub" -f markdown-yaml_metadata_block+lists_without_preceding_blankline --lua-filter .github/workflows/epub-pre-to-lines.lua --metadata title="$TITLE" --metadata lang="$LANG_TAG" "${DIR_ARGS[@]}" --css .github/workflows/epub-style.css
           done
 
       - name: Commit EPUBs back to repo

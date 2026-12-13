@@ -1,10 +1,22 @@
 # Claude Certified Architect — Foundations
 
-This repository contains study materials for the **Claude Certified Architect — Foundations** certification.
+This repository contains study materials for the **Claude Certified Architect — Foundations** certification, plus original practice questions for all five Claude certification exams.
 
 Maintained by **Paul Larionov**, Lead Engineer working on applied AI and agentic engineering with Claude Code and MCP. Questions, ideas or feedback: [connect on LinkedIn](https://www.linkedin.com/in/paullarionov/).
 
 ![alt text](image.png)
+
+## All Claude Certification Exams
+
+| Exam | Level | Materials |
+|---|---|---|
+| [CCAO-F · Associate – Foundations](exams/ccao-f/README.md) | Foundations | [50 practice questions](exams/ccao-f/practice.en.md) |
+| [CCDV-F · Developer – Foundations](exams/ccdv-f/README.md) | Foundations | [50 practice questions](exams/ccdv-f/practice.en.md) |
+| [CCDV-P · Developer – Professional](exams/ccdv-p/README.md) | Professional | [50 practice questions](exams/ccdv-p/practice.en.md) |
+| [CCAR-F · Architect – Foundations](exams/ccar-f/README.md) | Foundations | Study guide in 18 languages (below), practical tests, Anki decks, [60 practice questions](exams/ccar-f/practice.en.md) |
+| [CCAR-P · Architect – Professional](exams/ccar-p/README.md) | Professional | [50 practice questions](exams/ccar-p/practice.en.md) |
+
+Not sure which one fits? See [which exam to take](exams/README.md#which-exam-to-take).
 
 ## Certificate Example
 

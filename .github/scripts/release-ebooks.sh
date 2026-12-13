@@ -26,6 +26,9 @@ if [[ -n "$last" ]]; then
   fi
 fi
 
+# Never publish broken ebooks: every PDF and EPUB must match its guide.
+python3 utils/check_artifacts.py --only markdown,pdf,epub
+
 declare -A names=(
   [ar]="Arabic" [de]="German" [en]="English" [es]="Spanish" [fr]="French"
   [he]="Hebrew" [hi]="Hindi" [it]="Italian" [ja]="Japanese" [ko]="Korean"

@@ -3300,6 +3300,7 @@ Lorsque Edit échoue en raison d'une correspondance de texte non unique :
 **Pourquoi A :** Procéder avec des hypothèses raisonnables énoncées élimine entièrement les allers-retours tout en gardant l'utilisateur informé et aux commandes. Les interprétations silencieuses prédéfinies (C) laissent les utilisateurs confus lorsque la réponse ne correspond pas à leur intention. Une limite d'une seule question (D) nécessite toujours des tours d'allers-retours. Un modèle de classification plus petit (B) ajoute de la latence et de la complexité d'infrastructure sans résoudre le problème UX fondamental.
 
 ---
+
 # Exercices pratiques
 
 ## Exercice 1 : Agent multi-outils avec logique d'escalade

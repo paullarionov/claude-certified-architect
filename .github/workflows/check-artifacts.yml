@@ -1,0 +1,81 @@
+name: Check Guides, Questions and Artifacts
+
+on:
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches: [main]
+    paths:
+      - 'guide_*.md'
+      - 'exams/**'
+      - 'utils/**'
+      - 'README.md'
+      - '.github/workflows/check-artifacts.yml'
+  workflow_run:
+    workflows:
+      - Build Guide Markdown to PDF and Commit
+      - Build Guide Markdown to EPUB and Commit
+      - Build Practical Tests to Anki and Commit
+    types: [completed]
+    branches: [main]
+  schedule:
+    - cron: '0 6 * * 1'
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  # Sources: what a pull request changes directly.
+  sources:
+    if: github.event_name != 'workflow_run'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Guides are safe to convert, links resolve
+        run: python3 utils/check_artifacts.py --only markdown,readme
+
+      - name: Question bank is valid
+        run: python3 utils/validate_questions.py ${{ github.event_name == 'schedule' && '--urls' || '' }}
+
+      - name: Practice pages match the question bank
+        run: python3 utils/build_exam_pages.py --check
+
+  # Artifacts: PDF, EPUB and Anki files are rebuilt by other workflows after a
+  # merge, so they are checked on main once those builds finish.
+  artifacts:
+    if: >-
+      github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' ||
+      (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    concurrency:
+      group: check-artifacts
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Wait for the other builds
+        id: builds
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: .github/scripts/builds-busy.sh
+
+      - uses: actions/setup-python@v5
+        if: steps.builds.outputs.busy == '0'
+        with:
+          python-version: '3.12'
+
+      - name: Install PyMuPDF
+        if: steps.builds.outputs.busy == '0'
+        run: pip install pymupdf
+
+      - name: PDF, EPUB, Anki and README links are complete and current
+        if: steps.builds.outputs.busy == '0'
+        run: python3 utils/check_artifacts.py

@@ -50,7 +50,7 @@
         "A": "That discards the requested action.",
         "B": "The client still owes the lookup.",
         "C": "Text can accompany a pending tool request.",
-        "D": "The pending client call requires execution before continuation."
+        "D": "A stop_reason of tool_use means Claude is waiting on a client tool: run it, append the response unchanged as the assistant turn, then send a user message with one tool_result per tool_use block, matched by tool_use_id."
       },
       "sources": [
         {
@@ -80,7 +80,7 @@
       "answer": "B",
       "explanations": {
         "A": "Identity carries no completion evidence.",
-        "B": "The subtype distinguishes normal completion from hitting the turn cap.",
+        "B": "The ResultMessage subtype is the primary termination check: only success means Claude finished normally and includes the result field, while error_max_turns means the maxTurns limit was hit before the task finished.",
         "C": "Error terminations also produce results.",
         "D": "A call does not establish completion."
       },
@@ -111,7 +111,7 @@
       },
       "answer": "A",
       "explanations": {
-        "A": "The server can resume from its pending blocks.",
+        "A": "On pause_turn the server-tool loop hit its iteration limit (10 by default). Add the response content unchanged as the assistant message, including unresolved server_tool_use blocks, and resend with the same tools and no user message after it.",
         "B": "That drops server tool state.",
         "C": "The pending work belongs to the server.",
         "D": "The documented continuation requires no intervening user message."
@@ -141,7 +141,7 @@
       "explanations": {
         "A": "The initial context cost is already incurred.",
         "B": "The main context still absorbs all evidence.",
-        "C": "Intermediate tool output stays in each worker's context.",
+        "C": "Each subagent runs in its own conversation; its intermediate tool calls and results stay inside it and only its final message returns to the parent, so the coordinator receives concise summaries instead of full traces.",
         "D": "That duplicates work and misses the other targets."
       },
       "sources": [
@@ -171,7 +171,7 @@
       },
       "answer": "A",
       "explanations": {
-        "A": "The second task receives its required input.",
+        "A": "Anthropic's parallel-calling guidance says calls whose parameters depend on earlier results must run sequentially, never in parallel with guessed or placeholder values, so the survey has to finish before estimation starts.",
         "B": "A title supplies no dimensions.",
         "C": "Every worker still lacks the survey.",
         "D": "Agreement cannot replace measurement."
@@ -204,7 +204,7 @@
       "answer": "B",
       "explanations": {
         "A": "The distinguishing facts are still absent.",
-        "B": "A fresh worker receives the task details through that prompt.",
+        "B": "A non-fork subagent starts fresh, without the parent's conversation history; the Agent tool's prompt string is the only content passed from the parent, so file paths and decisions like the chosen theme must go in that prompt.",
         "C": "The worker lacks the parent conversation.",
         "D": "Access cannot identify the selected fixture."
       },
@@ -234,7 +234,7 @@
         "A": "The request remains ambiguous.",
         "B": "Other agents may share the same tools.",
         "C": "Depth does not select a specialist.",
-        "D": "Explicit invocation identifies the intended specialist."
+        "D": "The SDK docs say to request a specific subagent by mentioning it by name in the prompt (for example, \"Use the code-reviewer agent to...\"), which targets the parser specialist without editing either AgentDefinition description."
       },
       "sources": [
         {
@@ -263,7 +263,7 @@
       },
       "answer": "A",
       "explanations": {
-        "A": "The check occurs before the side effect.",
+        "A": "PreToolUse fires before the tool runs, and a callback returning permissionDecision \"deny\" stops the call, so the registry check blocks unapproved publication before any side effect; onFailure \"block\" also blocks if the check crashes.",
         "B": "Completion status cannot authorize a prior action.",
         "C": "Instruction following supplies no mandatory registry check.",
         "D": "Publication has already happened."
@@ -299,7 +299,7 @@
       },
       "answer": "A",
       "explanations": {
-        "A": "The human response controls whether execution proceeds.",
+        "A": "A canUseTool callback fires when Claude wants a tool nothing earlier in the permission flow approved; your app can show the request to a person and return allow or deny, so the operator's answer decides whether the tool runs.",
         "B": "The decision arrives too late.",
         "C": "Visibility alone does not gate execution.",
         "D": "A prediction is not authorization."
@@ -338,7 +338,7 @@
         "A": "Logging does not replace arguments.",
         "B": "Deferral drops the rewritten input.",
         "C": "The current write has already used its arguments.",
-        "D": "The hook passes the modified input to the approval flow."
+        "D": "The SDK ignores updatedInput unless it sits inside hookSpecificOutput (with hookEventName); pairing it with permissionDecision \"ask\" shows the rewritten input to the user for approval, while \"defer\" would drop it."
       },
       "sources": [
         {
@@ -368,7 +368,7 @@
       "answer": "B",
       "explanations": {
         "A": "An extension still describes an argument.",
-        "B": "Tool event matchers select by tool name.",
+        "B": "For tool hooks the matcher is tested against the tool name (Write, Bash, mcp__server__action), not arguments. Match Write and read tool_input from the PreToolUse input data to check the file path.",
         "C": "The session ID is not the event's matching value.",
         "D": "More path detail still misses the tool name."
       },
@@ -402,7 +402,7 @@
         "A": "No pretranslation checkpoint is introduced.",
         "B": "Inspection cannot interrupt the combined output.",
         "C": "Translation depends on validated text.",
-        "D": "The caller controls progression between stages."
+        "D": "Anthropic recommends explicit prompt chaining, separate sequential API calls, when you need to inspect intermediate outputs or enforce a pipeline structure; each step is its own call, so you can review the transcript before translation runs."
       },
       "sources": [
         {
@@ -430,7 +430,7 @@
         "A": "That fragments a single local operation.",
         "B": "Plan comparison adds unnecessary coordination.",
         "C": "The target is already supplied.",
-        "D": "The task has no independent workstreams needing isolation."
+        "D": "Anthropic warns that recent models may spawn subagents where a direct approach suffices and suggests telling Claude to work directly on simple tasks such as single-file edits instead of delegating."
       },
       "sources": [
         {
@@ -457,7 +457,7 @@
       "explanations": {
         "A": "Recency still controls selection.",
         "B": "A title does not restore history.",
-        "C": "An explicit identifier selects the intended conversation.",
+        "C": "Continue picks the most recent session in the current directory, while resume takes a specific session ID, which the docs say is required when several sessions exist or you need one that isn't the most recent.",
         "D": "Multiple histories share that directory."
       },
       "sources": [
@@ -488,7 +488,7 @@
       "answer": "B",
       "explanations": {
         "A": "They lack the approved discussion.",
-        "B": "Each branch gets an independent history initialized from the baseline.",
+        "B": "Forking (resume with fork_session / forkSession) creates a new session with its own ID that starts from a copy of the original's history; the baseline's ID and history stay unchanged, giving independent branches.",
         "C": "The second inherits the first trial's choices.",
         "D": "Both append to the original conversation."
       },
@@ -516,7 +516,7 @@
       "answer": "B",
       "explanations": {
         "A": "Naming a directory does not transfer data.",
-        "B": "Cross-host resumption needs access to persisted history.",
+        "B": "Session files are local to the machine that created them. To resume on another host, attach a sessionStore adapter that mirrors transcripts to a shared backend (or move the .jsonl file), resuming from a matching cwd.",
         "C": "Generation capacity cannot recover absent state.",
         "D": "A new identifier does not locate the old history."
       },
@@ -550,7 +550,7 @@
         "A": "Output format does not define input scale.",
         "B": "Presence cannot distinguish competing units.",
         "C": "A version label leaves the units unclear.",
-        "D": "The distinction is semantic even when the numeric type matches."
+        "D": "Anthropic calls detailed descriptions by far the most important factor in tool performance, including what each parameter means and how it affects behavior; stating that opacity is a percentage and its range removes the ambiguity that a numeric type can't."
       },
       "sources": [
         {
@@ -578,7 +578,7 @@
         "A": "The same structural ambiguity remains.",
         "B": "Output prose does not demonstrate input nesting.",
         "C": "They omit the failing structure.",
-        "D": "Concrete calls demonstrate structure across levels."
+        "D": "The optional input_examples field holds schema-valid example inputs and is recommended for complex tools with nested objects or format-sensitive parameters, so examples with transfers placed under the correct leg show Claude the structure."
       },
       "sources": [
         {
@@ -609,7 +609,7 @@
       "explanations": {
         "A": "The client loses actionable feedback.",
         "B": "That conceals the failed reservation.",
-        "C": "A business conflict is a tool execution failure the model can address.",
+        "C": "The MCP spec treats business-logic failures as tool execution errors: return them in the tool result with isError: true and actionable feedback, which clients should pass to the model so it can self-correct, for example by picking another slot.",
         "D": "The method was recognized."
       },
       "sources": [
@@ -636,7 +636,7 @@
       "answer": "B",
       "explanations": {
         "A": "That implies a recognized operation.",
-        "B": "Dispatch failed before tool execution.",
+        "B": "The MCP spec lists an unknown tool as a protocol error, returned as a standard JSON-RPC error, unlike tool execution errors (API, validation or business-logic failures) that go in a result with isError: true.",
         "C": "There is no implementation to run.",
         "D": "A success envelope hides the dispatch failure."
       },
@@ -665,7 +665,7 @@
       "explanations": {
         "A": "Edit stays available.",
         "B": "That excludes the needed operation.",
-        "C": "An explicit tool list restricts this worker.",
+        "C": "If tools is omitted, a subagent inherits every tool available to subagents; listing tools gives it only those, plus Read, Write and Edit when memory is enabled. With no memory, [\"Read\"] keeps the reviewer read-only.",
         "D": "Omission makes eligible tools available."
       },
       "sources": [
@@ -696,7 +696,7 @@
       "answer": "B",
       "explanations": {
         "A": "A tool call remains optional.",
-        "B": "The named choice selects the required function.",
+        "B": "tool_choice {\"type\": \"tool\", \"name\": \"measure_canvas\"} forces Claude to call that specific tool while all tools stay registered; auto leaves the call optional and any lets Claude pick any tool.",
         "C": "That disables the required call.",
         "D": "Another registered tool could be chosen."
       },
@@ -726,7 +726,7 @@
         "A": "That follows your account across projects.",
         "B": "Documentation does not register a server.",
         "C": "Local configuration stays private.",
-        "D": "The definition travels with the repository."
+        "D": "Project-scoped MCP servers are stored in .mcp.json at the project root and shared through version control, while local scope (the default) and user scope live in ~/.claude.json and stay private to you."
       },
       "sources": [
         {
@@ -766,7 +766,7 @@
         "A": "The connection is configured outside that prompt.",
         "B": "Each edit breaks the previous configuration.",
         "C": "Prose does not replace the connection URL.",
-        "D": "Claude Code expands variables in .mcp.json."
+        "D": "Claude Code expands environment variables in .mcp.json, including in a server's url, using ${VAR} or ${VAR:-default}, so one committed file can resolve to each workstation's own server URL."
       },
       "sources": [
         {
@@ -795,7 +795,7 @@
       },
       "answer": "A",
       "explanations": {
-        "A": "Local registration combines user privacy and project specificity.",
+        "A": "Local scope, the default, loads a server only in the project where you added it and keeps it private, stored in ~/.claude.json under that project's path; user scope loads in all your projects, which explains the leak.",
         "B": "User scope spans projects.",
         "C": "The definition would be shared.",
         "D": "A description leaves registration scope unchanged."
@@ -833,7 +833,7 @@
       "explanations": {
         "A": "That excludes the very files being missed.",
         "B": "Empty files have no matching text.",
-        "C": "Matching paths works independently of file contents.",
+        "C": "The Glob tool finds files by name pattern, so a recursive pattern such as **/*.fixture lists every matching path regardless of contents, whereas Grep searches file contents and cannot match an empty file.",
         "D": "Sampling cannot enumerate unknown paths."
       },
       "sources": [
@@ -864,7 +864,7 @@
       "answer": "B",
       "explanations": {
         "A": "The ambiguity remains or increases.",
-        "B": "The longer match identifies exactly one occurrence.",
+        "B": "Edit requires old_string to appear exactly once; when it repeats, Claude must supply a longer string with enough surrounding context to pin down one occurrence, or set replace_all: true, which would change every copy.",
         "C": "That targets every copy.",
         "D": "Selection depends on the old text."
       },
@@ -891,7 +891,7 @@
       },
       "answer": "A",
       "explanations": {
-        "A": "Relative imports use the containing file's directory.",
+        "A": "CLAUDE.md @imports accept relative and absolute paths, and relative paths resolve relative to the file containing the import, not the working directory, so the path must be rewritten from the moved file's location.",
         "B": "The import is relative to the file.",
         "C": "The shell location does not establish this base.",
         "D": "Depth cannot repair the wrong location."
@@ -919,7 +919,7 @@
       },
       "answer": "A",
       "explanations": {
-        "A": "User instructions cover your projects without changing shared files.",
+        "A": "~/.claude/CLAUDE.md holds user instructions: personal preferences that load in all your projects and are shared only with you, unlike project CLAUDE.md (shared via source control) or CLAUDE.local.md (current project only).",
         "B": "That covers only a fraction of your work.",
         "C": "That exceeds the intended audience.",
         "D": "Teammates would receive a personal preference."
@@ -950,7 +950,7 @@
         "A": "Operators lose the required command.",
         "B": "Better matching still permits automatic invocation.",
         "C": "That hides the user-facing invocation instead.",
-        "D": "This prevents autonomous invocation while retaining the slash command."
+        "D": "With disable-model-invocation: true in the skill's frontmatter, Claude can't invoke the skill on its own, but you can still run /skill-name yourself; the docs recommend it for side-effect workflows like /deploy."
       },
       "sources": [
         {
@@ -975,7 +975,7 @@
       },
       "answer": "A",
       "explanations": {
-        "A": "Indexes start at zero so one selects the second value.",
+        "A": "$ARGUMENTS[N] accesses one argument by 0-based index, so $ARGUMENTS[1] (or the shorthand $1) is the second argument, while plain $ARGUMENTS expands to all arguments.",
         "B": "The unindexed form expands the entire string.",
         "C": "Two addresses a third argument.",
         "D": "Zero selects the source tag."
@@ -1004,7 +1004,7 @@
       "answer": "B",
       "explanations": {
         "A": "Prose does not configure loading.",
-        "B": "Claude Code reads paths for conditional rule loading.",
+        "B": "paths is the only frontmatter field Claude Code reads from a rule; it takes glob patterns, and the rule then applies only when Claude works with matching files. Other fields such as files are silently ignored.",
         "C": "That field is ignored too.",
         "D": "That makes it broadly available."
       },
@@ -1038,7 +1038,7 @@
         "A": "Startup alone omits the relevant event.",
         "B": "Its path falls outside the pattern.",
         "C": "Naming the rule is different from reading a matching translation.",
-        "D": "Reading a matching file activates the conditional rule."
+        "D": "A path-scoped rule loads on demand when Claude uses Read, Write or Edit on a file matching its paths globs (or cats a matching file), not at session start, so reading a matching translation file triggers it."
       },
       "sources": [
         {
@@ -1065,7 +1065,7 @@
       "explanations": {
         "A": "Planning is insufficient for a filesystem guarantee.",
         "B": "That relaxes edit review.",
-        "C": "Shell activity during planning can still modify files.",
+        "C": "Plan mode usually blocks edits through Claude's file tools until you approve, but Claude still runs shell commands to explore, and the docs warn a shell command during planning can change files, so shell writes need separate controls.",
         "D": "Review cannot prevent the original writes."
       },
       "sources": [
@@ -1098,7 +1098,7 @@
         "A": "Documentation leaves the startup mode unchanged.",
         "B": "Model choice does not select plan mode.",
         "C": "Other terminal users remain unaffected.",
-        "D": "The project setting selects the terminal's starting mode."
+        "D": "To make plan mode the default for a project's terminal sessions, set permissions.defaultMode to \"plan\" in the project's .claude/settings.json; project values outrank ~/.claude/settings.json under settings precedence."
       },
       "sources": [
         {
@@ -1128,7 +1128,7 @@
       "answer": "B",
       "explanations": {
         "A": "Confidence supplies no test result.",
-        "B": "A pass or fail check lets Claude iterate against the defect.",
+        "B": "The best-practices guide says to give Claude a check that returns pass or fail, such as a test file; Claude then makes the change, runs the check, reads any failure and fixes it, instead of stopping when the work only looks done.",
         "C": "That leaves the precise failure unspecified.",
         "D": "Scope expansion gives no acceptance signal."
       },
@@ -1157,7 +1157,7 @@
       "explanations": {
         "A": "Later edits escape validation.",
         "B": "Successful exit leaves completion unblocked.",
-        "C": "This blocks stopping and returns the compiler feedback.",
+        "C": "In a Stop hook, exit code 2 is what blocks the stop, and whatever the command writes to stderr is returned to Claude as the reason it can't finish, so the compiler output must be redirected to stderr.",
         "D": "Claude receives no blocking reason."
       },
       "sources": [
@@ -1183,7 +1183,7 @@
       },
       "answer": "A",
       "explanations": {
-        "A": "Startup metadata exposes loaded plugins and installation failures.",
+        "A": "In headless runs, the system/init event lists plugins that loaded (plugins) and load-time errors (plugin_errors, including unsatisfied dependency versions); the docs recommend checking these fields to fail CI when a plugin doesn't load.",
         "B": "An installed directory can still fail to load.",
         "C": "A mention does not establish successful loading.",
         "D": "Length provides no dependency evidence."
@@ -1215,7 +1215,7 @@
       },
       "answer": "A",
       "explanations": {
-        "A": "Later lifecycle messages can follow a result.",
+        "A": "The headless docs say to find each result message by its type, because a message such as a task notification can follow a result and start another turn, so the last stream-json line isn't necessarily the result.",
         "B": "Size does not identify the event.",
         "C": "The number of later events can vary.",
         "D": "A fragment lacks result semantics."
@@ -1249,7 +1249,7 @@
       "explanations": {
         "A": "Length does not filter irrelevant findings.",
         "B": "That broadens review beyond the protocol.",
-        "C": "This ties reports to the acceptance contract.",
+        "C": "The best-practices guide recommends reviewing against your spec: check each requirement and report only gaps that affect correctness, skipping style, since a reviewer asked to find problems will always find something.",
         "D": "A quota encourages marginal reports."
       },
       "sources": [
@@ -1277,7 +1277,7 @@
       "explanations": {
         "A": "A score alone supplies no inclusion rule.",
         "B": "That retains the false positive at equality.",
-        "C": "The decision boundary is now explicit.",
+        "C": "Anthropic's guidance is to be specific about constraints, since Claude is like a capable new employee lacking your norms; good success criteria are specific and measurable, so state \"more than two days; exactly two is not flagged.\"",
         "D": "Caution leaves the threshold undefined."
       },
       "sources": [
@@ -1307,7 +1307,7 @@
       },
       "answer": "A",
       "explanations": {
-        "A": "Variation separates the incidental feature from the rule.",
+        "A": "Anthropic says few-shot examples should be diverse, covering edge cases and varying enough that Claude doesn't pick up unintended patterns, so include stamped and unstamped forms in both classes.",
         "B": "That strengthens the spurious association.",
         "C": "This preserves the same correlation.",
         "D": "Ordering does not supply counterexamples."
@@ -1336,7 +1336,7 @@
       "answer": "B",
       "explanations": {
         "A": "That increases the ambiguous material.",
-        "B": "Explicit boundaries distinguish examples from current data.",
+        "B": "Anthropic recommends wrapping examples in <example> tags (several in <examples>) so Claude can tell them apart from instructions, and putting variable input in its own tag such as <input> to reduce misinterpretation.",
         "C": "Language choice does not mark the boundary.",
         "D": "The expected mapping becomes less clear."
       },
@@ -1368,7 +1368,7 @@
       "answer": "B",
       "explanations": {
         "A": "A fence cannot enforce the object structure.",
-        "B": "JSON outputs constrain the final response structure.",
+        "B": "JSON outputs, set with output_config.format of type json_schema, control the format of Claude's response itself; listing keys under required makes the final record include them, unlike prompt examples that only guide generation.",
         "C": "Examples guide generation without enforcing keys.",
         "D": "Tool input validation targets another boundary."
       },
@@ -1402,7 +1402,7 @@
         "A": "Selection alone does not enforce parameter shape.",
         "B": "A rationale supplies no schema enforcement.",
         "C": "That validates the response instead of the call.",
-        "D": "Strict tool use constrains function parameters."
+        "D": "JSON outputs control what Claude says, while strict tool use validates how Claude calls your functions; setting strict: true on the tool enforces its input_schema, so arguments arrive correctly typed with required fields present."
       },
       "sources": [
         {
@@ -1439,7 +1439,7 @@
       },
       "answer": "A",
       "explanations": {
-        "A": "Truncation can interrupt a schema-constrained response.",
+        "A": "The structured outputs docs note that a response stopped at max_tokens may be incomplete and not match the schema; the documented fix is to retry with a higher max_tokens value to get the complete output.",
         "B": "Syntactic repair may lose required content.",
         "C": "That fabricates data.",
         "D": "That worsens the binding constraint."
@@ -1469,7 +1469,7 @@
       "explanations": {
         "A": "Length cannot supply missing source evidence.",
         "B": "That encourages filling a gap.",
-        "C": "The retry has a concrete evidence test and an abstention path.",
+        "C": "Anthropic's hallucination guidance: have Claude cite a supporting quote for each claim and retract any claim it can't support, and explicitly allow it to say it doesn't know, giving the retry an abstention path.",
         "D": "Consistency does not prove attribution."
       },
       "sources": [
@@ -1501,7 +1501,7 @@
       "explanations": {
         "A": "Caption order has no relation to input order.",
         "B": "That identifies the group but cannot distinguish records.",
-        "C": "Batch results can arrive in a different order.",
+        "C": "Batch results can be returned in any order and might not match the order requests were submitted, so the docs say to always match results to requests using each request's custom_id.",
         "D": "Ordering still lacks a guarantee."
       },
       "sources": [
@@ -1529,7 +1529,7 @@
       "explanations": {
         "A": "Individual outcomes can differ.",
         "B": "Renaming does not remove duplicate work.",
-        "C": "Canceled batches may still contain completed items.",
+        "C": "Canceling sets processing_status to canceling, and the batch ends as ended with possibly partial results; each request then has a type (succeeded, errored, canceled, expired), so resubmit only the requests that didn't succeed.",
         "D": "That status is transitional."
       },
       "sources": [
@@ -1562,7 +1562,7 @@
         "A": "That directly reuses the rationale.",
         "B": "A fork carries the earlier reasoning.",
         "C": "Explicit copying reintroduces the unwanted context.",
-        "D": "The worker assesses the supplied artifacts without the parent transcript."
+        "D": "A non-fork subagent starts fresh, without the parent's conversation or tool results; it receives only its own system prompt and the Agent tool's prompt, so passing just the diff and spec gives an assessment free of the author's reasoning."
       },
       "sources": [
         {
@@ -1596,7 +1596,7 @@
       "answer": "B",
       "explanations": {
         "A": "Extra reviewers do not create the gate.",
-        "B": "Separate calls expose findings before implementation.",
+        "B": "Anthropic recommends explicit prompt chaining when you need to inspect intermediate outputs: each step is a separate API call, so you can review the findings and branch before the fix step runs.",
         "C": "Edits precede approval.",
         "D": "Approval still comes after changes."
       },
@@ -1629,7 +1629,7 @@
       "explanations": {
         "A": "Earlier module states disappear.",
         "B": "The exact per-module status is still missing.",
-        "C": "Explicit fields make completed and pending work distinguishable.",
+        "C": "Anthropic's state-management guidance says to track structured information such as test results or task status in JSON or another structured format, keeping freeform notes for general progress, so each module's status stays explicit after context turnover.",
         "D": "A count cannot identify completed modules."
       },
       "sources": [
@@ -1657,7 +1657,7 @@
       "explanations": {
         "A": "Extra turns leave the tool unavailable.",
         "B": "Writing files does not request user input.",
-        "C": "The callback needs a permitted clarification tool.",
+        "C": "AskUserQuestion is available by default, but if you pass a tools array (for example a read-only Read, Glob, Grep agent) you must include AskUserQuestion, or Claude can't ask clarifying questions through your canUseTool callback.",
         "D": "That guesses the user's intention."
       },
       "sources": [
@@ -1684,7 +1684,7 @@
       "answer": "B",
       "explanations": {
         "A": "A guess overwrites the user's choice.",
-        "B": "The custom answer carries the actual destination.",
+        "B": "The SDK docs say to add an \"Other\" choice that accepts typed text and to return the user's custom text as the answer value, not the word \"Other\".",
         "C": "That reproduces the information loss.",
         "D": "The destination remains missing."
       },
@@ -1711,7 +1711,7 @@
       },
       "answer": "A",
       "explanations": {
-        "A": "The failure stays distinguishable from a successful empty search across both boundaries.",
+        "A": "A failed client tool should return a tool_result with is_error: true and an instructive message. Only a subagent's final message reaches the parent, so the worker's summary must also report the failure, not an empty result.",
         "B": "Valid empty searches might never terminate.",
         "C": "The coordinator still cannot tell them apart.",
         "D": "The parent receives only the final report."
@@ -1747,7 +1747,7 @@
       },
       "answer": "A",
       "explanations": {
-        "A": "Intermediate exploration stays outside the main transcript.",
+        "A": "A subagent runs in its own conversation; its intermediate tool calls and results stay inside it and only the final message returns, which the docs cite for keeping long output such as wide searches out of the main conversation.",
         "B": "That adds more unrelated text.",
         "C": "The parent still receives the bulk data.",
         "D": "The main context is already filled."
@@ -1780,7 +1780,7 @@
       "answer": "B",
       "explanations": {
         "A": "Size gives no routing evidence.",
-        "B": "Durable notes survive context changes and the path reaches new workers.",
+        "B": "Fresh subagents get no parent history, only their prompt string, so paths must be passed explicitly. Anthropic also recommends persisting progress in files (progress notes, tests.json, git) that later context windows can read instead of rediscovering.",
         "C": "The discovery cost repeats.",
         "D": "Fresh workers lack that history."
       },
@@ -1815,7 +1815,7 @@
       },
       "answer": "A",
       "explanations": {
-        "A": "The sample provides reference judgments for the unmeasured group.",
+        "A": "Anthropic's eval principles say evals should mirror the real task distribution and use specific, measurable metrics such as accuracy; grading a sample of accepted items against reference labels measures the error rate no one currently checks.",
         "B": "Self-reports supply no reference labels.",
         "C": "The accepted group remains unobserved.",
         "D": "Volume alone cannot reveal correctness."
@@ -1854,7 +1854,7 @@
         "A": "Detail does not establish provenance.",
         "B": "It lacks a claim-to-source mapping.",
         "C": "Confidence cannot locate supporting text.",
-        "D": "Reviewers can inspect the evidence behind each attribution."
+        "D": "Anthropic's hallucination guidance says to make responses auditable by having Claude cite quotes and sources for each claim, and to retract any claim it can't back with a supporting quote."
       },
       "sources": [
         {
@@ -1881,7 +1881,7 @@
       "explanations": {
         "A": "Neither document supports the composite.",
         "B": "Model agreement cannot resolve source disagreement.",
-        "C": "It retains traceable claims and makes uncertainty explicit.",
+        "C": "Anthropic's guidance is to let Claude admit uncertainty, restrict it to the supplied documents, and cite sources for each claim, so an unresolved disagreement is reported with both accounts cited rather than one route presented as fact.",
         "D": "Length supplies no resolution rule."
       },
       "sources": [

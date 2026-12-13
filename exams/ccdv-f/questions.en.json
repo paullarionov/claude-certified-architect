@@ -65,7 +65,7 @@
         "A": "That loses isolation and requires maintenance.",
         "B": "The team would operate those workers.",
         "C": "Suggested code does not perform the work.",
-        "D": "A cloud environment gives every session its own isolated container that Anthropic operates, so the team runs nothing."
+        "D": "In a cloud environment (the default) Anthropic runs an isolated container for each session, and the comparison lists \"Nothing\" under what you operate; self-hosted sandboxes are only for tools that must run on your own infrastructure."
       },
       "sources": [
         {
@@ -97,7 +97,7 @@
         "A": "More reasoning leaves the check discretionary.",
         "B": "That checks work after drafting.",
         "C": "Drafting may precede validation.",
-        "D": "A fixed sequence makes the check a prerequisite."
+        "D": "The docs say explicit prompt chaining (separate, sequential API calls) is still useful when you must enforce a specific pipeline structure; making drafting a later call that runs only after the checker passes guarantees the order."
       },
       "sources": [
         {
@@ -123,7 +123,7 @@
       "answer": "B",
       "explanations": {
         "A": "The redundant tests fail to partition the work.",
-        "B": "Independent workers contain verbose intermediate output.",
+        "B": "Each subagent runs in its own conversation, so its intermediate tool calls and results (the verbose logs) stay inside it and only its final message returns to the parent; independent subagents can also run in parallel.",
         "C": "One success cannot describe both targets.",
         "D": "The comparator still processes every line."
       },
@@ -154,7 +154,7 @@
       },
       "answer": "A",
       "explanations": {
-        "A": "It tells the parent when to use the specialist.",
+        "A": "In AgentDefinition, the required `description` field is the natural-language description of when to use the agent; the `prompt` only shapes behaviour after delegation, so a vague description like \"helper\" rarely gets chosen.",
         "B": "The footer arrives after selection.",
         "C": "It defines capabilities rather than the routing description.",
         "D": "Identity does not describe the specialty."
@@ -185,7 +185,7 @@
         "A": "The render may happen much later.",
         "B": "The tool has yet to execute.",
         "C": "The launch says nothing about a particular return value.",
-        "D": "It fires after a tool returns a result."
+        "D": "The SDK fires PostToolUse after a tool has returned a result, so a callback there receives the completed output; PreToolUse fires when a tool is about to be called, before any result exists."
       },
       "sources": [
         {
@@ -211,7 +211,7 @@
       "answer": "B",
       "explanations": {
         "A": "Completion remains discretionary.",
-        "B": "This bounds turns independently of estimated spend.",
+        "B": "`max_turns` caps the number of turns (default: no limit) and ends the run with `error_max_turns`; `max_budget_usd` stops at an estimated spend, so the number of turns it allows varies with each turn's cost.",
         "C": "Cost per turn can vary.",
         "D": "Input brevity imposes no turn ceiling."
       },
@@ -242,7 +242,7 @@
       },
       "answer": "A",
       "explanations": {
-        "A": "The launch acknowledgement precedes the report.",
+        "A": "A spawned subagent runs in the background by default: the Agent tool result has status \"async_launched\" and the report arrives in a later turn, so the comparison must wait for that report (or a blocking call returning \"completed\").",
         "B": "It indicates launch only.",
         "C": "Duplication supplies no completion check.",
         "D": "The task still requires its report."
@@ -271,7 +271,7 @@
       "answer": "B",
       "explanations": {
         "A": "The cycle can continue longer.",
-        "B": "A failure result may lead to another tool call.",
+        "B": "After a tool_result with `is_error: true`, Claude might call the tool again with a new tool_use block, so the docs tell you to limit how many retries your loop allows; then report the failure instead of looping.",
         "C": "That conceals the service failure.",
         "D": "A longer message does not bound execution."
       },
@@ -302,7 +302,7 @@
       },
       "answer": "A",
       "explanations": {
-        "A": "A fresh worker does not receive the parent's conversation.",
+        "A": "A non-fork subagent starts without the parent's conversation history; the Agent tool's prompt string is the only content passed from parent to subagent, so decisions it needs must be written into that prompt.",
         "B": "The worker still lacks the final decision.",
         "C": "The filename does not encode the discussion.",
         "D": "The missing fact is a decision, not a permission."
@@ -331,7 +331,7 @@
       "answer": "B",
       "explanations": {
         "A": "That discards earlier clues.",
-        "B": "The client supplies conversational history on each request.",
+        "B": "The Messages API is stateless, so every request carries the full history: append the response `content` unchanged as an `assistant` message (thinking and tool_use blocks included), then add the next `user` message.",
         "C": "A request identifier contains no conversation content.",
         "D": "Connection reuse supplies no message history."
       },
@@ -361,7 +361,7 @@
         "A": "That interrupts the required adjacency.",
         "B": "Client results belong in the user turn.",
         "C": "The expected result block is missing.",
-        "D": "Results must lead the user content array."
+        "D": "In the user message that carries tool results, the `tool_result` blocks must come first in the content array and any text must come after all of them; the results must also directly follow the tool_use message."
       },
       "sources": [
         {
@@ -390,7 +390,7 @@
       },
       "answer": "A",
       "explanations": {
-        "A": "Individual deltas can contain incomplete JSON.",
+        "A": "Tool input streams as `input_json_delta` events whose `partial_json` values are fragments of one JSON string; the docs say to accumulate them and parse once `content_block_stop` arrives, or use the SDK streaming helpers.",
         "B": "That loses the beginning of the object.",
         "C": "Artificial closings cannot reconstruct split values.",
         "D": "String boundaries can cross events."
@@ -420,7 +420,7 @@
       "explanations": {
         "A": "That treats the end as inclusive.",
         "B": "Page 4 is also before the exclusive end.",
-        "C": "PDF page numbers start at one and exclude the ending page.",
+        "C": "Citation page numbers are 1-indexed with an exclusive end page, so `start_page_number` 3 with `end_page_number` 5 covers pages 3 and 4 only.",
         "D": "That shifts a one-based start forward."
       },
       "sources": [
@@ -449,7 +449,7 @@
         "A": "That exposes content before authorization.",
         "B": "A name does not authorize access.",
         "C": "Other users' files can resolve in that workspace.",
-        "D": "Workspace access alone does not establish application-user ownership."
+        "D": "Files are scoped to the workspace they were uploaded in and any request in that workspace can reference them, so the docs say never to accept file IDs from untrusted sources; your app must check ownership per user."
       },
       "sources": [
         {
@@ -481,7 +481,7 @@
         "A": "The caveat remains ineligible.",
         "B": "Title metadata is outside the citable source.",
         "C": "More metadata leaves the caveat outside the source.",
-        "D": "Source content is eligible for citation."
+        "D": "Only text inside a document's `source` content can be cited; `title` and `context` are passed to the model but not used toward cited content, so the caveat must move into the source text."
       },
       "sources": [
         {
@@ -508,7 +508,7 @@
       "explanations": {
         "A": "The file remains outside shared configuration.",
         "B": "Other users do not receive those settings.",
-        "C": "This is the shared project settings file.",
+        "C": "Committing `.claude/settings.json` gives everyone who clones the repository the same permissions, hooks and plugin settings, while `.claude/settings.local.json` is personal and Claude Code keeps it out of commits.",
         "D": "Release notes do not install a hook."
       },
       "sources": [
@@ -538,7 +538,7 @@
       },
       "answer": "A",
       "explanations": {
-        "A": "Local settings outrank the shared project value.",
+        "A": "Precedence runs managed, command line, project local (`.claude/settings.local.json`), shared project, then user, and the highest level that sets a key wins; removing the local value lets the shared project value apply.",
         "B": "User settings rank below local settings.",
         "C": "The higher-priority conflict remains.",
         "D": "The local override still wins."
@@ -568,7 +568,7 @@
       "explanations": {
         "A": "Renaming leaves the media unchanged.",
         "B": "Text alone supplies no file content block.",
-        "C": "Block type must correspond to the uploaded media.",
+        "C": "The Files API maps PDFs (`application/pdf`) to a `document` content block and PNG, JPEG, GIF and WebP images to an `image` block, so the block type must follow the file's media type.",
         "D": "PDF input belongs in a document block."
       },
       "sources": [
@@ -594,7 +594,7 @@
       },
       "answer": "A",
       "explanations": {
-        "A": "The reported defect is in the request itself.",
+        "A": "A 400 `invalid_request_error` means a problem with the format or content of the request itself; the SDK does not even retry 400s (only 408, 409, 429, 500+ and connection errors), so resending identical bytes cannot succeed.",
         "B": "Waiting cannot repair the invalid field.",
         "C": "Queue placement leaves validation unchanged.",
         "D": "The reported error concerns the payload."
@@ -629,7 +629,7 @@
         "A": "Automatic edit acceptance is a different policy.",
         "B": "Skipping checks removes the required restriction.",
         "C": "A reminder does not impose automatic denial.",
-        "D": "Calls that would prompt are denied."
+        "D": "`dontAsk` auto-denies every tool call that would otherwise prompt, while pre-approved calls (`permissions.allow` rules, PreToolUse hook approvals) and no-approval actions such as reads still run; the docs suggest it for CI pipelines."
       },
       "sources": [
         {
@@ -659,7 +659,7 @@
       "answer": "B",
       "explanations": {
         "A": "Prose cannot supply the specified machine-readable envelope.",
-        "B": "It returns one structured result including session information.",
+        "B": "`--output-format json` returns one structured JSON object with the result, session ID and metadata; `stream-json` emits newline-delimited JSON events and `text`, the default, is plain text.",
         "C": "It produces multiple event lines.",
         "D": "Plain text omits the structured metadata envelope."
       },
@@ -691,7 +691,7 @@
       "answer": "B",
       "explanations": {
         "A": "The reference material is lost.",
-        "B": "The skill can direct Claude to extra detail when needed.",
+        "B": "A skill directory can hold extra files; referencing them from SKILL.md tells Claude what each contains and when to load it, so large reference docs load only when needed rather than on every run.",
         "C": "That expands the main file further.",
         "D": "Unrelated tasks would receive the same bulk text."
       },
@@ -721,7 +721,7 @@
         "A": "Invocation can still be skipped.",
         "B": "Weekly review misses the required timing.",
         "C": "Guidance alone does not attach a callback.",
-        "D": "A hook runs at a defined lifecycle event."
+        "D": "Hooks run your own command at fixed points in Claude's loop; a `PostToolUse` hook with an Edit matcher runs after every matching edit whether or not Claude remembers the rule, which a checklist or skill cannot guarantee."
       },
       "sources": [
         {
@@ -752,7 +752,7 @@
       "explanations": {
         "A": "Length cannot identify name substitutions.",
         "B": "Speed already appears on the dashboard.",
-        "C": "This measures the stated fidelity requirement.",
+        "C": "Good success criteria are specific and measurable and match the task's fidelity needs; a quantitative rate of exactly preserved names measures what the release depends on, while speed is only an operational metric.",
         "D": "A completed translation can still change names."
       },
       "sources": [
@@ -784,7 +784,7 @@
       "explanations": {
         "A": "Speed selection does not represent live input variety.",
         "B": "Volume alone leaves the missing cohort absent.",
-        "C": "The suite needs the real distribution and its difficult boundaries.",
+        "C": "The first eval design principle is to mirror your real-world task distribution and include edge cases, such as irrelevant or nonexistent input and ambiguous cases where even humans would disagree.",
         "D": "That hides the reported defect."
       },
       "sources": [
@@ -810,7 +810,7 @@
       },
       "answer": "A",
       "explanations": {
-        "A": "The objective rule is fully expressible in code.",
+        "A": "The docs rank code-based grading, such as an exact match `output == golden_answer`, as the fastest, most reliable and most scalable method, and say to avoid slow, expensive human grading when possible.",
         "B": "Readability is outside the contract.",
         "C": "Matching lengths can hide reordering.",
         "D": "Close meanings can mask unequal codes."
@@ -841,7 +841,7 @@
         "A": "They are not necessarily text deltas.",
         "B": "The failure is in protocol handling.",
         "C": "Later output may still arrive.",
-        "D": "The stream can gain event types over time."
+        "D": "Under the API versioning policy new streaming event types may be added, and the docs say your code should handle unknown event types gracefully rather than abort."
       },
       "sources": [
         {
@@ -868,7 +868,7 @@
       "explanations": {
         "A": "The server returned a classified response.",
         "B": "The trace contains no throttling signal.",
-        "C": "A refusal can arrive in a successful HTTP response.",
+        "C": "Safety classifiers return `stop_reason: \"refusal\"` as a normal HTTP 200 response, not an error, so a 200 status does not mean an answer exists; the client must branch on `stop_reason`.",
         "D": "The model declined to produce it."
       },
       "sources": [
@@ -931,7 +931,7 @@
       "answer": "B",
       "explanations": {
         "A": "The response would risk truncation.",
-        "B": "Effort is a request control for reasoning work.",
+        "B": "Effort is set per request with `output_config.effort`; the API defaults to `high` (`medium` on Opus 5.5 and Haiku 5.5), and the docs recommend low effort for simple tasks once your own tests confirm quality.",
         "C": "That asks for extra work on a simple task.",
         "D": "That changes the task inputs."
       },
@@ -965,7 +965,7 @@
         "A": "Acceptance is below the floor.",
         "B": "Latency exceeds the ceiling.",
         "C": "It qualifies but costs more at equal acceptance.",
-        "D": "It passes both gates and costs less than the other qualifying candidate."
+        "D": "The docs say to weigh speed and cost alongside measured performance on your own tests; only C and D clear both the 95% acceptance floor and the 400 ms ceiling, and D has the lower cost index."
       },
       "sources": [
         {
@@ -996,7 +996,7 @@
       "explanations": {
         "A": "It omits workload-specific evidence.",
         "B": "The demonstration misses the stated workload.",
-        "C": "Task-specific comparisons reveal behavior changes that matter here.",
+        "C": "The documented upgrade process starts with benchmark tests specific to your use case, run with your actual prompts and data, then compares accuracy, quality and edge-case handling across models before weighing cost.",
         "D": "Multiple changes obscure the model effect."
       },
       "sources": [
@@ -1024,7 +1024,7 @@
       "explanations": {
         "A": "This doubles the original usage.",
         "B": "Duplicate processing consumes the savings.",
-        "C": "Batch pricing halves the stated standard usage.",
+        "C": "Message Batches process requests asynchronously for work that needs no immediate results, and all batch usage is charged at 50 percent of standard API prices, so one batch run costs 40 units instead of 80.",
         "D": "The standard price exceeds the discounted run."
       },
       "sources": [
@@ -1056,7 +1056,7 @@
       "explanations": {
         "A": "The large rows are results rather than definitions.",
         "B": "The intermediate rows already entered history.",
-        "C": "The intermediate tool results stay in the execution environment.",
+        "C": "With programmatic tool calling, Claude writes one script that Anthropic's code execution sandbox runs, calling the tools from inside it; the intermediate results never enter the conversation history.",
         "D": "Extra examples add context without filtering rows."
       },
       "sources": [
@@ -1086,7 +1086,7 @@
       },
       "answer": "A",
       "explanations": {
-        "A": "Context editing removes spent results while retaining the ongoing conversation.",
+        "A": "Context editing removes old `tool_result` blocks from the conversation history once they have served their purpose, trimming spent results without restarting, so recent discussion and the current task stay.",
         "B": "That leaves existing results intact.",
         "C": "Caching does not remove them from context.",
         "D": "That loses the recent discussion too."
@@ -1119,7 +1119,7 @@
       "answer": "B",
       "explanations": {
         "A": "Caching retains their context footprint.",
-        "B": "Deferred definitions enter context when discovered.",
+        "B": "Tools marked `defer_loading: true` are still sent in `tools` but enter context only when Claude finds them through the tool search tool, trading one extra lookup turn for much lower baseline context use.",
         "C": "That adds another copy.",
         "D": "The server cannot discover definitions it never receives."
       },
@@ -1157,7 +1157,7 @@
         "A": "That changes the target task.",
         "B": "The comparison requires both documents.",
         "C": "That blurs its role with source content.",
-        "D": "This follows the documented long-context arrangement."
+        "D": "For long inputs (20k+ tokens) the docs advise putting documents at the top, above the query and instructions; queries at the end improved response quality by up to 30 percent in tests, especially with multiple documents."
       },
       "sources": [
         {
@@ -1187,7 +1187,7 @@
       "answer": "B",
       "explanations": {
         "A": "The desired convention becomes ambiguous.",
-        "B": "Relevant edge cases demonstrate the desired transformation.",
+        "B": "Examples are among the most reliable ways to steer output format; the docs say to make them relevant and diverse enough to cover edge cases, wrapped in `<example>` tags, with 3 to 5 examples for best results.",
         "C": "It omits both difficult forms.",
         "D": "Length does not specify normalization."
       },
@@ -1220,7 +1220,7 @@
       "explanations": {
         "A": "That misrepresents a declined request.",
         "B": "The stop reason is unrelated to truncation.",
-        "C": "Refusal output can take precedence over schema constraints.",
+        "C": "On a safety refusal the response has `stop_reason: \"refusal\"` with a 200 status, and the output might not match your schema because the refusal message takes precedence over schema constraints; check `stop_reason` before parsing.",
         "D": "Refusal text can still fall outside the schema."
       },
       "sources": [
@@ -1246,7 +1246,7 @@
       },
       "answer": "A",
       "explanations": {
-        "A": "Each mechanism covers a distinct boundary.",
+        "A": "JSON outputs control the format of Claude's response, while strict tool use validates the parameters of its tool calls; the docs say they solve different problems and combine for valid tool calls plus a structured final output.",
         "B": "Selection does not enforce both schemas.",
         "C": "Tool parameters remain unconstrained by that schema.",
         "D": "The final response remains outside that constraint."
@@ -1276,7 +1276,7 @@
       "explanations": {
         "A": "That explicitly invites external assumptions.",
         "B": "Confidence cannot substitute for handbook support.",
-        "C": "This specifies both the evidence boundary and missing-data behavior.",
+        "C": "The docs list explicitly allowing Claude to say \"I don't know\" and restricting it to the provided documents instead of general knowledge as hallucination reducers; requiring handbook evidence or \"not found\" does both.",
         "D": "Mandatory numbers encourage guesses when evidence is absent."
       },
       "sources": [
@@ -1309,7 +1309,7 @@
         "A": "Untrusted text still occupies the instruction channel.",
         "B": "A sender controls those headings.",
         "C": "That mixes policy with untrusted data.",
-        "D": "This separates third-party data from application directives."
+        "D": "Against indirect prompt injection the docs say to deliver third-party content only in `tool_result` blocks, never the system prompt, label its source, and state the trust policy in the system prompt."
       },
       "sources": [
         {
@@ -1334,7 +1334,7 @@
       },
       "answer": "A",
       "explanations": {
-        "A": "The check can stop execution before modification.",
+        "A": "A PreToolUse callback runs before the tool executes and can return `permissionDecision: \"deny\"` to stop the call; setting `onFailure: \"block\"` on the matcher makes a crashing guard block the call instead of letting it through.",
         "B": "Naming cannot enforce a state check.",
         "C": "A rationale cannot substitute for the state check.",
         "D": "The mutation can precede the audit."
@@ -1370,7 +1370,7 @@
       },
       "answer": "A",
       "explanations": {
-        "A": "The credential itself must stop working.",
+        "A": "The docs say to disable or delete any key you think has leaked: Disable can be undone with Re-enable and Delete is permanent, but either stops the credential itself, so copies of it stop working too.",
         "B": "Existing copies still work.",
         "C": "The credential remains usable.",
         "D": "The old credential still grants access."
@@ -1399,7 +1399,7 @@
       "answer": "B",
       "explanations": {
         "A": "A label does not narrow permissions.",
-        "B": "The key itself now limits workspace reach.",
+        "B": "A key scoped to one workspace works only in that workspace, and stops working if its owner loses access or the workspace is archived; an organization-scoped key works across several workspaces.",
         "C": "Rotation leaves the broad scope.",
         "D": "The credential remains broader than required."
       },
@@ -1427,7 +1427,7 @@
       "answer": "B",
       "explanations": {
         "A": "That changes input syntax without explaining the data.",
-        "B": "The description should communicate limitations and appropriate use.",
+        "B": "Detailed descriptions are by far the most important factor in tool performance, and they should state caveats and limitations, such as what the tool does not return; saying it returns forecasts only prevents the misreading.",
         "C": "A generic name hides the distinction.",
         "D": "Precision does not distinguish forecasts from observations."
       },
@@ -1456,7 +1456,7 @@
       "explanations": {
         "A": "The requested call remains unresolved.",
         "B": "That silently changes the requested lesson.",
-        "C": "The client communicates failure and what input needs repair.",
+        "C": "When a client tool fails or a call is invalid, send a `tool_result` with `is_error: true`; the docs advise instructive messages saying what went wrong and what to try next, so Claude can retry with a corrected input.",
         "D": "That still describes success."
       },
       "sources": [
@@ -1487,7 +1487,7 @@
       "answer": "B",
       "explanations": {
         "A": "The line remains outside the protocol.",
-        "B": "The transport permits stderr logging and expects protocol messages on stdout.",
+        "B": "In the stdio transport the server MUST NOT write anything to stdout that is not a valid MCP message, but MAY write UTF-8 logging to stderr, which clients should not treat as an error signal.",
         "C": "Its position does not make it an MCP message.",
         "D": "The transport uses one message per line."
       },
@@ -1516,7 +1516,7 @@
       "explanations": {
         "A": "That adds an unwanted mutation.",
         "B": "Titles do not provide readable document content.",
-        "C": "Resources expose readable contextual content.",
+        "C": "MCP resources are passive, read-only data sources that the application retrieves as context; each has a unique URI, and clients find and read them with `resources/list` and `resources/read`.",
         "D": "A template supplies instructions instead of the named documents."
       },
       "sources": [
@@ -1549,7 +1549,7 @@
         "A": "Formatting confirmation cannot reserve a room.",
         "B": "Procedure alone supplies no service connection.",
         "C": "Past data cannot submit a booking.",
-        "D": "Clients can invoke the shared external action."
+        "D": "MCP connects Claude to external services, while skills only provide procedural knowledge; an MCP server's tools are schema-defined operations that clients discover with `tools/list` and run with `tools/call`."
       },
       "sources": [
         {
