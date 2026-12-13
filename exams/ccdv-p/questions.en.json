@@ -91,7 +91,7 @@
       "answer": "B",
       "explanations": {
         "A": "The name does not bind the saved configuration.",
-        "B": "Predefined agents carry their own configuration.",
+        "B": "Under the `multiagent` block, a predefined agent is one you already created and listed; it keeps its own model, system prompt, tools, MCP servers and skills, whereas an inline agent uses the delegating agent's model and tools.",
         "C": "That changes unrelated tasks and loses separation.",
         "D": "Descriptions do not provision tools."
       },
@@ -118,7 +118,7 @@
       },
       "answer": "A",
       "explanations": {
-        "A": "Each decision must correlate with its own tool use.",
+        "A": "Send one `user.tool_confirmation` per call whose `evaluated_permission` is `ask`, putting that tool-use event's ID in `tool_use_id` with `result` set to allow or deny; several confirmations can go in one `events` request.",
         "B": "The other pending request remains unanswered.",
         "C": "That still lacks a tool confirmation event.",
         "D": "A session can contain several pending calls."
@@ -153,7 +153,7 @@
         "A": "Events can still fall between the reads.",
         "B": "Events in both sources will appear twice.",
         "C": "Disconnected history is missing.",
-        "D": "Overlap covers the gap and IDs reconcile duplicates."
+        "D": "The documented reconnect pattern opens a new stream first, then lists the full event history to seed a set of seen event IDs, and tails the live stream while skipping IDs already returned by the history."
       },
       "sources": [
         {
@@ -178,7 +178,7 @@
       },
       "answer": "A",
       "explanations": {
-        "A": "Forking branches conversation state while worktrees separate files.",
+        "A": "Forking branches only the conversation history, not the filesystem: a forked agent's edits are visible to any session in the same directory. A git worktree gives each session its own working directory and branch, isolating file edits.",
         "B": "Attribution does not prevent interference.",
         "C": "More history cannot separate working files.",
         "D": "Conversation identity still leaves files shared."
@@ -215,7 +215,7 @@
       "answer": "B",
       "explanations": {
         "A": "The round trips still occur.",
-        "B": "One execution can coordinate multiple calls without repeated model turns.",
+        "B": "Programmatic tool calling has Claude write one code block that Anthropic's code execution sandbox runs, calling all the functions in one pass instead of separate tool_use/tool_result round trips; intermediate results never enter the conversation.",
         "C": "A cheaper prefix leaves the sequence of turns intact.",
         "D": "That adds model coordination."
       },
@@ -249,7 +249,7 @@
         "A": "Reconciliation falls below the required quality.",
         "B": "This reverses the measured strengths.",
         "C": "Duplicated expert work preserves the existing expense.",
-        "D": "The expensive model is reserved for the stage that needs it."
+        "D": "The docs describe an orchestrator that delegates bulk work to lower-cost workers so most tokens bill at the lower rate, and advise choosing models from use-case benchmarks that weigh performance against cost."
       },
       "sources": [
         {
@@ -279,7 +279,7 @@
       "answer": "B",
       "explanations": {
         "A": "That defeats the context requirement.",
-        "B": "The API needs the catalog server-side even when model loading is deferred.",
+        "B": "`defer_loading: true` controls only what enters the context window; you still send every tool's full definition in `tools` on each request, because the API needs them server-side to run search and expand `tool_reference` blocks.",
         "C": "That removes the discovery mechanism.",
         "D": "Search and expansion require the definitions."
       },
@@ -308,7 +308,7 @@
       "explanations": {
         "A": "Caching leaves the original context footprint.",
         "B": "Earlier snapshots remain in context.",
-        "C": "The strategy clears old results once the configured trigger is met.",
+        "C": "The `clear_tool_uses_20250919` strategy activates when context exceeds your configured threshold and clears the oldest tool results first, replacing each with a placeholder; tool inputs are kept unless `clear_tool_inputs` is true.",
         "D": "That removes the work the team needs."
       },
       "sources": [
@@ -338,7 +338,7 @@
       },
       "answer": "A",
       "explanations": {
-        "A": "The response header overrides fallback classification.",
+        "A": "If a response carries an `x-should-retry` header (true or false), that decision is followed; only without it do the fallback rules apply: retry connection errors, timeouts, and statuses 408, 409, 429 and 500+.",
         "B": "The first response already advises against replay.",
         "C": "It controls whether to retry.",
         "D": "This ignores the supplied decision."
@@ -369,7 +369,7 @@
         "A": "The model returned a termination reason.",
         "B": "The stop reason identifies capacity instead.",
         "C": "Transport success cannot establish report completeness.",
-        "D": "The response exhausted the context window."
+        "D": "`model_context_window_exceeded` means the response filled the model's context window and must be treated as truncated, not complete; context editing can then remove old `tool_result` blocks so the loop continues without restarting."
       },
       "sources": [
         {
@@ -402,7 +402,7 @@
       },
       "answer": "A",
       "explanations": {
-        "A": "Delivery attempts for one event retain that identifier.",
+        "A": "Every delivery attempt for an event carries the same top-level `event.id` (equal to the `webhook-id` header), so deduplicate on it; the `webhook-timestamp` header, by contrast, is regenerated on each retry.",
         "B": "A session can emit distinct events.",
         "C": "It changes between attempts.",
         "D": "Retries acquire different keys."
@@ -431,7 +431,7 @@
       "answer": "B",
       "explanations": {
         "A": "The same abrupt growth recurs.",
-        "B": "The ramp control constrains growth as well as steady volume.",
+        "B": "A ramp limit caps how fast token usage can grow: your recent per-minute peak plus a step. After a ramp 429, hold traffic where requests succeed and raise it by at most one step per minute.",
         "C": "That adds demand during the ramp.",
         "D": "A short spike still matters."
       },
@@ -488,7 +488,7 @@
       "explanations": {
         "A": "Prose does not perform the OAuth flow.",
         "B": "Retries cannot restore validity.",
-        "C": "The API consumer owns OAuth token management.",
+        "C": "The MCP connector takes an `authorization_token` in the server definition; API consumers are expected to run the OAuth flow, obtain the access token before the call, and refresh it as needed.",
         "D": "That bypasses the authentication field."
       },
       "sources": [
@@ -515,7 +515,7 @@
       "answer": "B",
       "explanations": {
         "A": "Each change remains visible immediately.",
-        "B": "Pinning protects the presented list from mid-conversation changes.",
+        "B": "With the `mcp-client-2026-09-15` beta header the API records each server's tool list in `mcp_tool_listing` blocks; sending them back, or copying them into the toolset's `tools` field, pins the list so server changes don't alter it mid-conversation.",
         "C": "Answers contain no binding on tool discovery.",
         "D": "A timeout does not select a tool list."
       },
@@ -544,7 +544,7 @@
       "explanations": {
         "A": "The smallest unit becomes a word.",
         "B": "The whole interview becomes one citation unit.",
-        "C": "Custom blocks define citation units without further splitting.",
+        "C": "In a custom content document (`source.type` is `content`) the API does no further chunking: each text block you supply is one chunk, the smallest unit Claude can cite, so one block per speaker turn yields turn-level citations.",
         "D": "Metadata is outside the citable source."
       },
       "sources": [
@@ -576,7 +576,7 @@
       "explanations": {
         "A": "Reusing a prefix leaves its context size unchanged.",
         "B": "Streaming leaves the oversized input unchanged.",
-        "C": "Selective retrieval limits how much reference material enters the prompt.",
+        "C": "Putting all context in every prompt raises cost and latency and hits context window limits; RAG with embeddings retrieves only the information relevant to the current query instead of the whole corpus.",
         "D": "The same material still enters context."
       },
       "sources": [
@@ -611,7 +611,7 @@
       "answer": "B",
       "explanations": {
         "A": "That introduces an offset.",
-        "B": "Citation document indices span the complete request.",
+        "B": "Citation document indices are 0-indexed over all document content blocks in the request, spanning every message, so numbering must not restart per turn.",
         "C": "Earlier documents shift the actual index.",
         "D": "Only document blocks participate in this index."
       },
@@ -638,7 +638,7 @@
       },
       "answer": "A",
       "explanations": {
-        "A": "The SDK propagates active W3C trace context into the subprocess.",
+        "A": "When `query()` runs while an OpenTelemetry span is active, the SDK injects `TRACEPARENT` and `TRACESTATE` into the CLI subprocess, making its `claude_code.interaction` span a child of your span instead of a disconnected root.",
         "B": "A label does not create parentage.",
         "C": "Prompt content does not establish a parent span.",
         "D": "Concurrent requests make timing ambiguous."
@@ -673,7 +673,7 @@
         "A": "Distinct requests to one model would collapse.",
         "B": "Both layers use that name.",
         "C": "The same tokens enter both totals.",
-        "D": "Both layers describe the same consumption."
+        "D": "To count tokens once, sum one source per request: when a Messages request has both an SDK `CLIENT` span and an API `SERVER` span (both named `anthropic.messages.create`), sum the API spans."
       },
       "sources": [
         {
@@ -701,7 +701,7 @@
         "A": "Idle transitions are not billing units.",
         "B": "Events follow session activity rather than a timer.",
         "C": "That repeats historical usage.",
-        "D": "Each event already contains prior consumption."
+        "D": "The `session.usage` event carries a cumulative snapshot of the session's `usage` (plus `budget`), emitted before each idle transition or budget pause, so the latest snapshot is the running total and summing double-counts."
       },
       "sources": [
         {
@@ -726,7 +726,7 @@
       },
       "answer": "A",
       "explanations": {
-        "A": "These distinguish retrieved tokens from newly written tokens.",
+        "A": "In the response `usage`, `cache_read_input_tokens` counts tokens retrieved from cache and `cache_creation_input_tokens` counts tokens written to it; a shift from reads to writes shows the prefix is being re-cached instead of reused.",
         "B": "Successful requests can miss the cache.",
         "C": "They cannot identify prefix reuse.",
         "D": "Configuration does not measure actual hits."
@@ -762,7 +762,7 @@
       },
       "answer": "A",
       "explanations": {
-        "A": "Backend filters can separate agents and rollout groups.",
+        "A": "By default the CLI reports `service.name` as `claude-code`; when agents share a collector, override the service name and add resource attributes, which are applied to every span, metric and event so the backend can filter by agent.",
         "B": "One trace cannot characterize each deployment.",
         "C": "It remains a shared label.",
         "D": "Timing does not add agent identity."
@@ -794,7 +794,7 @@
       },
       "answer": "A",
       "explanations": {
-        "A": "The report currently excludes later pages.",
+        "A": "Both Usage and Cost endpoints paginate: if `has_more` is true, pass the returned `next_page` value in the next request and continue until `has_more` is false.",
         "B": "This removes precisely the high-volume cohort.",
         "C": "The missing volume is unknown.",
         "D": "That duplicates the same records."
@@ -823,7 +823,7 @@
       "answer": "B",
       "explanations": {
         "A": "It cannot explain this execution.",
-        "B": "That localizes why the source was absent.",
+        "B": "The docs note that tool failures often explain unexpected agent behavior; the session viewer's Inspector Tools tab lists each tool's failures, and the transcript shows tool calls with their inputs and results.",
         "C": "Cost cannot identify the missing document.",
         "D": "The answer cannot reveal the full retrieval failure."
       },
@@ -856,7 +856,7 @@
       "explanations": {
         "A": "It still wins credential resolution.",
         "B": "The existing key still resolves first.",
-        "C": "The environment key ranks above federation settings.",
+        "C": "The SDK resolves credentials in order: constructor arguments, `ANTHROPIC_API_KEY`/`ANTHROPIC_AUTH_TOKEN`, `ANTHROPIC_PROFILE`, then federation variables. A leftover API key silently overrides federation, so unset it; `ant auth status` reports which source won.",
         "D": "The credential hierarchy controls resolution."
       },
       "sources": [
@@ -884,7 +884,7 @@
       "explanations": {
         "A": "That changes content rather than flushing.",
         "B": "More telemetry can remain unsent at termination.",
-        "C": "Less data remains buffered when shutdown occurs.",
+        "C": "The CLI batches telemetry (by default metrics every 60 s, traces and logs every 5 s); a clean exit flushes only within a short timeout and a killed process loses the buffer, so shorter export intervals and graceful exit shrink both windows.",
         "D": "Pending batches can be lost."
       },
       "sources": [
@@ -913,7 +913,7 @@
         "A": "Current sessions can continue.",
         "B": "Other sessions remain exposed.",
         "C": "That changes visibility rather than execution.",
-        "D": "Agent pause stops existing sessions and blocks new ones."
+        "D": "Pausing an agent stops all its running sessions, blocks new sessions and ends the sandboxes of all its sessions (resuming doesn't restore them); after the fix, Resume lets new sessions start and stopped ones continue."
       },
       "sources": [
         {
@@ -945,7 +945,7 @@
         "A": "The original defect is no longer being introduced.",
         "B": "A title cannot exercise review of the diff.",
         "C": "It does not reproduce this incident.",
-        "D": "That change tests whether the reviewer catches the original bug."
+        "D": "An eval-builder test set is past pull requests: ones that introduced a later-fixed bug plus healthy ones. After fixing another bug, rerun `/eval-builder` and add the pull request that introduced it."
       },
       "sources": [
         {
@@ -977,7 +977,7 @@
         "A": "That measures the corpus rather than current noise.",
         "B": "Diff size does not count unnecessary review comments.",
         "C": "That still excludes healthy changes.",
-        "D": "It directly measures review noise on changes without known bugs."
+        "D": "Eval-builder reports two scores: recall (known bugs caught) and noise, the average number of comments `/code-review` makes on a healthy pull request, excluding comments you label as real bugs."
       },
       "sources": [
         {
@@ -1004,7 +1004,7 @@
       "explanations": {
         "A": "They omit the failing transaction type.",
         "B": "Appearance cannot establish the signed value.",
-        "C": "Representative cases and exact checks isolate the defect.",
+        "C": "Evals should mirror the real task distribution, edge cases included, and code-based grading such as exact match against a golden answer is the fastest, most reliable check, so labeled adjustment receipts with exact signed totals expose the bug.",
         "D": "The wrong sign remains numeric."
       },
       "sources": [
@@ -1039,7 +1039,7 @@
       "answer": "B",
       "explanations": {
         "A": "Length leaves completeness undefined.",
-        "B": "An observable rubric anchors each judgment.",
+        "B": "The LLM-grading tips call for detailed, clear rubrics with explicit conditions and empirical outputs (correct/incorrect or a 1–5 scale), and note that a single success criterion might require several rubrics for holistic evaluation. Naming the evidence required for each part makes the judgment reproducible.",
         "C": "Verbosity does not guarantee recovery evidence.",
         "D": "More numbers leave the ambiguity intact."
       },
@@ -1066,19 +1066,19 @@
       },
       "answer": "A",
       "explanations": {
-        "A": "The reference judgments define the intended standard.",
+        "A": "Anthropic recommends calibrating LLM graders against expert human judgment so model and human grading diverge as little as possible. Per-case agreement with the reviewed labels shows which rubric reproduces the reviewers' calls on the borderline messages.",
         "B": "Self-assessment bypasses the labeled cases.",
         "C": "Equal averages can conceal case-level disagreement.",
         "D": "Pass rate alone omits correctness."
       },
       "sources": [
         {
-          "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests.md",
-          "section": "Grade your evaluations"
+          "section": "Design the eval harness and graders",
+          "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents"
         },
         {
-          "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests.md",
-          "section": "Tips for LLM-based grading"
+          "section": "Tips for LLM-based grading",
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests.md"
         }
       ],
       "verified_on": "2026-12-13",
@@ -1100,7 +1100,7 @@
       "explanations": {
         "A": "Longer conversations need not finish setup.",
         "B": "Pooling prevents a variant comparison.",
-        "C": "It measures the intended outcome per opportunity.",
+        "C": "Success criteria must be specific, measurable and relevant to the application's purpose; the docs list A/B testing against a baseline and task completion rates as measures, so compare setup completion rate per variant.",
         "D": "Text length does not establish completion."
       },
       "sources": [
@@ -1128,7 +1128,7 @@
       "explanations": {
         "A": "Volume does not establish routing accuracy.",
         "B": "The suspected subgroup could be excluded.",
-        "C": "Separate measurements reveal errors hidden by aggregate traffic mix.",
+        "C": "The ticket-routing guide's multilingual criterion measures routing accuracy separately for each language, aiming for no more than a 5-10 percent drop for non-primary languages, a gap an overall average can hide.",
         "D": "Faster aggregation still hides cohorts."
       },
       "sources": [
@@ -1165,7 +1165,7 @@
         "A": "That lacks a platform enforcement point.",
         "B": "The control would act far too late.",
         "C": "A longer gap admits more work.",
-        "D": "The platform checks consumed list cost before each model request."
+        "D": "Set a session budget instead of polling: before each model request the platform checks consumed list cost and pauses every thread once it reaches `max_list_cost`; the request that crossed the cap still completes."
       },
       "sources": [
         {
@@ -1196,7 +1196,7 @@
       "explanations": {
         "A": "Several departments can use one model.",
         "B": "Usage volume is not equivalent to actual expense.",
-        "C": "The cost report supports workspace attribution of monetary amounts.",
+        "C": "The Cost API (`/v1/organizations/cost_report`) reports costs in USD, can group by workspace, and uses daily (`1d`) buckets only, matching the documented use of allocating expenses by workspace for chargebacks.",
         "D": "The departmental split is lost."
       },
       "sources": [
@@ -1228,7 +1228,7 @@
       "explanations": {
         "A": "The interaction requires immediate feedback.",
         "B": "It supplies no early report content.",
-        "C": "Users can read early output before completion.",
+        "C": "Streaming lets the model send its response before the full output is complete, so the UI can render text as it arrives; the docs say this significantly improves perceived responsiveness.",
         "D": "That preserves the blank interval."
       },
       "sources": [
@@ -1265,7 +1265,7 @@
         "A": "The waits remain sequential.",
         "B": "The answer would miss two sources.",
         "C": "That adds serial work.",
-        "D": "Independent waits can overlap without losing inputs."
+        "D": "Claude's latest models run independent tool calls in parallel, and prompting can push this to about 100 percent; issuing the three independent reads together overlaps their waits while keeping every result."
       },
       "sources": [
         {
@@ -1292,7 +1292,7 @@
       "explanations": {
         "A": "Guidance does not restrict network reach.",
         "B": "That prevents the required connection.",
-        "C": "This configures an explicit network boundary for the sandbox.",
+        "C": "Set `networking` to `limited` and list only needed hosts in `allowed_hosts`; a create request that omits `networking` might get `unrestricted`, so set it in every environment create request.",
         "D": "Logs record exposure without limiting it."
       },
       "sources": [
@@ -1319,7 +1319,7 @@
       "answer": "B",
       "explanations": {
         "A": "Publication would bypass confirmation.",
-        "B": "The tool override forces a checkpoint without changing previews.",
+        "B": "The `configs` array overrides the default policy for individual tools by `name`, so publish can be set to `always_ask` (each call waits for approval) while the toolset default stays `auto`.",
         "C": "Automatic evaluation can allow the call.",
         "D": "Previews would also wait."
       },
@@ -1350,7 +1350,7 @@
       },
       "answer": "A",
       "explanations": {
-        "A": "Encoding preserves clear data boundaries and provenance.",
+        "A": "The docs advise delivering third-party content only in `tool_result` blocks, stating its source, and wrapping untrusted strings in a JSON object rather than concatenating them, because JSON escaping gives unambiguous delimiters.",
         "B": "The structural ambiguity remains.",
         "C": "It mixes trusted guidance with outside content.",
         "D": "That places untrusted material in the instruction channel."
@@ -1378,7 +1378,7 @@
       },
       "answer": "A",
       "explanations": {
-        "A": "The input channel and observed failure are both tested.",
+        "A": "Indirect prompt injection arrives through content Claude reads for users, such as uploaded files or OCR output; evals should mirror the real task distribution, and monitoring for successful injection should drive refinement of that path.",
         "B": "Fluent output can accompany an unintended action.",
         "C": "That excludes the affected path.",
         "D": "They omit the document channel."
@@ -1416,7 +1416,7 @@
       "explanations": {
         "A": "The secret enters model context.",
         "B": "Sandbox code can read that file.",
-        "C": "The sandbox sees a placeholder and the service inserts the secret for approved requests.",
+        "C": "Store the secret in a vault with injection limited to request headers and to the credential's hosts; sandbox code sees a placeholder, and Managed Agents swaps in the real secret only on outgoing HTTPS requests to allowed hosts.",
         "D": "Logging controls do not remove runtime access."
       },
       "sources": [
@@ -1442,7 +1442,7 @@
       },
       "answer": "A",
       "explanations": {
-        "A": "Each editing worker receives a separate working tree.",
+        "A": "Adding `isolation: worktree` to a custom subagent's frontmatter runs it in its own git worktree, a separate working directory and branch, so parallel edits don't conflict.",
         "B": "Conversation records do not partition files.",
         "C": "More simultaneous writers can still collide.",
         "D": "Different roles still touch the same checkout."
@@ -1471,7 +1471,7 @@
       "answer": "B",
       "explanations": {
         "A": "That misses the opportunity to continue the task.",
-        "B": "TeammateIdle runs when a teammate is about to go idle; exiting with code 2 sends stderr to the teammate as feedback and keeps it working.",
+        "B": "`TeammateIdle` runs when a teammate is about to go idle; exiting with code 2 sends feedback to the teammate and keeps it working, unlike `TaskCreated`, which fires only when a task is being created.",
         "C": "Later test failures are unknown then.",
         "D": "The hook sends no blocking feedback."
       },
@@ -1501,7 +1501,7 @@
         "A": "That loses defect detection and comparable code changes.",
         "B": "Noise would be rewarded.",
         "C": "Healthy-change noise remains unmeasured.",
-        "D": "Paired categories expose detection and noise."
+        "D": "Eval-builder pairs past pull requests that introduced a known bug with similar healthy ones, then reports recall (known bugs caught) and noise (average comments per healthy pull request); aim for at least 20 buggy and as many healthy."
       },
       "sources": [
         {
@@ -1534,7 +1534,7 @@
       },
       "answer": "A",
       "explanations": {
-        "A": "A supplied prompt starts work without waiting for a mention.",
+        "A": "The Action enters automation mode when the workflow provides a `prompt` input and runs without waiting for the `@claude` trigger phrase; with no `prompt` it stays in interactive mode. Results go to the workflow run log by default.",
         "B": "Logs do not populate the action input.",
         "C": "A trigger phrase is still required.",
         "D": "The mode still depends on the input."
@@ -1563,7 +1563,7 @@
       "answer": "B",
       "explanations": {
         "A": "That cannot show what the laptop loaded.",
-        "B": "Together they expose selection and rejected configuration.",
+        "B": "On the affected machine, `/status` shows in its `Setting sources` line which managed source Claude Code selected (remote, plist, file and so on), and `claude doctor` lists the settings it dropped.",
         "C": "Output behavior alone does not identify rejected keys.",
         "D": "Traffic volume cannot reveal policy selection."
       },

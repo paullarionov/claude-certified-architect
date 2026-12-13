@@ -57,7 +57,7 @@
       },
       "answer": "A",
       "explanations": {
-        "A": "Routine retrieval can be delegated while disputed judgments remain human.",
+        "A": "Anthropic lists a high volume of repetitive queries as a key reason to automate support with Claude, freeing human agents for complex issues, and advises always validating high-stakes decisions, so disputed exceptions stay with supervisors.",
         "B": "That grants authority before human review.",
         "C": "A signature cannot replace the supervisor's decision.",
         "D": "That reverses the intended responsibility."
@@ -89,7 +89,7 @@
       },
       "answer": "A",
       "explanations": {
-        "A": "Workspace-scoped references require application-side ownership controls.",
+        "A": "Files API files are scoped to the workspace they were uploaded in: any request in that workspace can reference a file ID, and the docs warn never to accept file IDs from untrusted sources. Tenant ownership must be checked in your backend.",
         "B": "Unauthorized content would already have been processed.",
         "C": "An inferred company cannot authorize a file.",
         "D": "Direct backend requests bypass the UI."
@@ -123,7 +123,7 @@
       "explanations": {
         "A": "One department can still consume the common allowance.",
         "B": "Attribution does not reserve capacity.",
-        "C": "Threads in one session draw from a shared budget.",
+        "C": "A multiagent session has a single budget shared across all of its threads, with no per-thread caps. Independent caps therefore require a separate session, each with its own budget, per department.",
         "D": "Names do not create independent caps."
       },
       "sources": [
@@ -150,7 +150,7 @@
       "answer": "B",
       "explanations": {
         "A": "Unrelated tasks should stay unaffected.",
-        "B": "The connector supplies data and the skill supplies task-specific instructions.",
+        "B": "MCP connects Claude to external services and data, while skills provide procedural knowledge for specific tasks and load only when relevant, unlike custom instructions that apply to every conversation. The existing connector plus a skill covers the gap.",
         "C": "Access is already available.",
         "D": "It contains no reusable editing procedure."
       },
@@ -181,7 +181,7 @@
       },
       "answer": "A",
       "explanations": {
-        "A": "The workflow owner controls which phase can run next.",
+        "A": "Explicit prompt chaining, with each stage as a separate call, is recommended when you need to inspect intermediate outputs or enforce a specific pipeline structure. Application-controlled stages let you log and gate each checkpoint in order.",
         "B": "That leaves unchecked translations eligible for release.",
         "C": "Later steps could start without approved inputs.",
         "D": "The mandatory sequence remains optional."
@@ -217,7 +217,7 @@
       },
       "answer": "A",
       "explanations": {
-        "A": "Independent threads can work in parallel while explicit reports support synthesis.",
+        "A": "Parallelization fans out independent subtasks and has the agent synthesize the results, but each agent runs in its own context-isolated session thread with its own history, so workers must report their evidence back explicitly.",
         "B": "The coordinator loses product-level coverage.",
         "C": "Remaining evidence is still missing.",
         "D": "Worker threads have separate histories."
@@ -251,7 +251,7 @@
       "explanations": {
         "A": "Concurrent tasks can overlap.",
         "B": "Several delegations use that same name.",
-        "C": "The parent reference identifies the spawning call.",
+        "C": "Messages produced inside a subagent's context carry a parent_tool_use_id field pointing to the Agent tool_use call that spawned it, so concurrent workers can be traced back to the exact delegation.",
         "D": "Message sizes are unrelated to parentage."
       },
       "sources": [
@@ -279,7 +279,7 @@
       "explanations": {
         "A": "It qualifies but completes fewer applications correctly.",
         "B": "This exceeds the spending ceiling.",
-        "C": "It has the highest correct count among feasible designs.",
+        "C": "Success criteria should be specific and measurable, and model choice weighs capability, speed and cost together. Only A and C meet both the cost and latency limits, and C completes more applications correctly.",
         "D": "This misses the latency target."
       },
       "sources": [
@@ -310,7 +310,7 @@
       "answer": "B",
       "explanations": {
         "A": "Tool results still cross the service boundary.",
-        "B": "Local execution can reach private services while results still reach Managed Agents.",
+        "B": "With a self-hosted sandbox, the agent's files, processes and tools run on your worker and can reach non-public internal services, but whatever a tool returns still goes to the Managed Agents service, so return only approved aggregates.",
         "C": "That exceeds the permitted data transfer.",
         "D": "Publishing that endpoint is forbidden."
       },
@@ -344,7 +344,7 @@
         "A": "Even the first step exceeds the deadline.",
         "B": "Equal accuracy cannot compensate for missed latency.",
         "C": "Its accuracy is insufficient.",
-        "D": "It is the only measured tier satisfying both thresholds."
+        "D": "Model choice weighs capabilities, speed and cost against your requirements, tested on your own benchmarks. Only the 480 ms tier meets both the 97% accuracy floor and the 600 ms limit, so its higher price is the trade-off."
       },
       "sources": [
         {
@@ -374,7 +374,7 @@
       "answer": "B",
       "explanations": {
         "A": "This reinforces the observed failure.",
-        "B": "The format varies with the actual task.",
+        "B": "Claude responds best to clear, explicit instructions that specify the output format and constraints you want. A vague 'be comprehensive' gets replaced by stated formats: brief notices for platform changes, detail for disruptions.",
         "C": "Complex disruptions can lose necessary information.",
         "D": "That leaves the two response types undefined."
       },
@@ -405,7 +405,7 @@
       },
       "answer": "A",
       "explanations": {
-        "A": "Examples demonstrate how the edge case maps to a label.",
+        "A": "For implicit requests, the routing guide recommends giving Claude real examples of indirect phrasing together with the underlying intent. Few-shot examples are among the most reliable steering tools, ideally 3-5 that cover edge cases.",
         "B": "The failure involves implicit language.",
         "C": "Valid labels can still be semantically wrong.",
         "D": "That adds output without teaching the distinction."
@@ -437,7 +437,7 @@
       },
       "answer": "A",
       "explanations": {
-        "A": "On-demand loading reduces the initial schema footprint.",
+        "A": "Tools marked defer_loading: true stay out of the context window until Claude finds them via the tool search tool. Prompt caching only cuts what you pay for repeated definitions, not the tokens they occupy.",
         "B": "The definitions still enter context.",
         "C": "Price changes do not free tokens.",
         "D": "Retention changes reuse without shrinking context."
@@ -474,7 +474,7 @@
       "answer": "B",
       "explanations": {
         "A": "Per-request changes disrupt the reusable prefix.",
-        "B": "Distinct checkpoints preserve a reusable earlier prefix.",
+        "B": "You can set up to 4 cache breakpoints to cache sections that change at different rates, such as rarely changing tools and daily context. A breakpoint after the tools keeps that prefix cached when only the later manual changes.",
         "C": "That invalidates the earliest stable content.",
         "D": "Each full prefix differs."
       },
@@ -511,7 +511,7 @@
       "explanations": {
         "A": "That allocates more work to the constrained class.",
         "B": "Status latency would still fail.",
-        "C": "The routing follows each class's measured quality and speed.",
+        "C": "The effort docs recommend low effort for speed-sensitive or simple tasks and adjusting effort to task complexity, since complex reasoning benefits from high effort. Measured results show status queries tolerate low effort while plans need high.",
         "D": "Planning quality would regress."
       },
       "sources": [
@@ -543,7 +543,7 @@
       "explanations": {
         "A": "Future operations are not covered.",
         "B": "The label does not change exposure.",
-        "C": "An allowlist leaves unreviewed additions disabled.",
+        "C": "An MCP toolset allowlist sets default_config.enabled to false and enables named tools in configs. Any tool the server adds later inherits the disabled default until you explicitly enable it.",
         "D": "The broader tools remain available."
       },
       "sources": [
@@ -570,7 +570,7 @@
       "answer": "B",
       "explanations": {
         "A": "The task loses its required capability.",
-        "B": "Untrusted uploads no longer meet needless execution and sending tools.",
+        "B": "The agent toolset enables all eight built-in tools by default; set default_config.enabled to false and enable only what is needed. Uploads are untrusted input that can steer powerful tools like bash or sending tools.",
         "C": "It remains accessible.",
         "D": "Review does not reduce runtime authority."
       },
@@ -604,7 +604,7 @@
         "A": "The token still lacks the scope.",
         "B": "That exceeds the approved authorization.",
         "C": "The missing permission remains excluded.",
-        "D": "Claude Code requests the pinned scopes during authentication."
+        "D": "oauth.scopes pins the scopes Claude Code requests at sign-in, and it requests those pinned scopes rather than the one the server named. On insufficient_scope, add the scope to oauth.scopes, then re-authenticate via /mcp."
       },
       "sources": [
         {
@@ -632,7 +632,7 @@
         "A": "The deployed credential is still long-lived.",
         "B": "Workers would still carry static keys.",
         "C": "That concentrates shared credential exposure.",
-        "D": "Federated authentication removes the need to deploy a persistent API key."
+        "D": "Workload Identity Federation exchanges a JWT from your identity provider for a short-lived Anthropic access token that the SDK refreshes automatically, so workers need no long-lived API key. Anthropic recommends it for workloads with an IdP."
       },
       "sources": [
         {
@@ -662,7 +662,7 @@
       "answer": "B",
       "explanations": {
         "A": "Greater depth still uses stale data.",
-        "B": "The answer needs current operational data.",
+        "B": "For queries needing real-time information, embedding-based RAG is not sufficient; tool use lets Claude look up live data at answer time. Streaming only improves perceived speed, not correctness.",
         "C": "The latest changes are absent from its evidence.",
         "D": "Faster display leaves accuracy unchanged."
       },
@@ -694,7 +694,7 @@
       "answer": "B",
       "explanations": {
         "A": "A configured allowance cannot identify an actual call.",
-        "B": "It uniquely identifies the API request for support correlation.",
+        "B": "Every API response carries a unique request-id header (also request_id in error bodies, e.g. req_018...). Anthropic asks you to include it when contacting support, so log it for every attempt, not just per job.",
         "C": "Duration can overlap across distinct attempts.",
         "D": "Many requests use the same family."
       },
@@ -724,7 +724,7 @@
         "A": "The index freezes changing information.",
         "B": "It cannot supply guide content.",
         "C": "Both input volume and staleness remain.",
-        "D": "Selective retrieval suits reference content while inventory needs fresh data."
+        "D": "RAG retrieves only the relevant parts of large context per query, cutting cost and latency versus putting everything in the prompt, while embedding-based RAG is not sufficient for real-time data, which tool use should fetch live."
       },
       "sources": [
         {
@@ -756,7 +756,7 @@
         "A": "An inferred link is not a native source reference.",
         "B": "That still lacks result-level metadata.",
         "C": "Scores contain no supporting passages.",
-        "D": "The API supports native citations for prefetched results."
+        "D": "search_result blocks can be sent as top-level content in user messages for pre-fetched results, each with a required source, title and content. With citations enabled, Claude cites them automatically, without special prompting."
       },
       "sources": [
         {
@@ -781,7 +781,7 @@
       },
       "answer": "A",
       "explanations": {
-        "A": "The connector needs a publicly reachable HTTP transport.",
+        "A": "The Messages API MCP connector requires a server publicly exposed over HTTP (Streamable HTTP or SSE); local stdio servers cannot be connected directly. OAuth servers take an access token in the authorization_token field.",
         "B": "Help text supplies no callable transport.",
         "C": "An attachment is not an HTTP MCP endpoint.",
         "D": "The API cannot launch that local process."
@@ -817,7 +817,7 @@
       },
       "answer": "A",
       "explanations": {
-        "A": "A small predictable set avoids the extra discovery turn.",
+        "A": "Tool search trades one extra lookup turn for lower context use. The docs say standard tool calling fits better with fewer than 10 tools, every tool used every request, or small definitions, which describes this workload.",
         "B": "Additional coordination still precedes use.",
         "C": "The assistant needs all three operations.",
         "D": "That preserves the measured lookup delay."
@@ -851,7 +851,7 @@
       "explanations": {
         "A": "Changing connections does not honor the delay.",
         "B": "It expresses time rather than parallelism.",
-        "C": "The header specifies a delay and a bound prevents endless attempts.",
+        "C": "retry-after gives the seconds to wait before retrying, and earlier retries may fail. Without the SDK, which retries twice by default and honors retry-after, the docs say to follow the header yourself and apply backoff plus a retry limit.",
         "D": "Early attempts may fail and there is no bound."
       },
       "sources": [
@@ -888,7 +888,7 @@
         "A": "Fast responses can still miss a referral.",
         "B": "Without a reference set it cannot reveal missed cases.",
         "C": "Tone already passes and does not measure referral decisions.",
-        "D": "This directly exposes missed handoffs."
+        "D": "Anthropic's support-chat criteria include escalation efficiency: track correctly escalated conversations against those that should have been escalated but weren't, targeting 95% or higher. Recall on required escalations measures exactly that."
       },
       "sources": [
         {
@@ -920,7 +920,7 @@
         "A": "Structural validity measures a different outcome.",
         "B": "That excludes the reported wait.",
         "C": "Length cannot isolate the first visible response.",
-        "D": "It measures the wait before streaming content begins."
+        "D": "Time to first token (TTFT) measures how long the model takes to produce the first token after the prompt is sent, and the docs flag it as the key metric for responsive streaming experiences, which is exactly the blank-screen wait."
       },
       "sources": [
         {
@@ -951,7 +951,7 @@
       "explanations": {
         "A": "Availability cannot measure intent comprehension.",
         "B": "Availability affects that count.",
-        "C": "This tests interpretation without downstream service effects.",
+        "C": "Anthropic advises breaking a support interaction into its distinct tasks so you can prompt and evaluate each one, and lists query comprehension accuracy (correct interpretation of intent, target 95%+) as its own criterion.",
         "D": "Formatting occurs after the decision."
       },
       "sources": [
@@ -983,7 +983,7 @@
       "explanations": {
         "A": "The ambiguous scoring criterion survives.",
         "B": "That strengthens the observed preference.",
-        "C": "The rubric separates coverage from length and the comparison checks alignment.",
+        "C": "LLM grading needs detailed, clear rubrics and specific outputs, and should be tested for reliability before scaling. A required-facts rubric checked against human labels on short and long answers tests and removes the length bias.",
         "D": "The metric still favors verbosity."
       },
       "sources": [
@@ -1016,7 +1016,7 @@
         "A": "Comment counts mix useful and noisy feedback.",
         "B": "The scores describe different samples.",
         "C": "The source of improvement remains unclear.",
-        "D": "Comparable runs remove the identified confounders."
+        "D": "The /eval-builder guide says to keep runs comparable by disabling auto-updates and keeping the same model and test set, and to run the eval twice first to see run-to-run variance before changing REVIEW.md."
       },
       "sources": [
         {
@@ -1042,7 +1042,7 @@
       "answer": "B",
       "explanations": {
         "A": "The resulting sample misses required situations.",
-        "B": "Held-out cases test behavior beyond the examples used to revise the rule.",
+        "B": "Once the test set has 20 bug-introducing pull requests, /eval-builder holds back about a third as a final check and shows only total scores for it, so you can tell whether a rule works on bugs you didn't write it for.",
         "C": "The underlying examples are still familiar.",
         "D": "The reserved cases become part of development."
       },
@@ -1077,7 +1077,7 @@
       },
       "answer": "A",
       "explanations": {
-        "A": "The first observed mismatch occurs between tool input and result.",
+        "A": "The session transcript shows each tool call with its inputs and results, and the docs note tool results often explain unexpected agent behavior. Here the input was correct and the result was wrong, so the tool's retrieval is at fault.",
         "B": "The wrong edition already appeared upstream.",
         "C": "The recorded identifier was correct.",
         "D": "The summary reflects the supplied result."
@@ -1112,7 +1112,7 @@
         "A": "Earlier display leaves the generation workload intact.",
         "B": "That targets a negligible part of the measured workload.",
         "C": "A higher ceiling does not remove requested prose.",
-        "D": "Reducing unnecessary output reduces generation work."
+        "D": "Latency guidance says to minimize tokens in both prompt and expected output, since fewer tokens to generate means a faster response, and to ask Claude directly for shorter responses. Streaming only improves perceived speed."
       },
       "sources": [
         {
@@ -1142,7 +1142,7 @@
       "answer": "B",
       "explanations": {
         "A": "Pinning cannot extend availability past retirement.",
-        "B": "The current endpoint will fail after retirement and the replacement must pass the workload gate.",
+        "B": "Once a model is retired its requests fail (a 404 not_found_error on the Messages API), so migrate to the recommended replacement or another active model before that date, testing replacements on your own benchmarks well in advance.",
         "C": "That knowingly violates a required quality criterion.",
         "D": "That risks an avoidable interruption."
       },
@@ -1167,7 +1167,7 @@
     {
       "id": "ccar-p-036",
       "domain": "d5",
-      "scenario": "You restrict a Managed Agents sandbox to internal hosts. A separate web_fetch tool still accesses unapproved sites and the team must retain access to two public documentation domains.",
+      "scenario": "You run Managed Agents in a self-hosted sandbox restricted to internal hosts. The agent's web_fetch tool still reaches unapproved sites, and the team must keep access to two public documentation domains.",
       "question": "Where should the missing restriction go?",
       "options": {
         "A": "Configure only web_search result domains",
@@ -1178,8 +1178,8 @@
       "answer": "B",
       "explanations": {
         "A": "That targets search results rather than direct fetches.",
-        "B": "Web fetching runs outside the sandbox network boundary.",
-        "C": "The web tool runs separately.",
+        "B": "Web search and web fetch run on Anthropic's side, not in the sandbox, so a self-hosted sandbox's network limits don't restrict them. Setting allowed_domains on web_fetch limits it to the sites the agent needs and works as a security control.",
+        "C": "Self-hosted sandbox network limits don't reach the web tools, which run on Anthropic's side.",
         "D": "Both approved domains must remain available."
       },
       "sources": [
@@ -1212,7 +1212,7 @@
         "A": "Monitoring leaves the current access path open.",
         "B": "The content has already crossed the boundary.",
         "C": "That does not prevent unauthorized retrieval.",
-        "D": "The application must enforce access rights before releasing data."
+        "D": "The secure-deployment guide routes data access through a narrow custom tool whose application code checks that the requested record belongs to the requester, as lookup_order does. The Files API likewise warns never to trust externally supplied IDs."
       },
       "sources": [
         {
@@ -1241,7 +1241,7 @@
       },
       "answer": "A",
       "explanations": {
-        "A": "Threads within a session share files and credentials despite separate histories.",
+        "A": "All agents in one multiagent session share the same sandbox, filesystem and vault credentials; threads isolate only conversation history. Separating the webpage reader from the writer's credentials requires separate sessions and environments.",
         "B": "Names do not create separate vaults.",
         "C": "That preserves shared access and untrusted instructions.",
         "D": "A naming convention cannot create filesystem isolation."
@@ -1273,7 +1273,7 @@
       },
       "answer": "A",
       "explanations": {
-        "A": "The two sources now occupy distinct instruction and data channels.",
+        "A": "To resist indirect prompt injection, deliver third-party content only in tool_result blocks, label its source, and state your policy in the system prompt. Claude treats instructions inside tool results skeptically, so trusted policy must sit outside them.",
         "B": "That elevates external text alongside trusted policy.",
         "C": "It remains embedded in an untrusted channel.",
         "D": "The data boundary disappears."
@@ -1303,7 +1303,7 @@
       "explanations": {
         "A": "It reads outside content without the privileged action.",
         "B": "It lacks the outbound privilege.",
-        "C": "Outside text and consequential outbound actions meet in the same agent.",
+        "C": "Anthropic's guidance is to check tools and credentials whenever an agent reads untrusted input such as uploads, because that text can direct powerful tools: anything that writes or sends data or uses a credential.",
         "D": "It has neither outside content nor sending authority."
       },
       "sources": [
@@ -1329,7 +1329,7 @@
       },
       "answer": "A",
       "explanations": {
-        "A": "Each call waits for a decision before it runs.",
+        "A": "Use the always_ask permission policy on tools whose changes cannot be undone outside the sandbox. Each call then evaluates to ask, and it runs only after your application sends a user.tool_confirmation with result allow.",
         "B": "The operation is already complete.",
         "C": "That gives no per-call decision.",
         "D": "Notifications alone do not pause execution."
@@ -1363,7 +1363,7 @@
       "explanations": {
         "A": "The required operational measurements disappear.",
         "B": "The rule also covers sampled requests.",
-        "C": "It retains operational metadata without model input and output content.",
+        "C": "Each OpenTelemetry destination and SDK client has a content mode. Metadata only (metadata_only), the default, exports identifiers, timing, status, token counts and names you choose, while prompts and responses appear only under Full content.",
         "D": "The prohibited data still leaves the application."
       },
       "sources": [
@@ -1390,7 +1390,7 @@
       "answer": "B",
       "explanations": {
         "A": "The evidence has yet to isolate a prompt defect.",
-        "B": "This tests the measurement gap before assigning a cause.",
+        "B": "Evals should mirror your real-world task distribution, and the routing guide measures accuracy per segment, for example capping the drop for non-primary languages at 5-10%. A global score with almost no regional labels cannot show a regional gap.",
         "C": "The underrepresented group contributes little to that score.",
         "D": "That prevents the needed comparison."
       },
@@ -1423,7 +1423,7 @@
       "explanations": {
         "A": "A thread allocation does not establish a hard session ceiling.",
         "B": "In-flight requests can complete.",
-        "C": "The platform checks between requests so recorded spend can exceed the configured amount.",
+        "C": "The budget is checked between model requests, not mid-request, so the request that crosses the cap still completes: recorded list_cost can end slightly above max_list_cost, by up to one model request per thread. Anthropic calls it a bound on new work.",
         "D": "A reminder supplies no hard monetary guarantee."
       },
       "sources": [
@@ -1454,7 +1454,7 @@
       "answer": "B",
       "explanations": {
         "A": "The two features can operate together.",
-        "B": "Concurrent asynchronous execution makes hit rates uncertain.",
+        "B": "Batches support prompt caching and the discounts stack, but because batch requests run asynchronously and concurrently, cache hits are best-effort, typically 30% to 98%. A forecast should therefore show the no-hit case.",
         "C": "Identical content alone cannot guarantee batch scheduling.",
         "D": "Creation and reuse are different events."
       },
@@ -1486,7 +1486,7 @@
       "answer": "B",
       "explanations": {
         "A": "The sender does not follow redirects.",
-        "B": "Redirects disable the endpoint and are never followed.",
+        "B": "Webhook receivers must return any 2xx to acknowledge an event. A 3xx disables the endpoint immediately because redirects are never followed, whereas other failures are retried up to three attempts.",
         "C": "A failure response can cause retries.",
         "D": "That still triggers endpoint disablement."
       },
@@ -1520,7 +1520,7 @@
         "A": "There is no packaged workflow to install.",
         "B": "That mixes unrelated preferences into deployment and lacks named installation.",
         "C": "The hook and server remain missing.",
-        "D": "The plugin carries the components and the catalog supports named installation."
+        "D": "A plugin is a directory of components (skills, agents, hooks, MCP servers) with a .claude-plugin/plugin.json manifest. A marketplace's marketplace.json lists plugins so users can install them by name, e.g. name@marketplace."
       },
       "sources": [
         {
@@ -1552,7 +1552,7 @@
         "A": "That explicitly grants the unchecked operation.",
         "B": "The normal permission path can still continue.",
         "C": "The action would precede the check.",
-        "D": "A failed callback then prevents the action."
+        "D": "By default, if a hook callback throws or fails validation, the action proceeds and a PreToolUse guard falls through to normal permissions. Setting onFailure: \"block\" (Python on_failure) on the matcher blocks it; requires TypeScript SDK v0.3.317+."
       },
       "sources": [
         {
@@ -1583,7 +1583,7 @@
       "explanations": {
         "A": "The requested token-level events still lack the enabling flag.",
         "B": "Plain output does not provide the required event structure.",
-        "C": "stream-json with --verbose emits events as newline-delimited JSON, and --include-partial-messages adds partial text events while tokens are generated.",
+        "C": "Headless mode streams tokens as they are generated only with --output-format stream-json plus --verbose and --include-partial-messages. Each line is a JSON event, and text arrives as stream_event text_delta events.",
         "D": "That produces one structured result."
       },
       "sources": [
@@ -1616,7 +1616,7 @@
         "A": "No reviewer has made that decision.",
         "B": "Repeated reviews still provide no human signoff.",
         "C": "Missed defects would bypass the mandated review.",
-        "D": "Automated review can miss defects and a clean result alone cannot certify correctness."
+        "D": "By itself, a Code Review run neither approves nor blocks a pull request; its result counts toward approvals only when a Claude Approvals policy file uses it. With no such policy, the human owner's signoff remains the approval."
       },
       "sources": [
         {
