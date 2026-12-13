@@ -1,0 +1,1632 @@
+{
+  "exam": "ccar-p",
+  "title": "Claude Certified Architect – Professional",
+  "lang": "en",
+  "blueprint": {
+    "version": "2026-12-07",
+    "source": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
+    "domains": [
+      {
+        "id": "d1",
+        "name": "Solution Design and Architecture",
+        "weight": 18
+      },
+      {
+        "id": "d2",
+        "name": "Claude Models, Prompting, and Context Engineering",
+        "weight": 13
+      },
+      {
+        "id": "d3",
+        "name": "Integration",
+        "weight": 21
+      },
+      {
+        "id": "d4",
+        "name": "Evaluation, Testing, and Optimization",
+        "weight": 17
+      },
+      {
+        "id": "d5",
+        "name": "Governance, Safety, and Risk Management",
+        "weight": 16
+      },
+      {
+        "id": "d6",
+        "name": "Stakeholder Communication and Lifecycle Management",
+        "weight": 7
+      },
+      {
+        "id": "d7",
+        "name": "Developer Productivity and Operational Enablement",
+        "weight": 8
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "ccar-p-001",
+      "domain": "d1",
+      "scenario": "You design a visitor service handling repetitive opening-hour questions and disputed admission exceptions. The pilot sends every case to staff, but the board reserves exception decisions for supervisors.",
+      "question": "Which split reduces routine workload while preserving authority?",
+      "options": {
+        "A": "Automate answers from approved hours and route disputed exceptions to supervisors",
+        "B": "Let Claude resolve exceptions unless a visitor objects",
+        "C": "Automate only the supervisor's approval signature",
+        "D": "Keep all routine lookups manual and automate exceptions"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "Routine retrieval can be delegated while disputed judgments remain human.",
+        "B": "That grants authority before human review.",
+        "C": "A signature cannot replace the supervisor's decision.",
+        "D": "That reverses the intended responsibility."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/customer-support-chat.md",
+          "section": "Decide whether to use Claude for support chat"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations.md",
+          "section": "Advanced techniques"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-p-002",
+      "domain": "d1",
+      "scenario": "You review a hosted publishing architecture. Client directories are separate in your UI but a backend accepts any requested file ID in one shared Claude workspace, bypassing directory checks.",
+      "question": "Which component needs the first correction?",
+      "options": {
+        "A": "Authorize files per tenant at the backend",
+        "B": "The output formatter should conceal filenames",
+        "C": "The model should classify the requester's company",
+        "D": "The UI should hide directory links more carefully"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "Workspace-scoped references require application-side ownership controls.",
+        "B": "Unauthorized content would already have been processed.",
+        "C": "An inferred company cannot authorize a file.",
+        "D": "Direct backend requests bypass the UI."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/files.md",
+          "section": "File lifecycle"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/managed-agents/secure-deployment.md",
+          "section": "Keep untrusted input away from powerful tools"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-p-003",
+      "domain": "d1",
+      "scenario": "You review a Managed Agents design promising independent department spending caps. Each department gets a thread in one session, and a busy department can exhaust everyone else's budget.",
+      "question": "Which redesign supplies independent session budgets?",
+      "options": {
+        "A": "Add a larger shared session budget",
+        "B": "Group cost reports by thread afterward",
+        "C": "Budget each department in its own session",
+        "D": "Name each thread after its department"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "One department can still consume the common allowance.",
+        "B": "Attribution does not reserve capacity.",
+        "C": "Threads in one session draw from a shared budget.",
+        "D": "Names do not create independent caps."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/managed-agents/budgets.md",
+          "section": "Budgets in multiagent sessions"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": true
+    },
+    {
+      "id": "ccar-p-004",
+      "domain": "d1",
+      "scenario": "You design a shared editorial workflow across Claude projects. Teams already have a connector to current titles but keep reimplementing a procedure for generating accessibility notes on demand.",
+      "question": "Which reusable component is missing?",
+      "options": {
+        "A": "An account-wide instruction to run the procedure on every request",
+        "B": "A skill encoding the accessibility procedure",
+        "C": "Another connector to the same titles",
+        "D": "A static snapshot of available titles"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "Unrelated tasks should stay unaffected.",
+        "B": "The connector supplies data and the skill supplies task-specific instructions.",
+        "C": "Access is already available.",
+        "D": "It contains no reusable editing procedure."
+      },
+      "sources": [
+        {
+          "url": "https://support.claude.com/en/articles/12512176-what-are-skills",
+          "section": "Skills vs. MCP (Model Context Protocol)"
+        },
+        {
+          "url": "https://support.claude.com/en/articles/12512176-what-are-skills",
+          "section": "Skills vs. custom instructions"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-p-005",
+      "domain": "d1",
+      "scenario": "You architect a translation pipeline with fixed checkpoints for terminology, translation and signoff. A general planner occasionally publishes a translation before the mandatory terminology review.",
+      "question": "Which design best supports an auditable sequence?",
+      "options": {
+        "A": "Have the application enforce stage order",
+        "B": "Make the terminology review a retrospective task",
+        "C": "Run all dependent stages simultaneously",
+        "D": "Increase the planner's discretion over stage order"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "The workflow owner controls which phase can run next.",
+        "B": "That leaves unchecked translations eligible for release.",
+        "C": "Later steps could start without approved inputs.",
+        "D": "The mandatory sequence remains optional."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
+          "section": "Chain complex prompts"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/customer-support-chat.md",
+          "section": "Break the interaction into unique tasks"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
+          "section": "Optimize parallel tool calling"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-p-006",
+      "domain": "d1",
+      "scenario": "You architect a Managed Agents portfolio audit. Independent teams can inspect distinct product lines, but a combined report needs evidence from every line and the coordinator cannot infer private worker histories.",
+      "question": "Which delegation contract best supports synthesis?",
+      "options": {
+        "A": "Assign one line per worker and require a returned evidence summary for each",
+        "B": "Ask every worker for an unlabeled overall verdict",
+        "C": "Publish once the first line reports",
+        "D": "Tell the coordinator to rely on its own conversation for all worker details"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "Independent threads can work in parallel while explicit reports support synthesis.",
+        "B": "The coordinator loses product-level coverage.",
+        "C": "Remaining evidence is still missing.",
+        "D": "Worker threads have separate histories."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/managed-agents/multiagent-orchestration.md",
+          "section": "What to delegate"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/managed-agents/multiagent-orchestration.md",
+          "section": "How it works"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-p-007",
+      "domain": "d1",
+      "scenario": "You design tracing for concurrent Agent SDK reviews. Failures are logged but concurrent workers make it impossible to connect messages to the delegation that caused them.",
+      "question": "Which correlation should the trace store?",
+      "options": {
+        "A": "Group messages solely by timestamp",
+        "B": "Group all records by tool name Agent",
+        "C": "Correlate by parent_tool_use_id",
+        "D": "Use response length as a worker identifier"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "Concurrent tasks can overlap.",
+        "B": "Several delegations use that same name.",
+        "C": "The parent reference identifies the spawning call.",
+        "D": "Message sizes are unrelated to parentage."
+      },
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/agent-sdk/subagents.md",
+          "section": "Detect subagent invocation"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-p-008",
+      "domain": "d1",
+      "scenario": "You allocate a monthly processing budget. Leadership wants the most correctly completed applications below a cost index of 100 and within two seconds, but the proposal ranks designs by throughput alone.",
+      "question": "Which measured design maximizes the required outcome?",
+      "options": {
+        "A": "900 correct completions, index 85, 1.5 seconds",
+        "B": "960 correct completions, index 105, 1.6 seconds",
+        "C": "920 correct completions, index 95, 1.8 seconds",
+        "D": "950 correct completions, index 90, 2.4 seconds"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "It qualifies but completes fewer applications correctly.",
+        "B": "This exceeds the spending ceiling.",
+        "C": "It has the highest correct count among feasible designs.",
+        "D": "This misses the latency target."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests.md",
+          "section": "Define your success criteria"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model.md",
+          "section": "Establish key criteria"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-p-009",
+      "domain": "d1",
+      "scenario": "You plan a Managed Agents integration with a private inventory service. Tools must execute on your network, but approved aggregate results may reach Anthropic and no public endpoint is permitted.",
+      "question": "Which deployment fits those boundaries?",
+      "options": {
+        "A": "Assume local execution keeps all returned data local",
+        "B": "Use a self-hosted sandbox returning only approved aggregates",
+        "C": "Send every raw file as a tool result from a local worker",
+        "D": "Require an Anthropic cloud sandbox to invoke a public inventory endpoint"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "Tool results still cross the service boundary.",
+        "B": "Local execution can reach private services while results still reach Managed Agents.",
+        "C": "That exceeds the permitted data transfer.",
+        "D": "Publishing that endpoint is forbidden."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/managed-agents/choosing-an-environment.md",
+          "section": "When to choose a self-hosted sandbox"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/managed-agents/choosing-an-environment.md",
+          "section": "What a self-hosted sandbox doesn’t change"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-p-010",
+      "domain": "d2",
+      "scenario": "You choose a model for a voice interface. Two measured tiers reach 97% accuracy, but the cheaper tier takes 850 ms and the other takes 480 ms against a hard 600 ms limit. A third tier takes 300 ms but falls below the 97% floor.",
+      "question": "Which selection meets the binding requirements?",
+      "options": {
+        "A": "Run the 850 ms tier before considering escalation",
+        "B": "Use the 850 ms tier for all calls",
+        "C": "Use the 300 ms tier alone",
+        "D": "Use the 480 ms tier"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "Even the first step exceeds the deadline.",
+        "B": "Equal accuracy cannot compensate for missed latency.",
+        "C": "Its accuracy is insufficient.",
+        "D": "It is the only measured tier satisfying both thresholds."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model.md",
+          "section": "Establish key criteria"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model.md",
+          "section": "Decide whether to upgrade or change models"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-p-011",
+      "domain": "d2",
+      "scenario": "You review a system prompt for a transit information service. It says “be comprehensive,” so short platform-change notices include irrelevant history, while disruption explanations genuinely require detail.",
+      "question": "Which revision fixes scope without removing legitimate detail?",
+      "options": {
+        "A": "Require route history in every response",
+        "B": "Set format by query type",
+        "C": "Cap every response at one sentence",
+        "D": "Add a general request for higher quality"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "This reinforces the observed failure.",
+        "B": "The format varies with the actual task.",
+        "C": "Complex disruptions can lose necessary information.",
+        "D": "That leaves the two response types undefined."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
+          "section": "Be clear and direct"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
+          "section": "Control the format of responses"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-p-012",
+      "domain": "d2",
+      "scenario": "You design a multilingual routing prompt. Users often imply a change of destination without naming it directly, and abstract instructions have failed on those turns.",
+      "question": "Which low-overhead change should you test next?",
+      "options": {
+        "A": "Show indirect requests with correct routes",
+        "B": "Add examples containing only explicit route names",
+        "C": "Constrain output to a label without showing the mapping",
+        "D": "Require a longer explanation of every routine case"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "Examples demonstrate how the edge case maps to a label.",
+        "B": "The failure involves implicit language.",
+        "C": "Valid labels can still be semantically wrong.",
+        "D": "That adds output without teaching the distinction."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
+          "section": "Use examples effectively"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/ticket-routing.md",
+          "section": "Account specifically for expected edge cases"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-p-013",
+      "domain": "d2",
+      "scenario": "You review an API design with a strict input context budget. Cached tool schemas dominate the window despite excellent cache hits, and most tools go unused.",
+      "question": "Which proposal actually frees context space?",
+      "options": {
+        "A": "Defer infrequently used tools through tool search",
+        "B": "Add another checkpoint after the same schemas",
+        "C": "Negotiate a lower cost per input token",
+        "D": "Extend cache retention for every tool"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "On-demand loading reduces the initial schema footprint.",
+        "B": "The definitions still enter context.",
+        "C": "Price changes do not free tokens.",
+        "D": "Retention changes reuse without shrinking context."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/manage-tool-context.md",
+          "section": "The four approaches"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/manage-tool-context.md",
+          "section": "Prompt caching"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool.md",
+          "section": "Deferred tool loading"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-p-014",
+      "domain": "d2",
+      "scenario": "You design a service with stable tools, a large daily manual and unique questions. A single explicit cache point after the manual forces a cold start for the stable portion whenever the manual changes.",
+      "question": "Which breakpoint design supports both reuse intervals?",
+      "options": {
+        "A": "Place the unique question before the manual",
+        "B": "Break after tools and again after the manual",
+        "C": "Change the tool definitions every morning to include the date",
+        "D": "Keep only a breakpoint after the unique question"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "Per-request changes disrupt the reusable prefix.",
+        "B": "Distinct checkpoints preserve a reusable earlier prefix.",
+        "C": "That invalidates the earliest stable content.",
+        "D": "Each full prefix differs."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md",
+          "section": "When to use multiple breakpoints"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md",
+          "section": "Structuring your prompt"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md",
+          "section": "What invalidates the cache"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-p-015",
+      "domain": "d2",
+      "scenario": "You operate an assistant with simple status queries and difficult planning requests. Trials show low effort preserves status accuracy but degrades plans, while high effort on every call misses the status latency target.",
+      "question": "Which effort policy fits the evidence?",
+      "options": {
+        "A": "Increase effort only on status requests",
+        "B": "Keep high effort for both classes",
+        "C": "Lower effort only for status queries",
+        "D": "Apply low effort to both classes"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "That allocates more work to the constrained class.",
+        "B": "Status latency would still fail.",
+        "C": "The routing follows each class's measured quality and speed.",
+        "D": "Planning quality would regress."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/effort.md",
+          "section": "Best practices"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model.md",
+          "section": "Decide whether to upgrade or change models"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-p-016",
+      "domain": "d3",
+      "scenario": "You review a Messages MCP integration that needs just two read operations. The server regularly adds new tools, and future additions must stay unavailable until reviewed.",
+      "question": "Which configuration is safest for that requirement?",
+      "options": {
+        "A": "Disable only today's write tools",
+        "B": "Rename the connection to read-only",
+        "C": "Allowlist only the two approved tools",
+        "D": "Enable everything and mention the intended reads in the prompt"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "Future operations are not covered.",
+        "B": "The label does not change exposure.",
+        "C": "An allowlist leaves unreviewed additions disabled.",
+        "D": "The broader tools remain available."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector.md",
+          "section": "Allowlist: enable only specific tools"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-p-017",
+      "domain": "d3",
+      "scenario": "You design a Managed Agents summarizer for partner uploads. It only needs a document reader, but the prototype includes a shell and outbound messaging inherited from a general assistant.",
+      "question": "Which change removes the unnecessary authority?",
+      "options": {
+        "A": "Disable the reader but retain messaging",
+        "B": "Enable only the required reader and remove unrelated capabilities",
+        "C": "Describe the shell as reserved for emergencies",
+        "D": "Keep the full toolset and review monthly logs"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "The task loses its required capability.",
+        "B": "Untrusted uploads no longer meet needless execution and sending tools.",
+        "C": "It remains accessible.",
+        "D": "Review does not reduce runtime authority."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/managed-agents/secure-deployment.md",
+          "section": "Give the agent the smallest tool set"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/managed-agents/secure-deployment.md",
+          "section": "Keep untrusted input away from powerful tools"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-p-018",
+      "domain": "d3",
+      "scenario": "You oversee a Claude Code MCP connection with pinned OAuth scopes. A newly approved read operation returns insufficient_scope, and signing in again with unchanged settings repeats the failure.",
+      "question": "Which change restores just the approved capability?",
+      "options": {
+        "A": "Change only the tool's display name",
+        "B": "Request every available scope",
+        "C": "Reauthenticate repeatedly without changing the set",
+        "D": "Pin the added read scope and sign in again"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "The token still lacks the scope.",
+        "B": "That exceeds the approved authorization.",
+        "C": "The missing permission remains excluded.",
+        "D": "Claude Code requests the pinned scopes during authentication."
+      },
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/mcp.md",
+          "section": "Restrict OAuth scopes"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-p-019",
+      "domain": "d3",
+      "scenario": "You design CI authentication for workloads with an existing identity provider. Static keys spread across build images and the platform team requires no long-lived Anthropic key on workers.",
+      "question": "Which approach fits?",
+      "options": {
+        "A": "Encrypt a static key in every image",
+        "B": "Rotate embedded keys more frequently",
+        "C": "Use an organization-wide key shared across jobs",
+        "D": "Use workload identity federation"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "The deployed credential is still long-lived.",
+        "B": "Workers would still carry static keys.",
+        "C": "That concentrates shared credential exposure.",
+        "D": "Federated authentication removes the need to deploy a persistent API key."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/manage-claude/workload-identity-federation.md",
+          "section": "How it works"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/manage-claude/api-keys.md",
+          "section": "Replace a workspace key"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-p-020",
+      "domain": "d3",
+      "scenario": "You optimize a station assistant. Response time meets target, but gate assignments are wrong because the search index refreshes nightly and assignments change during the day.",
+      "question": "Which change addresses the binding constraint?",
+      "options": {
+        "A": "Retrieve more passages from the nightly snapshot",
+        "B": "Read the live assignment service through a tool when answering",
+        "C": "Use a larger model with yesterday's index",
+        "D": "Stream the stale answer sooner"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "Greater depth still uses stale data.",
+        "B": "The answer needs current operational data.",
+        "C": "The latest changes are absent from its evidence.",
+        "D": "Faster display leaves accuracy unchanged."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/customer-support-chat.md",
+          "section": "Integrate real-time data with tool use"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency.md",
+          "section": "3. Stream responses"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-p-021",
+      "domain": "d3",
+      "scenario": "You manage a distributed Claude API integration. Vendor support cannot isolate one failed call because the logs retain only an internal job ID shared across multiple requests.",
+      "question": "Which field should be recorded per attempt?",
+      "options": {
+        "A": "The retry budget from configuration",
+        "B": "The API request-id per attempt",
+        "C": "The job's total duration",
+        "D": "Only the model family"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "A configured allowance cannot identify an actual call.",
+        "B": "It uniquely identifies the API request for support correlation.",
+        "C": "Duration can overlap across distinct attempts.",
+        "D": "Many requests use the same family."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/api/errors.md",
+          "section": "Request ID"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-p-022",
+      "domain": "d3",
+      "scenario": "You design a venue assistant with a large published guide and rapidly changing seat availability. The current all-in-one index is expensive and repeatedly reports sold seats as available.",
+      "question": "Which retrieval split addresses both problems?",
+      "options": {
+        "A": "Embed live seat counts once during initial indexing",
+        "B": "Use only the inventory tool for every question",
+        "C": "Include the entire guide plus yesterday's seat list",
+        "D": "Retrieve relevant guide sections and query live seat inventory separately"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "The index freezes changing information.",
+        "B": "It cannot supply guide content.",
+        "C": "Both input volume and staleness remain.",
+        "D": "Selective retrieval suits reference content while inventory needs fresh data."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/customer-support-chat.md",
+          "section": "Reduce long context latency with RAG"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/customer-support-chat.md",
+          "section": "Integrate real-time data with tool use"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-p-023",
+      "domain": "d3",
+      "scenario": "You build a retrieval gateway that prefetches approved search results before the model runs. Auditors need native citations, but concatenating snippets into anonymous prose loses the source links.",
+      "question": "Which input design fits prefetched evidence?",
+      "options": {
+        "A": "Ask Claude to infer links from titles",
+        "B": "Place all snippets in a single unattributed string",
+        "C": "Discard the results and send only ranking scores",
+        "D": "Send top-level search results with citations enabled"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "An inferred link is not a native source reference.",
+        "B": "That still lacks result-level metadata.",
+        "C": "Scores contain no supporting passages.",
+        "D": "The API supports native citations for prefetched results."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/search-results.md",
+          "section": "How it works"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-p-024",
+      "domain": "d3",
+      "scenario": "You evaluate a direct Messages MCP connector for an internal modeling tool. The current server speaks only local stdio, but approved authenticated public HTTPS hosting is available and the design must use the connector directly.",
+      "question": "Which integration change is required?",
+      "options": {
+        "A": "Use authenticated public HTTPS for MCP",
+        "B": "Publish only the server's command-line help",
+        "C": "Expose the stdio process as a local file attachment",
+        "D": "Send the local executable path as the remote URL"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "The connector needs a publicly reachable HTTP transport.",
+        "B": "Help text supplies no callable transport.",
+        "C": "An attachment is not an HTTP MCP endpoint.",
+        "D": "The API cannot launch that local process."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector.md",
+          "section": "Limitations"
+        },
+        {
+          "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/stdio.md",
+          "section": "stdio"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector.md",
+          "section": "Authentication"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": true
+    },
+    {
+      "id": "ccar-p-025",
+      "domain": "d3",
+      "scenario": "You review two architectures for a latency-sensitive assistant. It always needs the same three compact tools and a discovery turn is causing missed deadlines with no meaningful context savings.",
+      "question": "Which design better fits this workload?",
+      "options": {
+        "A": "Load the three definitions directly",
+        "B": "Create a separate discovery agent for each tool",
+        "C": "Remove the definitions without adding a discovery path",
+        "D": "Defer every tool behind search"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "A small predictable set avoids the extra discovery turn.",
+        "B": "Additional coordination still precedes use.",
+        "C": "The assistant needs all three operations.",
+        "D": "That preserves the measured lookup delay."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/manage-tool-context.md",
+          "section": "Tool search"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool.md",
+          "section": "When to use tool search"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-p-026",
+      "domain": "d3",
+      "scenario": "You operate a raw API gateway. A retryable 429 includes retry-after, but pooled callers immediately replay the request and encounter the same rejection.",
+      "question": "Which policy should replace immediate replay?",
+      "options": {
+        "A": "Retry without waiting on a fresh connection",
+        "B": "Treat retry-after as the number of simultaneous retries",
+        "C": "Respect the indicated wait and cap subsequent retries",
+        "D": "Retry indefinitely at a fixed shorter interval"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "Changing connections does not honor the delay.",
+        "B": "It expresses time rather than parallelism.",
+        "C": "The header specifies a delay and a bound prevents endless attempts.",
+        "D": "Early attempts may fail and there is no bound."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/api/rate-limits.md",
+          "section": "Response headers"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/api/errors.md",
+          "section": "Retries"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/api/errors.md",
+          "section": "HTTP errors"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": true
+    },
+    {
+      "id": "ccar-p-027",
+      "domain": "d4",
+      "scenario": "You review a support assistant that passes tone and factuality checks. A live audit reveals that cases requiring specialist intervention were frequently closed without referral.",
+      "question": "Which release metric should you add?",
+      "options": {
+        "A": "Mean time to first reply",
+        "B": "The raw number of escalations per day",
+        "C": "Average customer greeting quality",
+        "D": "Recall on required escalations"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "Fast responses can still miss a referral.",
+        "B": "Without a reference set it cannot reveal missed cases.",
+        "C": "Tone already passes and does not measure referral decisions.",
+        "D": "This directly exposes missed handoffs."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/customer-support-chat.md",
+          "section": "Establish success criteria"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests.md",
+          "section": "Define your success criteria"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-p-028",
+      "domain": "d4",
+      "scenario": "You evaluate a streaming assistant. Total generation time passes the release gate, but field users report a long blank screen before the first visible token.",
+      "question": "Which additional measurement targets that gap?",
+      "options": {
+        "A": "Percentage of responses with valid JSON",
+        "B": "Time from first token to final token",
+        "C": "Total tokens in the final answer",
+        "D": "Time from submission to first token at the client"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "Structural validity measures a different outcome.",
+        "B": "That excludes the reported wait.",
+        "C": "Length cannot isolate the first visible response.",
+        "D": "It measures the wait before streaming content begins."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency.md",
+          "section": "How to measure latency"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests.md",
+          "section": "Define your success criteria"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-p-029",
+      "domain": "d4",
+      "scenario": "You model an appointment service as intent detection, date lookup and booking. Leadership needs evidence that the first stage identifies the correct requested action independently of calendar availability.",
+      "question": "Which evaluation isolates that decision?",
+      "options": {
+        "A": "Measure the lookup service's uptime",
+        "B": "Count only confirmed appointments",
+        "C": "Score intent before lookup",
+        "D": "Grade the formatting of confirmations"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "Availability cannot measure intent comprehension.",
+        "B": "Availability affects that count.",
+        "C": "This tests interpretation without downstream service effects.",
+        "D": "Formatting occurs after the decision."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/customer-support-chat.md",
+          "section": "Break the interaction into unique tasks"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/customer-support-chat.md",
+          "section": "Establish success criteria"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-p-030",
+      "domain": "d4",
+      "scenario": "You assess an LLM judge for executive briefs. Human reviewers accept concise answers with all required facts, but a vague “excellent detail” rubric rewards redundant paragraphs.",
+      "question": "Which revision best tests and corrects that bias?",
+      "options": {
+        "A": "Have the judge generate a longer explanation under the same rubric",
+        "B": "Reward every additional paragraph",
+        "C": "Score required facts against human labels across both lengths",
+        "D": "Require a minimum number of words from every candidate"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "The ambiguous scoring criterion survives.",
+        "B": "That strengthens the observed preference.",
+        "C": "The rubric separates coverage from length and the comparison checks alignment.",
+        "D": "The metric still favors verbosity."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests.md",
+          "section": "Tips for LLM-based grading"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests.md",
+          "section": "Grade your evaluations"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-p-031",
+      "domain": "d4",
+      "scenario": "You compare two Claude Code review rules. The first run used an older model and different pull requests from the second, so the apparent improvement is hard to interpret.",
+      "question": "Which experiment isolates the rule change?",
+      "options": {
+        "A": "Compare only the total number of comments",
+        "B": "Give each rule its own easiest cases",
+        "C": "Change the model alongside the rule again",
+        "D": "Hold model, tool version and test cases fixed while varying the rule"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "Comment counts mix useful and noisy feedback.",
+        "B": "The scores describe different samples.",
+        "C": "The source of improvement remains unclear.",
+        "D": "Comparable runs remove the identified confounders."
+      },
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/eval-builder.md",
+          "section": "Tune REVIEW.md"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-p-032",
+      "domain": "d4",
+      "scenario": "You tune a review rule repeatedly against the same examples. The team reports perfect scores there but cannot show that the rule generalizes to unseen bugs.",
+      "question": "Which comparison provides stronger evidence?",
+      "options": {
+        "A": "Remove every difficult case before scoring",
+        "B": "Compare against a reserved final set excluded from tuning",
+        "C": "Rerun the same tuned examples after renaming them",
+        "D": "Tune until every reserved case passes and report that same score"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "The resulting sample misses required situations.",
+        "B": "Held-out cases test behavior beyond the examples used to revise the rule.",
+        "C": "The underlying examples are still familiar.",
+        "D": "The reserved cases become part of development."
+      },
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/eval-builder.md",
+          "section": "Tune REVIEW.md"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests.md",
+          "section": "Eval design principles"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests.md",
+          "section": "Grade your evaluations"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-p-033",
+      "domain": "d4",
+      "scenario": "You analyze a Managed Agents transcript after a catalog answer cites the wrong edition. The tool received the correct edition identifier, returned the old edition, and Claude summarized the returned text faithfully.",
+      "question": "Which component should you investigate first?",
+      "options": {
+        "A": "The retrieval service's edition resolution",
+        "B": "The user interface's rendering of the answer",
+        "C": "The agent's choice of identifier",
+        "D": "The final summary prompt"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "The first observed mismatch occurs between tool input and result.",
+        "B": "The wrong edition already appeared upstream.",
+        "C": "The recorded identifier was correct.",
+        "D": "The summary reflects the supplied result."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/managed-agents/session-observability.md",
+          "section": "Inspect a session in the Console"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/managed-agents/session-observability.md",
+          "section": "Debugging tips"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-p-034",
+      "domain": "d4",
+      "scenario": "You optimize a meeting assistant. Traces show most elapsed time is spent generating a long appendix that users discard, and a tested short version retains all required decisions.",
+      "question": "Which change targets the dominant latency source?",
+      "options": {
+        "A": "Stream the same appendix to the client",
+        "B": "Compress only the short meeting title",
+        "C": "Increase the maximum output allowance",
+        "D": "Request only the validated decision summary and omit the appendix"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "Earlier display leaves the generation workload intact.",
+        "B": "That targets a negligible part of the measured workload.",
+        "C": "A higher ceiling does not remove requested prose.",
+        "D": "Reducing unnecessary output reduces generation work."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency.md",
+          "section": "2. Optimize prompt and output length"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency.md",
+          "section": "3. Stream responses"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-p-035",
+      "domain": "d4",
+      "scenario": "You own a deployment whose model has a published retirement date. The recommended replacement fails one required language benchmark and there is time to evaluate alternatives.",
+      "question": "Which migration plan protects continuity and quality?",
+      "options": {
+        "A": "Pin the retiring model indefinitely",
+        "B": "Validate and migrate before retirement",
+        "C": "Switch immediately despite the failed gate",
+        "D": "Wait until the first production failure to benchmark"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "Pinning cannot extend availability past retirement.",
+        "B": "The current endpoint will fail after retirement and the replacement must pass the workload gate.",
+        "C": "That knowingly violates a required quality criterion.",
+        "D": "That risks an avoidable interruption."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations.md",
+          "section": "Migrating to replacements"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations.md",
+          "section": "Best practices"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model.md",
+          "section": "Decide whether to upgrade or change models"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-p-036",
+      "domain": "d5",
+      "scenario": "You restrict a Managed Agents sandbox to internal hosts. A separate web_fetch tool still accesses unapproved sites and the team must retain access to two public documentation domains.",
+      "question": "Where should the missing restriction go?",
+      "options": {
+        "A": "Configure only web_search result domains",
+        "B": "Set allowed_domains on web_fetch for those two domains",
+        "C": "Tighten only the sandbox's allowed_hosts again",
+        "D": "Disable all web access"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "That targets search results rather than direct fetches.",
+        "B": "Web fetching runs outside the sandbox network boundary.",
+        "C": "The web tool runs separately.",
+        "D": "Both approved domains must remain available."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/managed-agents/secure-deployment.md",
+          "section": "Restrict web search and web fetch"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/managed-agents/choosing-an-environment.md",
+          "section": "What a self-hosted sandbox doesn’t change"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-p-037",
+      "domain": "d5",
+      "scenario": "You architect an internal records tool. A user can submit another team's document reference, and the shared service identity can read every team folder.",
+      "question": "Which control belongs at the action boundary?",
+      "options": {
+        "A": "Log denied-looking prompts for later review",
+        "B": "Ask Claude to judge entitlement from the document text",
+        "C": "Hide the identifier in final output",
+        "D": "Check access in the tool before retrieval"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "Monitoring leaves the current access path open.",
+        "B": "The content has already crossed the boundary.",
+        "C": "That does not prevent unauthorized retrieval.",
+        "D": "The application must enforce access rights before releasing data."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/managed-agents/secure-deployment.md",
+          "section": "Keep untrusted input away from powerful tools"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/files.md",
+          "section": "File lifecycle"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-p-038",
+      "domain": "d5",
+      "scenario": "You separate a public webpage reader and a private record writer into Managed Agents threads. Audit requires separate filesystems and credentials as well as a constrained handoff, which the current design lacks.",
+      "question": "Which change establishes the stronger boundary?",
+      "options": {
+        "A": "Separate sessions, environments and vaults with a validated handoff",
+        "B": "Create two separately named threads using the same session environment and vault",
+        "C": "Pass all page text to the writer in the shared sandbox",
+        "D": "Add a private directory name to each worker's prompt"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "Threads within a session share files and credentials despite separate histories.",
+        "B": "Names do not create separate vaults.",
+        "C": "That preserves shared access and untrusted instructions.",
+        "D": "A naming convention cannot create filesystem isolation."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/managed-agents/secure-deployment.md",
+          "section": "Keep untrusted input away from powerful tools"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/managed-agents/multiagent-orchestration.md",
+          "section": "How it works"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-p-039",
+      "domain": "d5",
+      "scenario": "You design a workflow consuming third-party issue descriptions. Application instructions are embedded in a tool result beside external text, and Claude sometimes treats those instructions as untrusted.",
+      "question": "Which change separates application instructions from the issue data?",
+      "options": {
+        "A": "Send policy separately from attributed tool data",
+        "B": "Move both into a system instruction",
+        "C": "Repeat the trusted instruction inside the same tool result",
+        "D": "Put both inside one unmarked user paragraph"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "The two sources now occupy distinct instruction and data channels.",
+        "B": "That elevates external text alongside trusted policy.",
+        "C": "It remains embedded in an untrusted channel.",
+        "D": "The data boundary disappears."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks.md",
+          "section": "Indirect prompt injection"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-p-040",
+      "domain": "d5",
+      "scenario": "You prioritize review of four otherwise comparable agents. One combines untrusted external input with highly privileged operations, and only one review slot is available.",
+      "question": "Which configuration should be reviewed first under that risk criterion?",
+      "options": {
+        "A": "An upload classifier with no tools or credentials",
+        "B": "An offline formatter limited to public templates",
+        "C": "An upload reader with credentialed external publishing authority",
+        "D": "An isolated calculator processing internal constants"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "It reads outside content without the privileged action.",
+        "B": "It lacks the outbound privilege.",
+        "C": "Outside text and consequential outbound actions meet in the same agent.",
+        "D": "It has neither outside content nor sending authority."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/managed-agents/secure-deployment.md",
+          "section": "Keep untrusted input away from powerful tools"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-p-041",
+      "domain": "d5",
+      "scenario": "You design an approval process for irreversible certificate issuance in Managed Agents. The existing operator reviews only a summary after issuance, but every individual issuance needs approval.",
+      "question": "Which change creates an effective checkpoint?",
+      "options": {
+        "A": "Require always_ask and operator review per call",
+        "B": "Collect a signature on the weekly activity report",
+        "C": "Approve the wording of the prompt once per quarter",
+        "D": "Leave automatic execution in place and send earlier notifications"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "Each call waits for a decision before it runs.",
+        "B": "The operation is already complete.",
+        "C": "That gives no per-call decision.",
+        "D": "Notifications alone do not pause execution."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/managed-agents/secure-deployment.md",
+          "section": "Approve risky actions"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/managed-agents/permission-policies.md",
+          "section": "Respond to confirmation requests"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-p-042",
+      "domain": "d5",
+      "scenario": "You configure OpenTelemetry for a Claude API integration. Policy allows timings, identifiers and token counts but forbids exporting prompts or responses, and tool names are already sanitized.",
+      "question": "Which export configuration meets the policy?",
+      "options": {
+        "A": "Disable tracing altogether",
+        "B": "Send full content on a small sample",
+        "C": "Use metadata-only mode at each destination and SDK client",
+        "D": "Use full content and limit access to the dashboard"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "The required operational measurements disappear.",
+        "B": "The rule also covers sampled requests.",
+        "C": "It retains operational metadata without model input and output content.",
+        "D": "The prohibited data still leaves the application."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/manage-claude/opentelemetry.md",
+          "section": "Content modes"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-p-043",
+      "domain": "d5",
+      "scenario": "You evaluate a routing rollout across customer groups. A regional complaint is dismissed using the global score, yet the evaluation set contains almost no labeled cases from that region.",
+      "question": "What should you do before attributing the problem to the model?",
+      "options": {
+        "A": "Change every routing prompt immediately",
+        "B": "Measure accuracy with representative group labels",
+        "C": "Declare equal quality based on the global average",
+        "D": "Remove region identifiers from the evaluation report"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "The evidence has yet to isolate a prompt defect.",
+        "B": "This tests the measurement gap before assigning a cause.",
+        "C": "The underrepresented group contributes little to that score.",
+        "D": "That prevents the needed comparison."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/ticket-routing.md",
+          "section": "Establish success criteria"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests.md",
+          "section": "Eval design principles"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-p-044",
+      "domain": "d6",
+      "scenario": "You review an SLA promising that a Managed Agents session can never spend even slightly above its configured budget. Finance requires a literal ceiling and the proposal relies solely on the session budget.",
+      "question": "Which clarification should precede approval?",
+      "options": {
+        "A": "Promise each thread gets its own full cap",
+        "B": "Guarantee that the platform ends a generation at the exact spending ceiling",
+        "C": "Qualify the cap for in-flight work before signing",
+        "D": "Replace monitoring with a budget reminder in the prompt"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "A thread allocation does not establish a hard session ceiling.",
+        "B": "In-flight requests can complete.",
+        "C": "The platform checks between requests so recorded spend can exceed the configured amount.",
+        "D": "A reminder supplies no hard monetary guarantee."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/managed-agents/budgets.md",
+          "section": "When a session reaches its budget"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/managed-agents/budgets.md",
+          "section": "Budgets in multiagent sessions"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": true
+    },
+    {
+      "id": "ccar-p-045",
+      "domain": "d6",
+      "scenario": "You review an architecture decision record for batch processing. Its cost forecast assumes every repeated prefix hits the cache, even when requests are scheduled concurrently.",
+      "question": "Which revision makes the residual risk explicit?",
+      "options": {
+        "A": "State that batch processing disables prompt caching",
+        "B": "Show a no-hit case alongside possible savings",
+        "C": "Guarantee cache hits whenever inputs match",
+        "D": "Count every cache write as a successful read"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "The two features can operate together.",
+        "B": "Concurrent asynchronous execution makes hit rates uncertain.",
+        "C": "Identical content alone cannot guarantee batch scheduling.",
+        "D": "Creation and reuse are different events."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing.md",
+          "section": "Using prompt caching with Message Batches"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md",
+          "section": "Tracking cache performance"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": true
+    },
+    {
+      "id": "ccar-p-046",
+      "domain": "d6",
+      "scenario": "You hand off a Managed Agents webhook service. The runbook says to redirect during endpoint moves, and the receiving team cannot explain why deliveries stop after a redirect.",
+      "question": "Which correction should enter the runbook?",
+      "options": {
+        "A": "Keep the redirect and wait for automatic forwarding",
+        "B": "Use a direct endpoint and acknowledge with 2xx",
+        "C": "Use an error response to acknowledge successful delivery",
+        "D": "Return another redirect after successful processing"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "The sender does not follow redirects.",
+        "B": "Redirects disable the endpoint and are never followed.",
+        "C": "A failure response can cause retries.",
+        "D": "That still triggers endpoint disablement."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/managed-agents/webhooks.md",
+          "section": "Handle an event"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/managed-agents/webhooks.md",
+          "section": "Delivery behavior"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": true
+    },
+    {
+      "id": "ccar-p-047",
+      "domain": "d7",
+      "scenario": "You standardize a Claude Code workflow combining a skill, a hook and an MCP server. Teams copy only the skill and miss the other components, and distribution must support installation by name.",
+      "question": "Which packaging approach fits?",
+      "options": {
+        "A": "Publish only the marketplace name without a plugin entry",
+        "B": "Copy one user's entire personal settings folder",
+        "C": "Distribute the skill text alone",
+        "D": "Bundle the components in a plugin listed in a marketplace"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "There is no packaged workflow to install.",
+        "B": "That mixes unrelated preferences into deployment and lacks named installation.",
+        "C": "The hook and server remain missing.",
+        "D": "The plugin carries the components and the catalog supports named installation."
+      },
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/plugins/overview.md",
+          "section": "Understand what a plugin is"
+        },
+        {
+          "url": "https://code.claude.com/docs/en/plugins/overview.md",
+          "section": "Get plugins from a marketplace"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-p-048",
+      "domain": "d7",
+      "scenario": "You maintain a TypeScript Agent SDK version supporting hook failure policies. A PreToolUse policy callback sometimes throws, and the normal permission flow can then admit the call despite a mandatory check.",
+      "question": "Which matcher setting closes the failure path?",
+      "options": {
+        "A": "Catch the exception and return an allow decision",
+        "B": "Keep the default and monitor warnings",
+        "C": "Move the failing check to PostToolUse",
+        "D": "Set onFailure to block on the policy matcher"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "That explicitly grants the unchecked operation.",
+        "B": "The normal permission path can still continue.",
+        "C": "The action would precede the check.",
+        "D": "A failed callback then prevents the action."
+      },
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/agent-sdk/hooks.md",
+          "section": "Block the action when a callback fails"
+        },
+        {
+          "url": "https://code.claude.com/docs/en/agent-sdk/hooks.md",
+          "section": "How hooks work"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": true
+    },
+    {
+      "id": "ccar-p-049",
+      "domain": "d7",
+      "scenario": "You design a headless Claude Code progress console. It receives completed events but needs partial text as it is generated, and the integration already parses newline-delimited JSON.",
+      "question": "Which flag combination supplies incremental text?",
+      "options": {
+        "A": "--output-format stream-json --verbose",
+        "B": "--output-format text",
+        "C": "--output-format stream-json --verbose --include-partial-messages",
+        "D": "--output-format json"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "The requested token-level events still lack the enabling flag.",
+        "B": "Plain output does not provide the required event structure.",
+        "C": "stream-json with --verbose emits events as newline-delimited JSON, and --include-partial-messages adds partial text events while tokens are generated.",
+        "D": "That produces one structured result."
+      },
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/headless.md",
+          "section": "Stream responses"
+        },
+        {
+          "url": "https://code.claude.com/docs/en/headless.md",
+          "section": "Get structured output"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-p-050",
+      "domain": "d7",
+      "scenario": "You lead a team using Claude Code Review without a separate Claude Approvals policy. A maintainer proposes treating a review with no findings as proof that a critical patch is correct, bypassing the required human owner.",
+      "question": "Which release rule preserves accountability?",
+      "options": {
+        "A": "Treat silence as a human approval",
+        "B": "Run the same automated review twice and waive ownership",
+        "C": "Require a human only when the tool finds a bug",
+        "D": "Retain human signoff alongside Code Review"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "No reviewer has made that decision.",
+        "B": "Repeated reviews still provide no human signoff.",
+        "C": "Missed defects would bypass the mandated review.",
+        "D": "Automated review can miss defects and a clean result alone cannot certify correctness."
+      },
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/code-review.md",
+          "section": "Code Review"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    }
+  ]
+}

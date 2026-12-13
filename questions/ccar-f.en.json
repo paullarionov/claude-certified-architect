@@ -1,0 +1,1902 @@
+{
+  "exam": "ccar-f",
+  "title": "Claude Certified Architect – Foundations",
+  "lang": "en",
+  "blueprint": {
+    "version": "2026-11-01",
+    "source": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+    "domains": [
+      {
+        "id": "d1",
+        "name": "Agentic Architecture & Orchestration",
+        "weight": 27
+      },
+      {
+        "id": "d2",
+        "name": "Tool Design & MCP Integration",
+        "weight": 18
+      },
+      {
+        "id": "d3",
+        "name": "Claude Code Configuration & Workflows",
+        "weight": 20
+      },
+      {
+        "id": "d4",
+        "name": "Prompt Engineering & Structured Output",
+        "weight": 20
+      },
+      {
+        "id": "d5",
+        "name": "Context Management & Reliability",
+        "weight": 15
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "ccar-f-001",
+      "domain": "d1",
+      "scenario": "You build a theater seat finder with the Messages API. A response contains friendly prose and a client tool request, but the loop displays the prose and exits.",
+      "question": "Which change lets the lookup finish?",
+      "options": {
+        "A": "Resend the original question unchanged",
+        "B": "Wait for a second HTTP response without sending results",
+        "C": "Exit whenever any text exists",
+        "D": "Branch on tool_use and return the matching tool result"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "That discards the requested action.",
+        "B": "The client still owes the lookup.",
+        "C": "Text can accompany a pending tool request.",
+        "D": "The pending client call requires execution before continuation."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons.md",
+          "section": "tool_use"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls.md",
+          "section": "Handling results from client tools"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-f-002",
+      "domain": "d1",
+      "scenario": "You maintain an Agent SDK indexing job. Workers report success when the message stream ends even when the final subtype is error_max_turns.",
+      "question": "Which completion check should replace it?",
+      "options": {
+        "A": "Treat an existing session ID as success",
+        "B": "Read the result subtype and accept success only",
+        "C": "Accept any result message",
+        "D": "Check for a recent tool call"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "Identity carries no completion evidence.",
+        "B": "The subtype distinguishes normal completion from hitting the turn cap.",
+        "C": "Error terminations also produce results.",
+        "D": "A call does not establish completion."
+      },
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/agent-sdk/agent-loop.md",
+          "section": "Handle the result"
+        },
+        {
+          "url": "https://code.claude.com/docs/en/agent-sdk/sessions.md",
+          "section": "Capture the session ID"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-f-003",
+      "domain": "d1",
+      "scenario": "You run server-side searches for a marine archive. The API returns pause_turn without a container, and your loop discards the partial search state.",
+      "question": "Which request continues that turn?",
+      "options": {
+        "A": "Replay unchanged assistant blocks with the same tools",
+        "B": "Resend just the visible text",
+        "C": "Return a synthetic client result for the pending server action",
+        "D": "Add a new user question after the partial response"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "The server can resume from its pending blocks.",
+        "B": "That drops server tool state.",
+        "C": "The pending work belongs to the server.",
+        "D": "The documented continuation requires no intervening user message."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons.md",
+          "section": "pause_turn"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": true
+    },
+    {
+      "id": "ccar-f-004",
+      "domain": "d1",
+      "scenario": "You design a compiler audit. Three independent target analyses generate lengthy traces, but the coordinator needs only incompatibilities and proof locations.",
+      "question": "Which architecture limits coordinator context?",
+      "options": {
+        "A": "Fork after first loading every trace",
+        "B": "Replay every trace into the coordinator",
+        "C": "Request summaries from isolated workers",
+        "D": "Assign three workers to reread the same target"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "The initial context cost is already incurred.",
+        "B": "The main context still absorbs all evidence.",
+        "C": "Intermediate tool output stays in each worker's context.",
+        "D": "That duplicates work and misses the other targets."
+      },
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/agent-sdk/subagents.md",
+          "section": "Benefits of using subagents"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
+          "section": "Subagent orchestration"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-f-005",
+      "domain": "d1",
+      "scenario": "You orchestrate a restoration estimate. A materials worker needs the exact dimensions produced by a survey worker, but parallel starts lead to guessed quantities.",
+      "question": "Which change preserves the dependency?",
+      "options": {
+        "A": "Send the survey before estimation",
+        "B": "Start both with the same project title",
+        "C": "Increase parallelism across materials workers",
+        "D": "Average several speculative estimates"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "The second task receives its required input.",
+        "B": "A title supplies no dimensions.",
+        "C": "Every worker still lacks the survey.",
+        "D": "Agreement cannot replace measurement."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
+          "section": "Subagent orchestration"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
+          "section": "Optimize parallel tool calling"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-f-006",
+      "domain": "d1",
+      "scenario": "You build an SDK agent for accessibility audits. A fresh worker tests the wrong theme because the selected theme and fixture exist only in parent messages.",
+      "question": "Which change supplies the missing context most narrowly?",
+      "options": {
+        "A": "Repeat the same vague delegation",
+        "B": "Include the theme and fixture path in the delegation prompt",
+        "C": "Add a longer parent-only reminder",
+        "D": "Give the worker more file tools"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "The distinguishing facts are still absent.",
+        "B": "A fresh worker receives the task details through that prompt.",
+        "C": "The worker lacks the parent conversation.",
+        "D": "Access cannot identify the selected fixture."
+      },
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/agent-sdk/subagents.md",
+          "section": "What subagents inherit"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-f-007",
+      "domain": "d1",
+      "scenario": "You maintain two SDK specialists with overlapping descriptions. For one diagnostic run you want the parser specialist requested by name without changing either definition.",
+      "question": "Which prompt change should you make?",
+      "options": {
+        "A": "Mention both workers with equal priority",
+        "B": "List the parser's tools without naming the worker",
+        "C": "Ask for a thorough investigation",
+        "D": "Explicitly request the named parser subagent"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "The request remains ambiguous.",
+        "B": "Other agents may share the same tools.",
+        "C": "Depth does not select a specialist.",
+        "D": "Explicit invocation identifies the intended specialist."
+      },
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/agent-sdk/subagents.md",
+          "section": "AgentDefinition configuration"
+        },
+        {
+          "url": "https://code.claude.com/docs/en/agent-sdk/subagents.md",
+          "section": "Explicit invocation"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-f-008",
+      "domain": "d1",
+      "scenario": "You design an SDK release workflow. Your SDK supports hooks that block on failure. The publication tool currently runs before anyone checks the required approval in an external registry.",
+      "question": "Where should the approval check run?",
+      "options": {
+        "A": "Check registry state in PreToolUse and deny unapproved calls",
+        "B": "Review the final result subtype",
+        "C": "Include the rule only in the agent prompt",
+        "D": "Check in PostToolUse and log violations"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "The check occurs before the side effect.",
+        "B": "Completion status cannot authorize a prior action.",
+        "C": "Instruction following supplies no mandatory registry check.",
+        "D": "Publication has already happened."
+      },
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/agent-sdk/hooks.md",
+          "section": "How hooks work"
+        },
+        {
+          "url": "https://code.claude.com/docs/en/agent-sdk/hooks.md",
+          "section": "Add context and block a tool"
+        },
+        {
+          "url": "https://code.claude.com/docs/en/agent-sdk/hooks.md",
+          "section": "Block the action when a callback fails"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-f-009",
+      "domain": "d1",
+      "scenario": "You integrate an SDK design assistant with a staffed console. A pending tool request requires a human decision, but the console merely logs requests and automatically accepts them.",
+      "question": "Which change makes the handoff effective?",
+      "options": {
+        "A": "Route the callback to the operator",
+        "B": "Notify the operator after execution",
+        "C": "Increase the terminal log level",
+        "D": "Have Claude predict the operator's choice"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "The human response controls whether execution proceeds.",
+        "B": "The decision arrives too late.",
+        "C": "Visibility alone does not gate execution.",
+        "D": "A prediction is not authorization."
+      },
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/agent-sdk/user-input.md",
+          "section": "Handle tool approval requests"
+        },
+        {
+          "url": "https://code.claude.com/docs/en/agent-sdk/user-input.md",
+          "section": "Respond to tool requests"
+        },
+        {
+          "url": "https://code.claude.com/docs/en/agent-sdk/user-input.md",
+          "section": "Detect when Claude needs input"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-f-010",
+      "domain": "d1",
+      "scenario": "You maintain a TypeScript SDK hook normalizing export paths. The callback computes a new path but returns updatedInput at the top level, and the original path is used.",
+      "question": "Which correction applies the rewrite for human approval?",
+      "options": {
+        "A": "Report the corrected destination in the hook's diagnostic message",
+        "B": "Set permissionDecision to defer with updatedInput",
+        "C": "Rewrite the path after the tool returns",
+        "D": "Nest updatedInput in hookSpecificOutput and use ask"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "Logging does not replace arguments.",
+        "B": "Deferral drops the rewritten input.",
+        "C": "The current write has already used its arguments.",
+        "D": "The hook passes the modified input to the approval flow."
+      },
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/agent-sdk/hooks.md",
+          "section": "Modify tool input"
+        },
+        {
+          "url": "https://code.claude.com/docs/en/agent-sdk/hooks.md",
+          "section": "Modified input not applied"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-f-011",
+      "domain": "d1",
+      "scenario": "You implement SDK audit hooks for one tool. A PreToolUse matcher containing the target filename never fires, although the Write tool receives that path.",
+      "question": "Which change fixes event selection?",
+      "options": {
+        "A": "Match the file extension instead",
+        "B": "Match Write and inspect the path in the callback",
+        "C": "Match the session identifier",
+        "D": "Use the full absolute filename as the matcher"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "An extension still describes an argument.",
+        "B": "Tool event matchers select by tool name.",
+        "C": "The session ID is not the event's matching value.",
+        "D": "More path detail still misses the tool name."
+      },
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/agent-sdk/hooks.md",
+          "section": "Matchers"
+        },
+        {
+          "url": "https://code.claude.com/docs/en/agent-sdk/hooks.md",
+          "section": "Inputs"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-f-012",
+      "domain": "d1",
+      "scenario": "You architect a subtitle conversion pipeline. Each phase has a fixed input contract and editors must inspect the transcript before translation, but a single run skips inspection.",
+      "question": "Which decomposition supports mandatory inspection?",
+      "options": {
+        "A": "Add a second translator after completion",
+        "B": "Ask for both phases in one answer",
+        "C": "Translate independent guesses before transcription",
+        "D": "Split transcription and translation into calls separated by approval"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "No pretranslation checkpoint is introduced.",
+        "B": "Inspection cannot interrupt the combined output.",
+        "C": "Translation depends on validated text.",
+        "D": "The caller controls progression between stages."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
+          "section": "Chain complex prompts"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-f-013",
+      "domain": "d1",
+      "scenario": "You oversee a code agent fixing one known typo at a supplied location. It launches separate discovery, planning and synthesis workers and coordination dominates runtime.",
+      "question": "Which change removes unnecessary work?",
+      "options": {
+        "A": "Assign a worker per character",
+        "B": "Launch competing plans for the edit",
+        "C": "Add a coordinator for discovery",
+        "D": "Use one agent for the edit"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "That fragments a single local operation.",
+        "B": "Plan comparison adds unnecessary coordination.",
+        "C": "The target is already supplied.",
+        "D": "The task has no independent workstreams needing isolation."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
+          "section": "Subagent orchestration"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-f-014",
+      "domain": "d1",
+      "scenario": "You operate an SDK console with several sessions in one directory. Reopening an older job with continue selects another engineer's more recent work.",
+      "question": "Which change targets the correct history?",
+      "options": {
+        "A": "Repeat continue after another task",
+        "B": "Begin a clean query with the job title",
+        "C": "Resume with the stored session ID",
+        "D": "Pass the shared directory again"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "Recency still controls selection.",
+        "B": "A title does not restore history.",
+        "C": "An explicit identifier selects the intended conversation.",
+        "D": "Multiple histories share that directory."
+      },
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/agent-sdk/sessions.md",
+          "section": "Continue, resume, and fork"
+        },
+        {
+          "url": "https://code.claude.com/docs/en/agent-sdk/sessions.md",
+          "section": "Resume by ID"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-f-015",
+      "domain": "d1",
+      "scenario": "You compare two migration strategies in an SDK assistant. Both need the approved discussion as context, but neither trial may append to the baseline conversation.",
+      "question": "Which approach preserves the baseline?",
+      "options": {
+        "A": "Start two empty sessions",
+        "B": "Fork each trial from the baseline ID",
+        "C": "Continue the most recent trial for the second",
+        "D": "Resume the baseline for both trials"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "They lack the approved discussion.",
+        "B": "Each branch gets an independent history initialized from the baseline.",
+        "C": "The second inherits the first trial's choices.",
+        "D": "Both append to the original conversation."
+      },
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/agent-sdk/sessions.md",
+          "section": "Fork to explore alternatives"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-f-016",
+      "domain": "d1",
+      "scenario": "You migrate an SDK task between ephemeral workers. The new host receives a valid session ID but has no session files.",
+      "question": "What should you provide alongside the ID?",
+      "options": {
+        "A": "The same working directory name on an empty disk",
+        "B": "A session store accessible to both workers",
+        "C": "A larger output allowance",
+        "D": "A new ID generated on the second host"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "Naming a directory does not transfer data.",
+        "B": "Cross-host resumption needs access to persisted history.",
+        "C": "Generation capacity cannot recover absent state.",
+        "D": "A new identifier does not locate the old history."
+      },
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/agent-sdk/sessions.md",
+          "section": "Resume across hosts"
+        },
+        {
+          "url": "https://code.claude.com/docs/en/agent-sdk/sessions.md",
+          "section": "Resume by ID"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-f-017",
+      "domain": "d2",
+      "scenario": "You design a color conversion tool. Claude supplies fractions for opacity even though the endpoint expects a percentage, and both are numeric.",
+      "question": "Which interface change best resolves this ambiguity?",
+      "options": {
+        "A": "Describe only the returned image format",
+        "B": "Mark the numeric argument required",
+        "C": "Rename the tool to convert_v2",
+        "D": "Document opacity units and range"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "Output format does not define input scale.",
+        "B": "Presence cannot distinguish competing units.",
+        "C": "A version label leaves the units unclear.",
+        "D": "The distinction is semantic even when the numeric type matches."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools.md",
+          "section": "Best practices for tool definitions"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-f-018",
+      "domain": "d2",
+      "scenario": "You design a nested itinerary tool. Its field descriptions are accurate, yet Claude places transfer details under the wrong leg in complex requests.",
+      "question": "What should you add to the tool definition?",
+      "options": {
+        "A": "A second tool with identical arguments",
+        "B": "Examples of completed travel summaries",
+        "C": "More examples containing no transfers",
+        "D": "Nested transfer input_examples"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "The same structural ambiguity remains.",
+        "B": "Output prose does not demonstrate input nesting.",
+        "C": "They omit the failing structure.",
+        "D": "Concrete calls demonstrate structure across levels."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools.md",
+          "section": "Best practices for tool definitions"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools.md",
+          "section": "Providing tool use examples"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-f-019",
+      "domain": "d2",
+      "scenario": "You implement an MCP reservation server. A valid call requests an occupied rehearsal room, and the client needs feedback to choose another slot.",
+      "question": "Which response supports correction?",
+      "options": {
+        "A": "Close the transport",
+        "B": "Report a successful booking without a room number",
+        "C": "Return isError true with a slot suggestion",
+        "D": "Send a JSON-RPC error for an unrecognized method"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "The client loses actionable feedback.",
+        "B": "That conceals the failed reservation.",
+        "C": "A business conflict is a tool execution failure the model can address.",
+        "D": "The method was recognized."
+      },
+      "sources": [
+        {
+          "url": "https://modelcontextprotocol.io/specification/2026-07-28/server/tools.md",
+          "section": "Error Handling"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-f-020",
+      "domain": "d2",
+      "scenario": "You maintain an MCP gateway. A client sends tools/call for an unregistered tool and monitoring records it as a successful invocation.",
+      "question": "Which response correctly classifies this failure?",
+      "options": {
+        "A": "Return a normal tool result with an empty list",
+        "B": "Return a JSON-RPC protocol error",
+        "C": "Report a business-rule error from the tool",
+        "D": "Return a success message suggesting another name"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "That implies a recognized operation.",
+        "B": "Dispatch failed before tool execution.",
+        "C": "There is no implementation to run.",
+        "D": "A success envelope hides the dispatch failure."
+      },
+      "sources": [
+        {
+          "url": "https://modelcontextprotocol.io/specification/2026-07-28/server/tools.md",
+          "section": "Error Handling"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-f-021",
+      "domain": "d2",
+      "scenario": "You configure a fresh SDK subagent without memory for manuscript review. It needs Read alone, yet omitting tools leaves editing capabilities available.",
+      "question": "Which definition narrows its capabilities?",
+      "options": {
+        "A": "Give it Read and Edit with a warning",
+        "B": "Remove Read and leave Write",
+        "C": "List only Read in the subagent tools field",
+        "D": "Keep tools omitted and call it a reader"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "Edit stays available.",
+        "B": "That excludes the needed operation.",
+        "C": "An explicit tool list restricts this worker.",
+        "D": "Omission makes eligible tools available."
+      },
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/agent-sdk/subagents.md",
+          "section": "Tool restrictions"
+        },
+        {
+          "url": "https://code.claude.com/docs/en/agent-sdk/subagents.md",
+          "section": "AgentDefinition configuration"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-f-022",
+      "domain": "d2",
+      "scenario": "You build a Messages request on a configuration supporting forced tools. Several tools must remain registered, but this turn specifically requires measure_canvas.",
+      "question": "Which tool_choice meets the requirement?",
+      "options": {
+        "A": "Leave selection at type auto",
+        "B": "Force measure_canvas by name",
+        "C": "Disable tool calls with type none",
+        "D": "Allow any registered tool with type any"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "A tool call remains optional.",
+        "B": "The named choice selects the required function.",
+        "C": "That disables the required call.",
+        "D": "Another registered tool could be chosen."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools.md",
+          "section": "Forcing tool use"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": true
+    },
+    {
+      "id": "ccar-f-023",
+      "domain": "d2",
+      "scenario": "You configure an MCP service for one shared repository. Teammates cloning the repository lack the server definition because it was installed locally.",
+      "question": "Which setup makes the definition reviewable in Git?",
+      "options": {
+        "A": "Use user scope on your machine",
+        "B": "Document only the tool's output in CLAUDE.md",
+        "C": "Recreate the local entry under a shorter name",
+        "D": "Use project scope and commit the root .mcp.json"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "That follows your account across projects.",
+        "B": "Documentation does not register a server.",
+        "C": "Local configuration stays private.",
+        "D": "The definition travels with the repository."
+      },
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/mcp.md",
+          "section": "MCP installation scopes"
+        },
+        {
+          "url": "https://code.claude.com/docs/en/mcp.md",
+          "section": "Project scope"
+        },
+        {
+          "url": "https://code.claude.com/docs/en/mcp.md",
+          "section": "Local scope"
+        },
+        {
+          "url": "https://code.claude.com/docs/en/mcp.md",
+          "section": "User scope"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-f-024",
+      "domain": "d2",
+      "scenario": "You maintain a shared Claude Code MCP configuration. Each workstation has a different server URL available as an environment variable, and fixed URLs keep breaking teammates' setups.",
+      "question": "Which change preserves a single shared file?",
+      "options": {
+        "A": "Put the variable name in a tool prompt only",
+        "B": "Commit a new fixed URL for each workstation in turn",
+        "C": "List one developer's URL in the description",
+        "D": "Use an environment reference in the URL"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "The connection is configured outside that prompt.",
+        "B": "Each edit breaks the previous configuration.",
+        "C": "Prose does not replace the connection URL.",
+        "D": "Claude Code expands variables in .mcp.json."
+      },
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/mcp.md",
+          "section": "Environment variable expansion in .mcp.json"
+        },
+        {
+          "url": "https://code.claude.com/docs/en/mcp.md",
+          "section": "Example with variable expansion"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-f-025",
+      "domain": "d2",
+      "scenario": "You test an experimental MCP server in Claude Code. It should be private to you and load only in the current repository, yet it appears in unrelated projects.",
+      "question": "Which scope should replace the broad registration?",
+      "options": {
+        "A": "Local scope in the current project",
+        "B": "User scope with a descriptive name",
+        "C": "Project scope checked into Git",
+        "D": "User scope with a project-specific tool description"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "Local registration combines user privacy and project specificity.",
+        "B": "User scope spans projects.",
+        "C": "The definition would be shared.",
+        "D": "A description leaves registration scope unchanged."
+      },
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/mcp.md",
+          "section": "Local scope"
+        },
+        {
+          "url": "https://code.claude.com/docs/en/mcp.md",
+          "section": "User scope"
+        },
+        {
+          "url": "https://code.claude.com/docs/en/mcp.md",
+          "section": "Project scope"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-f-026",
+      "domain": "d2",
+      "scenario": "You maintain a repository where Glob and Grep are enabled. A migration must find every file ending in .fixture even when the files are empty, and a content search missed several.",
+      "question": "Which operation finds the candidates directly?",
+      "options": {
+        "A": "Grep for nonempty lines",
+        "B": "Grep for the text fixture",
+        "C": "Glob using a recursive filename pattern",
+        "D": "Read a sample of known files"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "That excludes the very files being missed.",
+        "B": "Empty files have no matching text.",
+        "C": "Matching paths works independently of file contents.",
+        "D": "Sampling cannot enumerate unknown paths."
+      },
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/tools-reference.md",
+          "section": "Glob tool behavior"
+        },
+        {
+          "url": "https://code.claude.com/docs/en/tools-reference.md",
+          "section": "Grep tool behavior"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-f-027",
+      "domain": "d2",
+      "scenario": "You supervise a Claude Code patch. Edit rejects a repeated old_string, and only the occurrence inside the preview handler may change.",
+      "question": "Which adjustment preserves the other occurrences?",
+      "options": {
+        "A": "Shorten the match to the shared token",
+        "B": "Match a unique handler fragment",
+        "C": "Set replace_all to true",
+        "D": "Retry with only a different new_string"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "The ambiguity remains or increases.",
+        "B": "The longer match identifies exactly one occurrence.",
+        "C": "That targets every copy.",
+        "D": "Selection depends on the old text."
+      },
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/tools-reference.md",
+          "section": "Edit tool behavior"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-f-028",
+      "domain": "d3",
+      "scenario": "You maintain nested CLAUDE.md files. A relative import works in the root file but breaks after moving the importing file into a package, even when Claude Code launches from the root.",
+      "question": "Which path should you use?",
+      "options": {
+        "A": "Use the importing file's directory",
+        "B": "Use the user's home as the implicit base",
+        "C": "Resolve it from the launch directory",
+        "D": "Increase the number of nested imports"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "Relative imports use the containing file's directory.",
+        "B": "The import is relative to the file.",
+        "C": "The shell location does not establish this base.",
+        "D": "Depth cannot repair the wrong location."
+      },
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/memory.md",
+          "section": "Import additional files"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-f-029",
+      "domain": "d3",
+      "scenario": "You work across several unrelated Claude Code repositories. Your preferred explanation style disappears when you switch projects, and it should stay private to you.",
+      "question": "Where should you put that preference?",
+      "options": {
+        "A": "~/.claude/CLAUDE.md",
+        "B": "One package's local instructions",
+        "C": "A managed policy distributed to everyone",
+        "D": "The team's repository CLAUDE.md"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "User instructions cover your projects without changing shared files.",
+        "B": "That covers only a fraction of your work.",
+        "C": "That exceeds the intended audience.",
+        "D": "Teammates would receive a personal preference."
+      },
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/memory.md",
+          "section": "Choose where to put CLAUDE.md files"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-f-030",
+      "domain": "d3",
+      "scenario": "You maintain a Claude Code skill that announces a deployment. Operators want to invoke it manually, but Claude sometimes loads it on its own.",
+      "question": "Which frontmatter change preserves direct use only?",
+      "options": {
+        "A": "Remove the skill entirely",
+        "B": "Make the description more specific",
+        "C": "Set user-invocable to false",
+        "D": "Set disable-model-invocation to true"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "Operators lose the required command.",
+        "B": "Better matching still permits automatic invocation.",
+        "C": "That hides the user-facing invocation instead.",
+        "D": "This prevents autonomous invocation while retaining the slash command."
+      },
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/skills.md",
+          "section": "Control who invokes a skill"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-f-031",
+      "domain": "d3",
+      "scenario": "You implement a Claude Code skill that compares two tags. Its destination field expands to both arguments because it uses $ARGUMENTS.",
+      "question": "Which placeholder selects just the second argument?",
+      "options": {
+        "A": "$ARGUMENTS[1]",
+        "B": "$ARGUMENTS",
+        "C": "$ARGUMENTS[2]",
+        "D": "$ARGUMENTS[0]"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "Indexes start at zero so one selects the second value.",
+        "B": "The unindexed form expands the entire string.",
+        "C": "Two addresses a third argument.",
+        "D": "Zero selects the source tag."
+      },
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/skills.md",
+          "section": "Available string substitutions"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-f-032",
+      "domain": "d3",
+      "scenario": "You maintain a database rule under .claude/rules. Its YAML lists migrations under files, yet guidance loads for unrelated work as well.",
+      "question": "Which edit makes the rule conditional?",
+      "options": {
+        "A": "Add the globs to the rule body only",
+        "B": "Put the migration globs in paths",
+        "C": "Rename files to include",
+        "D": "Move the same text into root CLAUDE.md"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "Prose does not configure loading.",
+        "B": "Claude Code reads paths for conditional rule loading.",
+        "C": "That field is ignored too.",
+        "D": "That makes it broadly available."
+      },
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/memory.md",
+          "section": "Path-specific rules"
+        },
+        {
+          "url": "https://code.claude.com/docs/en/memory.md",
+          "section": "Rule frontmatter reference"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-f-033",
+      "domain": "d3",
+      "scenario": "You audit a path-scoped Claude Code rule for translation files. A test starts a new session without opening a translation and concludes the rule is missing.",
+      "question": "Which test directly exercises the trigger?",
+      "options": {
+        "A": "Restart repeatedly without touching a matching file",
+        "B": "Read an unrelated package manifest",
+        "C": "List the rule's filename in the prompt",
+        "D": "Use Read on a file matching the configured paths"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "Startup alone omits the relevant event.",
+        "B": "Its path falls outside the pattern.",
+        "C": "Naming the rule is different from reading a matching translation.",
+        "D": "Reading a matching file activates the conditional rule."
+      },
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/memory.md",
+          "section": "Path-specific rules"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-f-034",
+      "domain": "d3",
+      "scenario": "You lead a Claude Code investigation into a flaky scheduler. Engineers want a proposed change first, but the team assumes plan mode guarantees that exploratory shell commands cannot alter files.",
+      "question": "What should you correct in the workflow?",
+      "options": {
+        "A": "Rely solely on the plan-mode label",
+        "B": "Switch to automatic edit acceptance",
+        "C": "Use plan mode for analysis and separately constrain shell writes",
+        "D": "Review shell changes only after planning"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "Planning is insufficient for a filesystem guarantee.",
+        "B": "That relaxes edit review.",
+        "C": "Shell activity during planning can still modify files.",
+        "D": "Review cannot prevent the original writes."
+      },
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/permission-modes.md",
+          "section": "Analyze before you edit with plan mode"
+        },
+        {
+          "url": "https://code.claude.com/docs/en/permission-modes.md",
+          "section": "Auto-approve file edits with acceptEdits mode"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": true
+    },
+    {
+      "id": "ccar-f-035",
+      "domain": "d3",
+      "scenario": "You configure Claude Code for a repository whose terminal sessions must start with investigation. Developers keep forgetting the manual switch to plan mode.",
+      "question": "Which project change sets the intended starting mode?",
+      "options": {
+        "A": "Add a reminder in the project README",
+        "B": "Change the default model",
+        "C": "Configure only one developer's personal settings",
+        "D": "Set permissions.defaultMode to plan in project settings"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "Documentation leaves the startup mode unchanged.",
+        "B": "Model choice does not select plan mode.",
+        "C": "Other terminal users remain unaffected.",
+        "D": "The project setting selects the terminal's starting mode."
+      },
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/permission-modes.md",
+          "section": "Set plan mode as the default"
+        },
+        {
+          "url": "https://code.claude.com/docs/en/permission-modes.md",
+          "section": "Start in a different permission mode"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": true
+    },
+    {
+      "id": "ccar-f-036",
+      "domain": "d3",
+      "scenario": "You supervise Claude Code fixing a daylight-saving bug. It keeps saying the change looks right, but the same boundary case still fails on your machine.",
+      "question": "Which feedback should you provide first?",
+      "options": {
+        "A": "A request for a more confident explanation",
+        "B": "A reproducible failing test with the expected timestamp and run command",
+        "C": "A general instruction to consider time zones",
+        "D": "A request to rewrite more files"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "Confidence supplies no test result.",
+        "B": "A pass or fail check lets Claude iterate against the defect.",
+        "C": "That leaves the precise failure unspecified.",
+        "D": "Scope expansion gives no acceptance signal."
+      },
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/best-practices.md",
+          "section": "Give Claude a check to run"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-f-037",
+      "domain": "d3",
+      "scenario": "You maintain a Claude Code workflow that must recheck types before finishing. A shell Stop hook prints compiler failures to stdout and exits successfully, so work still ends.",
+      "question": "Which hook behavior feeds failure back and blocks completion?",
+      "options": {
+        "A": "Move the check to session startup only",
+        "B": "Print a warning and exit 0",
+        "C": "Send diagnostics to stderr and exit 2 on failure",
+        "D": "Write the compiler result to a private logfile only"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "Later edits escape validation.",
+        "B": "Successful exit leaves completion unblocked.",
+        "C": "This blocks stopping and returns the compiler feedback.",
+        "D": "Claude receives no blocking reason."
+      },
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/best-practices.md",
+          "section": "Enforce the check with a Stop hook"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-f-038",
+      "domain": "d3",
+      "scenario": "You run headless Claude Code checks in CI. The required plugin sometimes fails to load, yet the generated review still sounds plausible.",
+      "question": "Which gate detects the missing dependency directly?",
+      "options": {
+        "A": "Inspect system/init for plugin load failures",
+        "B": "Check only that the plugin directory exists",
+        "C": "Look for the required plugin's name in the review summary",
+        "D": "Require a minimum response length"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "Startup metadata exposes loaded plugins and installation failures.",
+        "B": "An installed directory can still fail to load.",
+        "C": "A mention does not establish successful loading.",
+        "D": "Length provides no dependency evidence."
+      },
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/headless.md",
+          "section": "Fail CI when a plugin or MCP server doesn't load"
+        },
+        {
+          "url": "https://code.claude.com/docs/en/headless.md",
+          "section": "Stream responses"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-f-039",
+      "domain": "d3",
+      "scenario": "You parse Claude Code stream-json in a build job. A notification after a result causes the parser to treat the last line as the review outcome.",
+      "question": "Which parser change fixes the assumption?",
+      "options": {
+        "A": "Select result messages by their type",
+        "B": "Choose the largest JSON object",
+        "C": "Always read the penultimate line",
+        "D": "Use the last text fragment"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "Later lifecycle messages can follow a result.",
+        "B": "Size does not identify the event.",
+        "C": "The number of later events can vary.",
+        "D": "A fragment lacks result semantics."
+      },
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/headless.md",
+          "section": "Stream responses"
+        },
+        {
+          "url": "https://code.claude.com/docs/en/headless.md",
+          "section": "Get structured output"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-f-040",
+      "domain": "d4",
+      "scenario": "You build a Claude Code reviewer for a protocol change. Most comments concern naming preferences even though only deviations from the approved protocol should count.",
+      "question": "Which prompt revision targets precision?",
+      "options": {
+        "A": "Ask for shorter comments",
+        "B": "Request a full maintainability audit",
+        "C": "Require a violated protocol clause per finding",
+        "D": "Ask for at least five findings"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "Length does not filter irrelevant findings.",
+        "B": "That broadens review beyond the protocol.",
+        "C": "This ties reports to the acceptance contract.",
+        "D": "A quota encourages marginal reports."
+      },
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/best-practices.md",
+          "section": "Review against your spec"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-f-041",
+      "domain": "d4",
+      "scenario": "You design a freight anomaly classifier. The policy flags delays strictly over two days, but Claude sometimes flags exactly two when told to report long delays.",
+      "question": "Which change removes the ambiguity?",
+      "options": {
+        "A": "Require a numeric severity score",
+        "B": "Specify two days or more",
+        "C": "Express the strict threshold and state how equality is handled",
+        "D": "Ask for greater caution"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "A score alone supplies no inclusion rule.",
+        "B": "That retains the false positive at equality.",
+        "C": "The decision boundary is now explicit.",
+        "D": "Caution leaves the threshold undefined."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
+          "section": "Be clear and direct"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests.md",
+          "section": "Define your success criteria"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-f-042",
+      "domain": "d4",
+      "scenario": "You use examples to teach a form classifier. Every urgent example includes a blue stamp and Claude treats the stamp as decisive, although priority depends on the deadline.",
+      "question": "Which revision best breaks the accidental association?",
+      "options": {
+        "A": "Vary stamps within each class",
+        "B": "Add only more stamped urgent forms",
+        "C": "Show only unstamped routine forms",
+        "D": "Sort examples by stamp color"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "Variation separates the incidental feature from the rule.",
+        "B": "That strengthens the spurious association.",
+        "C": "This preserves the same correlation.",
+        "D": "Ordering does not supply counterexamples."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
+          "section": "Use examples effectively"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-f-043",
+      "domain": "d4",
+      "scenario": "You assemble examples for a bilingual label generator. Claude blends example translations into the live label because pairs and the new request share one undifferentiated block.",
+      "question": "Which edit best separates demonstrations from the task?",
+      "options": {
+        "A": "Repeat the last example beside the input",
+        "B": "Delimit each example pair and mark the live input separately",
+        "C": "Translate all headings to one language",
+        "D": "Remove the distinction between source and target"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "That increases the ambiguous material.",
+        "B": "Explicit boundaries distinguish examples from current data.",
+        "C": "Language choice does not mark the boundary.",
+        "D": "The expected mapping becomes less clear."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
+          "section": "Use examples effectively"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
+          "section": "Structure prompts with XML tags"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-f-044",
+      "domain": "d4",
+      "scenario": "You build an API extractor without tools. Its final records occasionally omit required keys despite a detailed JSON example.",
+      "question": "Which mechanism constrains the response itself?",
+      "options": {
+        "A": "Ask for a JSON code fence",
+        "B": "Set a required-field schema in output_config.format",
+        "C": "Add another valid example to the prompt",
+        "D": "Enable strict input validation for a separate helper tool"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "A fence cannot enforce the object structure.",
+        "B": "JSON outputs constrain the final response structure.",
+        "C": "Examples guide generation without enforcing keys.",
+        "D": "Tool input validation targets another boundary."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs.md",
+          "section": "Using both features together"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs.md",
+          "section": "Usage"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-f-045",
+      "domain": "d4",
+      "scenario": "You integrate an allocation function. The final message already follows a schema, yet arguments sent to the function sometimes violate its input schema.",
+      "question": "Which change targets the failing boundary?",
+      "options": {
+        "A": "Force the function to be selected",
+        "B": "Request a prose explanation before calling",
+        "C": "Add required keys only to the final message schema",
+        "D": "Enable strict tool use for the function"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "Selection alone does not enforce parameter shape.",
+        "B": "A rationale supplies no schema enforcement.",
+        "C": "That validates the response instead of the call.",
+        "D": "Strict tool use constrains function parameters."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs.md",
+          "section": "Using both features together"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs.md",
+          "section": "Strict tool use"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools.md",
+          "section": "Forcing tool use"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use.md",
+          "section": "Why strict tool use matters for agents"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-f-046",
+      "domain": "d4",
+      "scenario": "You ingest structured museum records. A response stops at max_tokens inside the record and a fallback silently inserts missing fields.",
+      "question": "Which recovery best protects integrity?",
+      "options": {
+        "A": "Retry with a larger output budget",
+        "B": "Append a closing brace and save",
+        "C": "Replace all missing values with zero",
+        "D": "Repeat with a smaller output allowance"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "Truncation can interrupt a schema-constrained response.",
+        "B": "Syntactic repair may lose required content.",
+        "C": "That fabricates data.",
+        "D": "That worsens the binding constraint."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs.md",
+          "section": "Invalid outputs"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": true
+    },
+    {
+      "id": "ccar-f-047",
+      "domain": "d4",
+      "scenario": "You extract attribution claims from documentary notes. Validation finds an unsupported director credit and repeated retries reproduce it.",
+      "question": "Which feedback rule prevents retaining the claim?",
+      "options": {
+        "A": "Ask for a longer biographical explanation",
+        "B": "Require a nonempty string",
+        "C": "Require evidence or remove the credit",
+        "D": "Accept the most frequent name"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "Length cannot supply missing source evidence.",
+        "B": "That encourages filling a gap.",
+        "C": "The retry has a concrete evidence test and an abstention path.",
+        "D": "Consistency does not prove attribution."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations.md",
+          "section": "Basic hallucination minimization strategies"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations.md",
+          "section": "Advanced techniques"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-f-048",
+      "domain": "d4",
+      "scenario": "You batch caption generation for an archive. The importer attaches captions by line position, and some correct captions reach the wrong photographs.",
+      "question": "Which change preserves the association?",
+      "options": {
+        "A": "Sort captions alphabetically before import",
+        "B": "Use the shared batch ID for every photo",
+        "C": "Join results to input records by custom_id",
+        "D": "Use smaller batches with positional joins"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "Caption order has no relation to input order.",
+        "B": "That identifies the group but cannot distinguish records.",
+        "C": "Batch results can arrive in a different order.",
+        "D": "Ordering still lacks a guarantee."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing.md",
+          "section": "Retrieving batch results"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-f-049",
+      "domain": "d4",
+      "scenario": "You cancel a partially processed Message Batch. A recovery job resubmits every item immediately and duplicates finished work.",
+      "question": "What should recovery do first?",
+      "options": {
+        "A": "Treat ended as universal success",
+        "B": "Retry every request under new identifiers",
+        "C": "Reconcile results after ended",
+        "D": "Assume canceling means every item is canceled"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "Individual outcomes can differ.",
+        "B": "Renaming does not remove duplicate work.",
+        "C": "Canceled batches may still contain completed items.",
+        "D": "That status is transitional."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing.md",
+          "section": "Canceling a Message Batch"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing.md",
+          "section": "Retrieving batch results"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-f-050",
+      "domain": "d4",
+      "scenario": "You design an independent review of a generated data migration. Reviewers keep repeating the author's reasoning, and policy requires a fresh assessment with access to the diff and specification only.",
+      "question": "Which setup provides the intended review context?",
+      "options": {
+        "A": "Ask the author to restate its justification",
+        "B": "Fork the author's complete conversation into a review session",
+        "C": "Send the full transcript to a fresh reviewer",
+        "D": "Send just the diff and spec to a fresh reviewer"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "That directly reuses the rationale.",
+        "B": "A fork carries the earlier reasoning.",
+        "C": "Explicit copying reintroduces the unwanted context.",
+        "D": "The worker assesses the supplied artifacts without the parent transcript."
+      },
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/agent-sdk/subagents.md",
+          "section": "Benefits of using subagents"
+        },
+        {
+          "url": "https://code.claude.com/docs/en/agent-sdk/subagents.md",
+          "section": "What subagents inherit"
+        },
+        {
+          "url": "https://code.claude.com/docs/en/agent-sdk/subagents.md",
+          "section": "Forked subagents"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-f-051",
+      "domain": "d4",
+      "scenario": "You review a search feature against acceptance criteria. One broad pass mixes unsupported findings with proposed fixes, and maintainers need to approve findings before revisions.",
+      "question": "Which design supplies the missing gate?",
+      "options": {
+        "A": "Request two reviewers to edit simultaneously",
+        "B": "Review findings before requesting fixes",
+        "C": "Have the reviewer edit immediately as it reads",
+        "D": "Ask for a combined final patch and rationale"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "Extra reviewers do not create the gate.",
+        "B": "Separate calls expose findings before implementation.",
+        "C": "Edits precede approval.",
+        "D": "Approval still comes after changes."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
+          "section": "Chain complex prompts"
+        },
+        {
+          "url": "https://code.claude.com/docs/en/best-practices.md",
+          "section": "Review against your spec"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-f-052",
+      "domain": "d5",
+      "scenario": "You manage a long SDK conversion run. After context turnover the agent redoes finished modules because pass and fail states are buried in narrative notes.",
+      "question": "Which state representation best supports resumption?",
+      "options": {
+        "A": "Keep only the latest passing test name",
+        "B": "Retain only a narrative milestone",
+        "C": "Persist test status by module",
+        "D": "Store a total pass count"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "Earlier module states disappear.",
+        "B": "The exact per-module status is still missing.",
+        "C": "Explicit fields make completed and pending work distinguishable.",
+        "D": "A count cannot identify completed modules."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
+          "section": "State management best practices"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-f-053",
+      "domain": "d5",
+      "scenario": "You restrict an SDK assistant's tools for a read-only investigation. It can no longer ask the operator which of two identically named datasets to use, although the input callback is present.",
+      "question": "Which capability should you restore?",
+      "options": {
+        "A": "Increase the maximum turns",
+        "B": "Expose Write as well as Read",
+        "C": "Add AskUserQuestion to tools",
+        "D": "Instruct Claude to choose the first dataset"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "Extra turns leave the tool unavailable.",
+        "B": "Writing files does not request user input.",
+        "C": "The callback needs a permitted clarification tool.",
+        "D": "That guesses the user's intention."
+      },
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/agent-sdk/user-input.md",
+          "section": "Handle clarifying questions"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-f-054",
+      "domain": "d5",
+      "scenario": "You build a custom SDK clarification dialog. When a user enters an unlisted destination, the agent receives only the literal word Other.",
+      "question": "Which response mapping fixes the handoff?",
+      "options": {
+        "A": "Pick the nearest predefined option",
+        "B": "Send the custom text",
+        "C": "Send the display label Other",
+        "D": "Return the question text as its own answer"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "A guess overwrites the user's choice.",
+        "B": "The custom answer carries the actual destination.",
+        "C": "That reproduces the information loss.",
+        "D": "The destination remains missing."
+      },
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/agent-sdk/user-input.md",
+          "section": "Support free-text input"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-f-055",
+      "domain": "d5",
+      "scenario": "You coordinate an SDK catalog worker that calls a service backed by a Messages API client tool. When access fails the worker reports an empty collection, and the coordinator declares the archive empty.",
+      "question": "Which result contract preserves the distinction?",
+      "options": {
+        "A": "Return is_error and carry the failure into the summary",
+        "B": "Retry until a nonempty result appears",
+        "C": "Return an empty array for either condition",
+        "D": "Report the failure only in the worker's private trace"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "The failure stays distinguishable from a successful empty search across both boundaries.",
+        "B": "Valid empty searches might never terminate.",
+        "C": "The coordinator still cannot tell them apart.",
+        "D": "The parent receives only the final report."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls.md",
+          "section": "Handling errors with is_error"
+        },
+        {
+          "url": "https://code.claude.com/docs/en/agent-sdk/subagents.md",
+          "section": "Benefits of using subagents"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls.md",
+          "section": "Handling results from client tools"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-f-056",
+      "domain": "d5",
+      "scenario": "You investigate rare build flags across a large repository. Raw file listings from a side investigation overwhelm the active debugging conversation.",
+      "question": "Which change keeps the main investigation focused?",
+      "options": {
+        "A": "Request findings from an isolated scanner",
+        "B": "Ask for longer commentary per file",
+        "C": "Have multiple workers paste their full listings",
+        "D": "Load every directory listing before delegating"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "Intermediate exploration stays outside the main transcript.",
+        "B": "That adds more unrelated text.",
+        "C": "The parent still receives the bulk data.",
+        "D": "The main context is already filled."
+      },
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/agent-sdk/subagents.md",
+          "section": "Benefits of using subagents"
+        },
+        {
+          "url": "https://code.claude.com/docs/en/best-practices.md",
+          "section": "Know what subagents cost"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-f-057",
+      "domain": "d5",
+      "scenario": "You hand off codebase archaeology to fresh SDK workers. They rediscover the same routing chain because paths and conclusions remain only in earlier conversations.",
+      "question": "Which change makes prior findings available economically?",
+      "options": {
+        "A": "Pass only the repository size",
+        "B": "Maintain a compact progress file and give each worker its path",
+        "C": "Increase the number of independent searchers",
+        "D": "Store the chain in the parent chat only"
+      },
+      "answer": "B",
+      "explanations": {
+        "A": "Size gives no routing evidence.",
+        "B": "Durable notes survive context changes and the path reaches new workers.",
+        "C": "The discovery cost repeats.",
+        "D": "Fresh workers lack that history."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
+          "section": "State management best practices"
+        },
+        {
+          "url": "https://code.claude.com/docs/en/agent-sdk/subagents.md",
+          "section": "What subagents inherit"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
+          "section": "Workflows across multiple context windows"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-f-058",
+      "domain": "d5",
+      "scenario": "You design human review for a Claude labeling service. Only low-confidence labels are checked, so nobody knows the error rate among accepted high-confidence items.",
+      "question": "Which evaluation closes the blind spot?",
+      "options": {
+        "A": "Audit a sample of accepted items",
+        "B": "Average the reported confidence values",
+        "C": "Review twice as many low-confidence items",
+        "D": "Count accepted labels each day"
+      },
+      "answer": "A",
+      "explanations": {
+        "A": "The sample provides reference judgments for the unmeasured group.",
+        "B": "Self-reports supply no reference labels.",
+        "C": "The accepted group remains unobserved.",
+        "D": "Volume alone cannot reveal correctness."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests.md",
+          "section": "Eval design principles"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests.md",
+          "section": "Grade your evaluations"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests.md",
+          "section": "Define your success criteria"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-f-059",
+      "domain": "d5",
+      "scenario": "You combine historical accounts from several archives. The final timeline lists a disputed opening year without indicating which document supports it.",
+      "question": "Which output requirement makes that claim auditable?",
+      "options": {
+        "A": "Choose the most detailed narrative",
+        "B": "Provide only a bibliography for the entire timeline",
+        "C": "List a confidence number beside the year",
+        "D": "Cite a passage for each year"
+      },
+      "answer": "D",
+      "explanations": {
+        "A": "Detail does not establish provenance.",
+        "B": "It lacks a claim-to-source mapping.",
+        "C": "Confidence cannot locate supporting text.",
+        "D": "Reviewers can inspect the evidence behind each attribution."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations.md",
+          "section": "Basic hallucination minimization strategies"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    },
+    {
+      "id": "ccar-f-060",
+      "domain": "d5",
+      "scenario": "You synthesize expedition logs. Two supplied accounts disagree on the route and no authorized evidence resolves the difference, yet the summary states one route as settled.",
+      "question": "Which revision preserves the evidence accurately?",
+      "options": {
+        "A": "Blend the routes into a third itinerary",
+        "B": "Repeat generation until a single answer dominates",
+        "C": "Report the conflict with both sources",
+        "D": "Choose the longer account"
+      },
+      "answer": "C",
+      "explanations": {
+        "A": "Neither document supports the composite.",
+        "B": "Model agreement cannot resolve source disagreement.",
+        "C": "It retains traceable claims and makes uncertainty explicit.",
+        "D": "Length supplies no resolution rule."
+      },
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations.md",
+          "section": "Basic hallucination minimization strategies"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations.md",
+          "section": "Advanced techniques"
+        }
+      ],
+      "verified_on": "2026-12-13",
+      "status": "ai-checked",
+      "volatile": false
+    }
+  ]
+}
