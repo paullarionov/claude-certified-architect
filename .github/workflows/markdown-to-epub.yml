@@ -24,10 +24,15 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      # Pinned: Ubuntu's pandoc ignores dir=rtl in EPUB chapters, which
+      # utils/check_artifacts.py (and so every release) rejects.
       - name: Install pandoc
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          sudo apt-get update
-          sudo apt-get install -y pandoc
+          gh release download 3.14 --repo jgm/pandoc --pattern 'pandoc-3.14-1-amd64.deb' --dir "$RUNNER_TEMP"
+          sudo apt-get install -y "$RUNNER_TEMP/pandoc-3.14-1-amd64.deb"
+          pandoc --version | head -1
 
       - name: Convert guide_*.md to EPUB
         run: |
