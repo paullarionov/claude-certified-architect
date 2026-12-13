@@ -2042,6 +2042,7 @@ Edit, benzersiz olmayan metin eşleşmesi nedeniyle başarısız olduğunda:
 **Neden A:** `.claude/rules/`, glob desenleriyle (ör. `**/*.test.tsx`) dosya yollarına göre otomatik konvansiyon uygulanmasını sağlar; kod tabanının geneline yayılmış testler için idealdir. B model çıkarımına dayanır. C manuel/isteğe bağlıdır. D ilgili dosyalar çok sayıda dizinde olduğunda iyi çalışmaz.
 
 ---
+
 ## Soru 7 (Senaryo: Çoklu-ajan Araştırma Sistemi)
 
 **Durum:** Sistem “AI'ın yaratıcı sektörlere etkisi” konusunu araştırıyor, ancak raporlar yalnızca görsel sanatı kapsıyor. Koordinatör konuyu şu başlıklara ayırdı: “dijital sanatta AI,” “grafik tasarımda AI,” “fotoğrafçılıkta AI.”
@@ -2385,6 +2386,7 @@ Edit, benzersiz olmayan metin eşleşmesi nedeniyle başarısız olduğunda:
 **Neden B:** `--output-format json` ile `--json-schema` kullanmak, CLI düzeyinde yapılandırılmış çıktıyı zorunlu kılar; dosya yolu, satır numarası, önem düzeyi ve önerilen düzeltme gibi gerekli alanlara sahip iyi biçimlendirilmiş JSON'un güvenilir şekilde ayrıştırılmasını ve GitHub API aracılığıyla satır içi PR yorumları olarak gönderilmesini sağlar. Bu, özellikle yapılandırılmış çıktı için tasarlanmış yerleşik CLI yeteneklerinden yararlanır.
 
 ---
+
 ## Soru 17 (Senaryo: Claude Code ile Sürekli Entegrasyon)
 
 **Durum:** Ekibiniz kod önerileri üretmek için Claude Code kullanıyor, ancak bir örüntü fark ediyorsunuz: uç durumları bozan performans optimizasyonları, davranışı beklenmedik şekilde değiştiren temizlikler gibi bariz olmayan sorunlar ancak başka bir ekip üyesi PR'ı incelediğinde yakalanıyor. Claude'un üretim sırasındaki akıl yürütmesi bu durumları değerlendirdiğini, ancak yaklaşımının doğru olduğu sonucuna vardığını gösteriyor. Bu öz-denetim sınırlamasının temel nedenini doğrudan hangi yaklaşım ele alır?

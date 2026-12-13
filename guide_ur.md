@@ -1989,6 +1989,7 @@ Redux            Context API
 - Content type کے مطابق render کریں: financial data tables میں، news prose میں، technical findings structured lists میں
 
 ---
+
 # Claude Certified Architect — Foundations Certification
 
 ## مطالعہ گائیڈ (سرکاری امتحانی گائیڈ کی بنیاد پر)
