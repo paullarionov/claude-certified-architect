@@ -1,0 +1,35 @@
+name: Release Ebooks
+
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows:
+      - Build Guide Markdown to PDF and Commit
+      - Build Guide Markdown to EPUB and Commit
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-ebooks
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+
+    steps:
+      # The build workflows commit their output after the triggering push,
+      # so release from the tip of main rather than the triggering commit.
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: .github/scripts/release-ebooks.sh
