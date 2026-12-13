@@ -1,59 +1,81 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Original practice questions for one Claude certification exam",
+  "title": "Claude certification practice questions (one exam, one language)",
+  "description": "Original questions written from public Anthropic documentation. Never from memory of a real exam. Checked by utils/validate_questions.py.",
   "type": "object",
-  "required": ["exam", "exam_name", "language", "status", "verified_on", "guide", "questions"],
+  "required": ["exam", "title", "lang", "blueprint", "questions"],
   "additionalProperties": false,
   "properties": {
-    "exam": {"enum": ["CCDV-F", "CCDV-P", "CCAR-F", "CCAR-P", "CCAO-F"]},
-    "exam_name": {"type": "string", "minLength": 1},
-    "language": {"type": "string", "pattern": "^[a-z]{2}(-[a-z]{2})?$"},
-    "status": {"enum": ["draft", "ai-checked", "human-checked"]},
-    "verified_on": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
-    "guide": {
+    "exam": {"type": "string", "pattern": "^[a-z]{4}-[fp]$", "description": "Exam code, e.g. ccdv-f"},
+    "title": {"type": "string"},
+    "lang": {"type": "string", "pattern": "^[a-z]{2}(-[a-z]{2})?$"},
+    "blueprint": {
       "type": "object",
-      "required": ["url", "version"],
-      "additionalProperties": false,
-      "properties": {"url": {"type": "string"}, "version": {"type": "string"}}
-    },
-    "questions": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/question"}}
-  },
-  "$defs": {
-    "question": {
-      "type": "object",
-      "required": ["id", "domain", "domain_name", "task_statement", "scenario", "question", "options", "answer", "sources", "volatile"],
+      "required": ["version", "source", "domains"],
       "additionalProperties": false,
       "properties": {
-        "id": {"type": "string", "pattern": "^[a-z]+-[a-z]-d\\d+-\\d{2}$"},
-        "domain": {"type": "integer", "minimum": 1},
-        "domain_name": {"type": "string", "minLength": 1},
-        "task_statement": {"type": "string", "minLength": 1},
-        "scenario": {"type": "string", "minLength": 40},
-        "question": {"type": "string", "minLength": 10},
-        "options": {
-          "type": "array", "minItems": 4, "maxItems": 4,
+        "version": {"type": "string", "format": "date", "description": "Effective date of the official exam guide (first of the month when the guide states only a month)"},
+        "source": {"type": "string", "format": "uri", "description": "Official exam guide PDF"},
+        "domains": {
+          "type": "array",
+          "minItems": 1,
           "items": {
             "type": "object",
-            "required": ["letter", "text", "explanation"],
+            "required": ["id", "name", "weight"],
             "additionalProperties": false,
             "properties": {
-              "letter": {"enum": ["A", "B", "C", "D"]},
-              "text": {"type": "string", "minLength": 3},
-              "explanation": {"type": "string", "minLength": 20}
+              "id": {"type": "string", "pattern": "^d[0-9]+$"},
+              "name": {"type": "string"},
+              "weight": {"type": "integer", "minimum": 1, "maximum": 100}
             }
           }
-        },
-        "answer": {"enum": ["A", "B", "C", "D"]},
-        "sources": {
-          "type": "array", "minItems": 1,
-          "items": {
+        }
+      }
+    },
+    "questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "domain", "scenario", "question", "options", "answer", "explanations", "sources", "verified_on", "status", "volatile"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z]{4}-[fp]-[0-9]{3}$"},
+          "domain": {"type": "string", "pattern": "^d[0-9]+$"},
+          "scenario": {"type": "string", "description": "Role, system, constraint, what went wrong"},
+          "question": {"type": "string"},
+          "options": {
             "type": "object",
-            "required": ["url", "section"],
+            "required": ["A", "B", "C", "D"],
             "additionalProperties": false,
-            "properties": {"url": {"type": "string"}, "section": {"type": "string", "minLength": 1}}
-          }
-        },
-        "volatile": {"type": "boolean"}
+            "patternProperties": {"^[A-D]$": {"type": "string"}}
+          },
+          "answer": {"enum": ["A", "B", "C", "D"]},
+          "explanations": {
+            "type": "object",
+            "required": ["A", "B", "C", "D"],
+            "additionalProperties": false,
+            "patternProperties": {"^[A-D]$": {"type": "string"}}
+          },
+          "sources": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["url", "section"],
+              "additionalProperties": false,
+              "properties": {
+                "url": {"type": "string", "format": "uri"},
+                "section": {"type": "string"}
+              }
+            }
+          },
+          "verified_on": {"type": "string", "format": "date"},
+          "status": {
+            "enum": ["ai-checked", "verified"],
+            "description": "ai-checked: sources fetched and claims checked by an AI reviewer; verified: a human re-checked it against the source"
+          },
+          "volatile": {"type": "boolean", "description": "True when the answer depends on facts likely to change soon (model names, limits, prices)"}
+        }
       }
     }
   }

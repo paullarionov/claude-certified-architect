@@ -1,131 +1,177 @@
 #!/usr/bin/env python3
-"""Validate questions/<code>.<lang>.json against questions/schema.json rules (stdlib only).
+"""Validate questions/<exam>.<lang>.json files (format: questions/schema.json).
 
-Usage: python3 utils/validate_questions.py questions/ccdv-f.en.json [--urls]
---urls also GETs every source URL and requires HTTP 200 (needs network).
+Errors fail the run; warnings point at things a reviewer should look at.
+Usage: python3 utils/validate_questions.py [--urls] [files...]   (default: questions/*.json)
+  --urls  also requests every source URL once and requires HTTP 200 (needs network)
 """
-import json, re, sys, urllib.request
+import json
+import re
+import sys
+import urllib.request
 from collections import Counter
+from datetime import date
 from pathlib import Path
 from urllib.parse import urlparse
 
-HOSTS = ("platform.claude.com", "docs.claude.com", "code.claude.com", "support.claude.com",
-         "claude.com", "anthropic.com", "modelcontextprotocol.io", "anthropic.skilljar.com")
-GH_PREFIXES = ("/anthropics/", "/modelcontextprotocol/")
-LETTERS = ["A", "B", "C", "D"]
+LETTERS = ("A", "B", "C", "D")
+OFFICIAL_HOSTS = (
+    "platform.claude.com", "docs.claude.com", "code.claude.com", "docs.anthropic.com",
+    "support.claude.com", "claude.com", "www.claude.com", "anthropic.com", "www.anthropic.com",
+    "modelcontextprotocol.io", "anthropic.skilljar.com", "academy.claude.com", "cc.sj-cdn.net",
+)
+OFFICIAL_GITHUB = ("anthropics", "modelcontextprotocol")
+QUESTION_KEYS = {"id", "domain", "scenario", "question", "options", "answer",
+                 "explanations", "sources", "verified_on", "status", "volatile"}
+TOP_KEYS = {"exam", "title", "lang", "blueprint", "questions"}
 
 
-def host_ok(url):
+def official(url):
     u = urlparse(url)
     if u.scheme != "https":
         return False
     if u.netloc == "github.com":
-        return u.path.startswith(GH_PREFIXES)
-    return any(u.netloc == h or u.netloc.endswith("." + h) for h in HOSTS)
+        return u.path.strip("/").split("/")[0] in OFFICIAL_GITHUB
+    return u.netloc in OFFICIAL_HOSTS
 
 
-def check_type(errs, where, val, typ, key):
-    if not isinstance(val, typ) or (typ is int and isinstance(val, bool)):
-        errs.append(f"{where}.{key}: expected {typ.__name__}")
+def is_date(s):
+    try:
+        date.fromisoformat(s)
+        return True
+    except (TypeError, ValueError):
         return False
-    return True
 
 
-def validate(doc, check_urls=False):
-    errs = []
-    schema = json.loads((Path(__file__).parent.parent / "questions" / "schema.json").read_text())
-    top = schema["properties"]
-    for k in schema["required"]:
-        if k not in doc:
-            errs.append(f"missing top-level key {k}")
-    for k in doc:
-        if k not in top:
-            errs.append(f"unknown top-level key {k}")
-    if doc.get("exam") not in top["exam"]["enum"]:
-        errs.append("exam: not an allowed code")
-    if doc.get("status") not in top["status"]["enum"]:
-        errs.append("status: not allowed")
-    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(doc.get("verified_on", ""))):
-        errs.append("verified_on: expected YYYY-MM-DD")
-    qs = doc.get("questions")
-    if not isinstance(qs, list) or not qs:
-        return errs + ["questions: expected a non-empty list"]
+def check(data, name):
+    errors, warnings = [], []
+    err, warn = errors.append, warnings.append
 
-    qdef = schema["$defs"]["question"]["properties"]
-    min_len = {k: v.get("minLength", 0) for k, v in qdef.items()}
-    ids = set()
+    if set(data) != TOP_KEYS:
+        err(f"top-level keys must be {sorted(TOP_KEYS)}")
+    exam = data.get("exam", "")
+    if not re.fullmatch(r"[a-z]{4}-[fp]", exam):
+        err(f"bad exam code {exam!r}")
+    if name.split(".")[0] != exam:
+        err(f"file name must start with the exam code {exam!r}")
+    if not data.get("title") or not re.fullmatch(r"[a-z]{2}(-[a-z]{2})?", str(data.get("lang", ""))):
+        err("title and lang are required")
+
+    bp = data.get("blueprint", {})
+    if not is_date(bp.get("version")):
+        err("blueprint.version must be an ISO date")
+    if not official(bp.get("source", "")):
+        err("blueprint.source must be an official URL")
+    domains = {d["id"]: d for d in bp.get("domains", [])}
+    if sum(d["weight"] for d in domains.values()) != 100:
+        err("blueprint domain weights must add up to 100")
+
+    qs = data.get("questions", [])
+    seen_ids, seen_stems = set(), {}
     for i, q in enumerate(qs):
-        w = q.get("id", f"#{i}")
-        for k in schema["$defs"]["question"]["required"]:
-            if k not in q:
-                errs.append(f"{w}: missing {k}")
-        for k in q:
-            if k not in qdef:
-                errs.append(f"{w}: unknown key {k}")
-        if w in ids:
-            errs.append(f"{w}: duplicate id")
-        ids.add(w)
-        if not re.fullmatch(qdef["id"]["pattern"], str(w)):
-            errs.append(f"{w}: id must look like ccdv-f-d2-01")
-        for k in ("domain_name", "task_statement", "scenario", "question"):
-            v = q.get(k)
-            if not isinstance(v, str) or len(v) < min_len[k]:
-                errs.append(f"{w}.{k}: string of at least {min_len[k]} chars required")
-        if not isinstance(q.get("domain"), int) or isinstance(q.get("domain"), bool):
-            errs.append(f"{w}.domain: expected integer")
-        elif q["id"].split("-d")[-1].split("-")[0] != str(q["domain"]):
-            errs.append(f"{w}: id domain does not match domain {q['domain']}")
-        if not isinstance(q.get("volatile"), bool):
-            errs.append(f"{w}.volatile: expected boolean")
-        opts = q.get("options")
-        if not isinstance(opts, list) or [o.get("letter") for o in opts if isinstance(o, dict)] != LETTERS:
-            errs.append(f"{w}.options: need exactly 4 options lettered A,B,C,D in order")
-        else:
-            for o in opts:
-                if set(o) != {"letter", "text", "explanation"}:
-                    errs.append(f"{w}.{o['letter']}: keys must be letter,text,explanation")
-                elif len(str(o["text"])) < 3 or len(str(o["explanation"])) < 20:
-                    errs.append(f"{w}.{o['letter']}: text/explanation too short (every option needs an explanation)")
-            if len({o["text"] for o in opts}) < 4:
-                errs.append(f"{w}: duplicate option text")
+        qid = q.get("id", f"#{i}")
+        missing, extra = QUESTION_KEYS - q.keys(), q.keys() - QUESTION_KEYS
+        if missing:
+            err(f"{qid}: missing {sorted(missing)}")
+        if extra:
+            err(f"{qid}: unknown fields {sorted(extra)}")
+        if not re.fullmatch(rf"{re.escape(exam)}-\d{{3}}", qid):
+            err(f"{qid}: id must look like {exam}-001")
+        if qid in seen_ids:
+            err(f"{qid}: duplicate id")
+        seen_ids.add(qid)
+        if q.get("domain") not in domains:
+            err(f"{qid}: unknown domain {q.get('domain')!r}")
+        for key in ("scenario", "question"):
+            if len(str(q.get(key, "")).strip()) < 20:
+                err(f"{qid}: {key} is too short")
+        opts, expl = q.get("options"), q.get("explanations")
+        if not isinstance(opts, dict) or set(opts) != set(LETTERS) or not all(str(v).strip() for v in opts.values()):
+            err(f"{qid}: options must be non-empty A-D")
+            continue
+        if not isinstance(expl, dict) or set(expl) != set(LETTERS) or not all(len(str(v).strip()) >= 15 for v in expl.values()):
+            err(f"{qid}: every option needs an explanation")
+        if len({str(v).strip().lower() for v in opts.values()}) != len(opts):
+            err(f"{qid}: duplicate options")
         if q.get("answer") not in LETTERS:
-            errs.append(f"{w}.answer: must be A-D")
-        srcs = q.get("sources")
-        if not isinstance(srcs, list) or not srcs:
-            errs.append(f"{w}.sources: at least one required")
-        else:
-            for s in srcs:
-                if not isinstance(s, dict) or set(s) != {"url", "section"} or not s["section"]:
-                    errs.append(f"{w}.sources: each needs url and non-empty section")
-                elif not host_ok(s["url"]):
-                    errs.append(f"{w}: source host not allowed: {s['url']}")
-                elif check_urls:
-                    try:
-                        code = urllib.request.urlopen(urllib.request.Request(
-                            s["url"], headers={"User-Agent": "Mozilla/5.0"}), timeout=20).status
-                    except Exception as e:  # noqa: BLE001
-                        code = getattr(e, "code", repr(e))
-                    if code != 200:
-                        errs.append(f"{w}: {s['url']} returned {code}")
-    dist = Counter(q.get("answer") for q in qs)
-    if len(qs) >= 8 and max(dist.values()) > len(qs) * 0.4:
-        errs.append(f"answer letters not spread evenly: {dict(sorted(dist.items()))}")
-    return errs
+            err(f"{qid}: answer must be one of A-D")
+        sources = q.get("sources") or []
+        if not sources:
+            err(f"{qid}: needs at least one source")
+        for s in sources:
+            if not official(s.get("url", "")):
+                err(f"{qid}: source is not official documentation: {s.get('url')}")
+            if not s.get("section"):
+                err(f"{qid}: source needs a section")
+        if not is_date(q.get("verified_on")):
+            err(f"{qid}: verified_on must be an ISO date")
+        if q.get("status") not in ("ai-checked", "verified"):
+            err(f"{qid}: status must be ai-checked or verified")
+        if not isinstance(q.get("volatile"), bool):
+            err(f"{qid}: volatile must be true or false")
+        stem = re.sub(r"\W+", " ", str(q.get("question", "")) + str(q.get("scenario", ""))).lower().strip()
+        if stem in seen_stems:
+            err(f"{qid}: same text as {seen_stems[stem]}")
+        seen_stems[stem] = qid
+
+    if qs and domains:
+        counts = Counter(q.get("domain") for q in qs)
+        for did, d in domains.items():
+            target = d["weight"] * len(qs) / 100
+            if abs(counts[did] - target) > max(1.5, target * 0.35):
+                warn(f"domain {did} ({d['name']}): {counts[did]} questions, weight suggests ~{target:.0f}")
+        answers = Counter(q.get("answer") for q in qs)
+        for letter in LETTERS:
+            share = answers[letter] / len(qs)
+            if len(qs) >= 12 and not 0.12 <= share <= 0.40:
+                warn(f"answer {letter} is correct in {answers[letter]}/{len(qs)} questions")
+    return errors, warnings
 
 
-def main():
-    args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    if not args:
-        sys.exit(__doc__)
-    bad = 0
-    for p in args:
-        errs = validate(json.loads(Path(p).read_text()), "--urls" in sys.argv)
-        print(f"{p}: {'OK' if not errs else str(len(errs)) + ' error(s)'}")
-        for e in errs:
-            print("  -", e)
-        bad += bool(errs)
-    sys.exit(1 if bad else 0)
+def dead_urls(urls):
+    dead = []
+    for url in sorted(urls):
+        req = urllib.request.Request(url, headers={"User-Agent": "question-validator"})
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                if r.status != 200:
+                    dead.append(f"{url} -> {r.status}")
+        except Exception as e:  # report any network or HTTP failure
+            dead.append(f"{url} -> {e}")
+    return dead
+
+
+def main(argv):
+    check_urls = "--urls" in argv
+    files = [a for a in argv if a != "--urls"] or sorted(
+        str(p) for p in Path("questions").glob("*.json") if p.name != "schema.json")
+    if not files:
+        print("no question files found")
+        return 1
+    failed, urls = False, set()
+    for f in files:
+        try:
+            data = json.loads(Path(f).read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as e:
+            print(f"{f}: cannot read: {e}")
+            failed = True
+            continue
+        errors, warnings = check(data, Path(f).name)
+        urls |= {s.get("url", "") for q in data.get("questions", []) for s in q.get("sources") or []}
+        print(f"{f}: {len(data.get('questions', []))} questions, {len(errors)} errors, {len(warnings)} warnings")
+        for e in errors:
+            print(f"  ERROR {e}")
+        for w in warnings:
+            print(f"  warn  {w}")
+        failed |= bool(errors)
+    if check_urls:
+        dead = dead_urls(urls)
+        print(f"source URLs: {len(urls)} checked, {len(dead)} failed")
+        for d in dead:
+            print(f"  ERROR {d}")
+        failed |= bool(dead)
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main(sys.argv[1:]))
