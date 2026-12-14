@@ -287,7 +287,15 @@ async function loadBank(code) {
     const response = await fetch(`../exams/${code}/questions.en.json`);
     if (!response.ok) throw new Error('HTTP ' + response.status);
     const bank = await response.json();
-    return { code: code.toUpperCase(), name: bank.title, blueprint: bank.blueprint, domains: bank.blueprint.domains, questions: bank.questions };
+    const domains = bank.blueprint.domains;
+    if (!Array.isArray(domains) || !Array.isArray(bank.questions)) throw new Error('Malformed bank');
+    const domainIds = domains.map(d => d.id);
+    const isObject = value => !!value && typeof value === 'object';
+    // A question the page could not show or score is left out, so one bad entry cannot break a view.
+    const questions = bank.questions.filter(q => isObject(q) && typeof q.id === 'string' && domainIds.includes(q.domain)
+      && isObject(q.options) && isObject(q.explanations) && has(q.options, q.answer)
+      && Array.isArray(q.sources) && q.sources.every(isObject));
+    return { code: code.toUpperCase(), name: typeof bank.title === 'string' ? bank.title : '', blueprint: bank.blueprint, domains, questions };
   } catch (err) {
     return { code: code.toUpperCase(), failed: true, domains: [], questions: [] };
   }
@@ -296,16 +304,24 @@ async function loadBank(code) {
 async function loadAll() {
   exams = await Promise.all(CODES.map(loadBank));
   for (const exam of exams) for (const q of exam.questions) questionsById.set(q.id, q);
-  const history = read('history');
-  saved.session = stillValid(read('session'));
-  saved.result = stillValid(read('result'));
-  saved.history = history && typeof history === 'object' ? history : {};
+  loadSaved();
   loading = false;
   render();
   tick();
 }
 
 /* ---------- Saved state (kept in memory, mirrored to localStorage when it is available) ---------- */
+
+const has = (object, key) => Object.prototype.hasOwnProperty.call(object, key);
+
+// Runs at start and again whenever another tab writes, so this tab never saves on top of stale data.
+function loadSaved() {
+  const history = read('history');
+  saved.session = stillValid(read('session'), true);
+  saved.result = stillValid(read('result'));
+  saved.history = history && typeof history === 'object' && !Array.isArray(history) ? history : {};
+  lastLeft = Infinity;
+}
 
 function read(name) {
   try { return JSON.parse(localStorage.getItem(STORE + name)); } catch (err) { return null; }
@@ -319,11 +335,13 @@ function persist(name) {
 }
 
 // A stored session or result can outlive the question bank it was made from; drop what no longer matches.
-function stillValid(run) {
+function stillValid(run, isSession) {
   if (!run || !Array.isArray(run.items) || !exams.some(e => e.code === run.exam)) return null;
+  if (run.mode !== 'practice' && run.mode !== 'exam') return null;
+  if (isSession && run.mode === 'exam' && !Number.isFinite(run.endsAt)) return null;
   run.items = run.items.filter(item => {
     const q = item && questionsById.get(item.id);
-    return q && (item.pick == null || item.pick in q.options);
+    return q && (item.pick == null || has(q.options, item.pick));
   });
   if (!run.items.length) return null;
   run.pos = Math.min(Math.max(run.pos | 0, 0), run.items.length - 1);
@@ -452,7 +470,8 @@ function allocate(n, buckets) {
       counts[i] += take;
       given += take;
     });
-    const byRemainder = open.map((i, k) => [quota[k] % 1, i]).sort((a, b) => b[0] - a[0]);
+    // Shuffled first: the sort is stable, so equal remainders are settled by chance, not by domain order.
+    const byRemainder = shuffle(open.map((i, k) => [quota[k] % 1, i])).sort((a, b) => b[0] - a[0]);
     for (const [, i] of byRemainder) {
       if (given >= left) break;
       if (room(i) > 0) { counts[i]++; given++; }
@@ -494,7 +513,8 @@ function begin(exam, mode, questions) {
 const current = () => saved.session.items[saved.session.pos];
 const answerOf = item => questionsById.get(item.id).answer;
 const isRight = item => item.pick === answerOf(item);
-const secondsLeft = session => Math.max(0, Math.ceil((session.endsAt - Date.now()) / 1000));
+const allowedSeconds = session => session.items.length * SECONDS_PER_QUESTION;
+const secondsLeft = session => Math.max(0, Math.min(allowedSeconds(session), Math.ceil((session.endsAt - Date.now()) / 1000)));
 
 function choose(letter) {
   current().pick = letter;
@@ -554,7 +574,7 @@ function finish(timedOut) {
   persist('history');
   if (!items.length) return go('#/' + slug(exam));
   saved.result = {
-    exam: s.exam, mode: s.mode, at: Date.now(), timedOut: !!timedOut,
+    exam: s.exam, mode: s.mode, at: timedOut ? s.endsAt : Date.now(), timedOut: !!timedOut,   // a late auto-submit is dated at its deadline
     items: items.map(({ id, pick }) => ({ id, pick })),
   };
   persist('result');
@@ -601,7 +621,13 @@ let lastLeft = Infinity;
 function tick() {
   const s = saved.session;
   if (!s || s.mode !== 'exam') return;
+  // More time than the session allows means the system clock went back: count the allowance from now.
+  if (s.endsAt - Date.now() > allowedSeconds(s) * 1000) {
+    s.endsAt = Date.now() + allowedSeconds(s) * 1000;
+    persist('session');
+  }
   const left = secondsLeft(s);
+  if (lastLeft === Infinity) lastLeft = left;   // first tick of a new or reloaded session: no mark was crossed yet
   const node = document.getElementById('clock');
   if (node) {
     node.textContent = clock(left);
@@ -802,7 +828,8 @@ function answerReview(q, item) {
     if (letter === item.pick) return h('p', { cls: 'mark bad' }, icon('cross'), 'Your answer, incorrect');
     return null;
   };
-  const reportUrl = `${REPO}/issues/new?template=wrong-answer.yml&title=` + encodeURIComponent('Wrong answer: ' + q.id);
+  const reportUrl = `${REPO}/issues/new?template=wrong-answer.yml&title=` + encodeURIComponent('Wrong answer: ' + q.id)
+    + '&question=' + encodeURIComponent(q.id);
   const checked = (q.status === 'verified' ? 'Checked by a person on ' : 'AI-checked against the source on ') + isoDate(q.verified_on) + '.';
   return h('div', { cls: 'review' },
     h('ol', { cls: 'review-opts' }, lettersOf(q).map(letter =>
@@ -860,7 +887,7 @@ function viewSession(exam) {
     nodes: [
       h('div', { cls: 'session-bar' },
         h('p', { cls: 'session-name' }, h('span', { cls: 'code' }, exam.code), isExam ? ' Exam mode' : ' Practice'),
-        isExam ? h('p', { cls: 'clock', role: 'timer', 'aria-label': 'Time left' }, h('span', { id: 'clock' }, clock(secondsLeft(s))), ' left') : null,
+        isExam ? h('p', { cls: secondsLeft(s) <= 60 ? 'clock low' : 'clock', role: 'timer', 'aria-label': 'Time left' }, h('span', { id: 'clock' }, clock(secondsLeft(s))), ' left') : null,
         h('button', { type: 'button', cls: 'btn', id: 'end', onclick: isExam ? confirmSubmit : confirmFinish }, isExam ? 'Submit' : 'Finish')),
       h('div', { cls: 'q-head' },
         h('h1', H1, `Question ${s.pos + 1} of ${s.items.length}`),
@@ -989,11 +1016,12 @@ function saveImage(canvas, fileName) {
   }, 'image/png');
 }
 
-function shareImage(canvas, fileName, text) {
-  canvas.toBlob(blob => {
-    const file = new File([blob], fileName, { type: 'image/png' });
-    navigator.share({ files: [file], text }).catch(() => { /* closed by the user */ });
-  }, 'image/png');
+// Called straight from the click with a file made earlier: Safari refuses navigator.share after an async step.
+function shareImage(canvas, file, fileName, text) {
+  if (!file) return saveImage(canvas, fileName);
+  navigator.share({ files: [file], text }).catch(err => {
+    if (err.name !== 'AbortError') saveImage(canvas, fileName);   // AbortError: closed by the user
+  });
 }
 
 async function copyText(text, button) {
@@ -1020,22 +1048,29 @@ function shareSection(exam, sum) {
   drawCard(canvas, exam, sum);
   const fileName = `${slug(exam)}-practice-result.png`;
   const text = resultText(exam, sum);
+  const canShare = canShareFiles();
+  let file = null;
+  if (canShare) canvas.toBlob(blob => { if (blob) file = new File([blob], fileName, { type: 'image/png' }); }, 'image/png');
   return h('section', null,
     h('h2', null, 'Share this result'),
     canvas,
     h('div', { cls: 'row' },
       h('button', { type: 'button', cls: 'btn', onclick: () => saveImage(canvas, fileName) }, 'Save image'),
-      canShareFiles() ? h('button', { type: 'button', cls: 'btn', onclick: () => shareImage(canvas, fileName, text) }, 'Share') : null,
+      canShare ? h('button', { type: 'button', cls: 'btn', onclick: () => shareImage(canvas, file, fileName, text) }, 'Share') : null,
       h('button', { type: 'button', cls: 'btn', onclick: event => copyText(text, event.currentTarget) }, 'Copy result as text')));
 }
 
 function viewResults(exam) {
   const result = saved.result, sum = summarize(exam, result);
-  const retry = () => begin(exam, 'practice', shuffle(sum.missed.map(row => row.q)));
+  const startRetry = () => begin(exam, 'practice', shuffle(sum.missed.map(row => row.q)));
+  const retry = () => {
+    if (!saved.session) return startRetry();
+    ask('Replace the unfinished session?', [h('p', null, 'Starting this retry removes the session you have not finished. Your question history stays.')], 'Start retry', startRetry);
+  };
   const domainName = q => (exam.domains.find(d => d.id === q.domain) || { name: q.domain }).name;
   return {
     title: `Result ${percent(sum)}% · ${exam.code}`,
-    announce: `Result: ${percent(sum)}% correct, ${sum.correct} of ${sum.total}.`,
+    announce: `${result.timedOut ? 'Time ran out. ' : ''}Result: ${percent(sum)}% correct, ${sum.correct} of ${sum.total}.`,
     nodes: [
       h('p', { cls: 'muted' }, examTitle(exam)),
       h('h1', { ...H1, cls: 'score' }, `${percent(sum)}% correct`),
@@ -1101,7 +1136,8 @@ function go(hash) {
 function onKey(event) {
   if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || dialog.open) return;
   const letter = /^[1-9]$/.test(event.key) && 'ABCDEFGHI'[event.key - 1];
-  if (letter && document.getElementById('opt-' + letter)) {
+  // Digits answer only from the page itself, the question heading or the answers; elsewhere they belong to what has focus.
+  if (letter && document.getElementById('opt-' + letter) && (event.target === document.body || event.target.closest('h1, #answers'))) {
     event.preventDefault();
     choose(letter);
     return;
@@ -1133,6 +1169,12 @@ document.getElementById('skip').addEventListener('click', event => {
 });
 document.addEventListener('keydown', onKey);
 window.addEventListener('hashchange', () => render({ top: true }));
+window.addEventListener('storage', event => {
+  if (loading || (event.key && !event.key.startsWith(STORE))) return;   // key is null when storage was cleared
+  if (dialog.open) dialog.close();   // it was asking about a session that may be gone
+  loadSaved();
+  render();
+});
 setInterval(tick, 1000);
 render();
 loadAll();
