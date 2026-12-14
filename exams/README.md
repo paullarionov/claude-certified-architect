@@ -20,9 +20,13 @@ All five are proctored, last 120 minutes, pass at a scaled 720 out of 1,000 and 
 
 No exam requires another. The Professional guides recommend the matching Foundations exam as preparation.
 
+Before you book, read [what a certificate gives you, and what it does not](career.md).
+
 The [study guide](../README.md#study-guide) at the root of this repository was written for CCAR-F and is available in 18 languages. The other exams have practice questions only so far.
 
 ## About the practice questions
+
+You can [practice in the browser](https://paullarionov.github.io/claude-certified-architect/practice/): pick an exam and domains, or take a timed run and review your mistakes.
 
 - One best answer per question. Each option has an explanation, and each question links the documentation section it is based on.
 - Questions per domain follow the blueprint weights, rounded to whole questions. Each correct letter (A–D) is used about equally.
@@ -42,7 +46,7 @@ exams/
 After editing a bank, run:
 
 ```bash
-python3 utils/validate_questions.py          # format, sources, balance (add --urls to check every link)
+python3 utils/validate_questions.py          # format, sources, balance (add --urls to open every source and check its section)
 python3 utils/build_exam_pages.py            # regenerate practice.<lang>.md
 ```
 

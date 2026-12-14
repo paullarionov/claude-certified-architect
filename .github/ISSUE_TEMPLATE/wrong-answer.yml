@@ -1,0 +1,25 @@
+name: Wrong answer
+description: A practice question has a wrong answer, a wrong explanation or an outdated source.
+title: "Wrong answer: "
+labels: ["wrong-answer"]
+body:
+  - type: input
+    id: question
+    attributes:
+      label: Question id
+      description: Shown next to every question, for example ccdv-f-012.
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Official page that shows it
+      description: A link to the documentation section that contradicts the question.
+    validations:
+      required: true

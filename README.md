@@ -16,7 +16,9 @@ Maintained by **Paul Larionov**, Lead Engineer working on applied AI and agentic
 | [CCAR-F · Architect – Foundations](exams/ccar-f/README.md) | Foundations | Study guide in 18 languages (below), practical tests, Anki decks, [60 practice questions](exams/ccar-f/practice.en.md) |
 | [CCAR-P · Architect – Professional](exams/ccar-p/README.md) | Professional | [50 practice questions](exams/ccar-p/practice.en.md) |
 
-Not sure which one fits? See [which exam to take](exams/README.md#which-exam-to-take).
+**[Practice in the browser](https://paullarionov.github.io/claude-certified-architect/practice/)**: all 260 questions, a timed exam mode, and a review of your mistakes with the documentation behind every answer.
+
+Not sure which one fits? See [which exam to take](exams/README.md#which-exam-to-take). Wondering whether it is worth it? See [what a certificate gives you, and what it does not](exams/career.md).
 
 ## Certificate Example
 
@@ -168,6 +170,7 @@ Thanks to [Silvan Mühlemann](https://github.com/silvanm) and the team at mühle
 ## How to Contribute
 
 - Add new translations to your language in md files, PDF version will be generated automatically after merge of PR.
+- Practice questions: see [CONTRIBUTING.md](CONTRIBUTING.md). Found a wrong answer? [Report it](https://github.com/paullarionov/claude-certified-architect/issues/new?template=wrong-answer.yml).
 
 ## Follow
 
