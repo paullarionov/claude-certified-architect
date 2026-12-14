@@ -73,7 +73,7 @@ Das System extrahiert Informationen aus unstrukturierten Dokumenten, validiert d
 Du entwirfst mehrstufige (Multi-Turn) Konversationssysteme, die Folgendes abdecken: Verwaltung des Kontextfensters, Beibehaltung von Anweisungen über mehrere Turns hinweg, Speicherstrategien, Tool-Design für eine sichere Ausführung sowie den Umgang mit mehrdeutigen oder widersprüchlichen Nutzereingaben.
 
 ### Szenario 8: Agentische KI-Tools *(Inhalt fehlt noch — hilf mit, ihn zu ergänzen!)*
-Dieses Szenario wurde von Prüfungskandidaten gemeldet, ist in diesem Leitfaden aber noch nicht abgedeckt. Falls du bei der echten Prüfung Fragen aus diesem Szenario erlebt hast, teile sie bitte in den [GitHub Issues](https://github.com/paullarionov/claude-certified-architect/issues), damit wir eine vollständige Abdeckung ergänzen können. Dein Beitrag hilft allen, die sich auf die Prüfung vorbereiten.
+Dieses Szenario wurde von Prüfungskandidaten gemeldet, ist in diesem Leitfaden aber noch nicht abgedeckt.
 
 ---
 

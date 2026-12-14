@@ -73,7 +73,7 @@ System unstructured documents से जानकारी निकालता
 आप multi-turn conversational systems डिज़ाइन करते हैं, जिनमें शामिल हैं: context window management, turns के बीच instructions का बने रहना (instruction persistence), memory strategies, सुरक्षित execution के लिए tool design, और अस्पष्ट या परस्पर-विरोधी user inputs को संभालना।
 
 ### Scenario 8: Agentic AI Tools *(सामग्री उपलब्ध नहीं — इसे भरने में हमारी मदद करें!)*
-इस scenario की जानकारी exam देने वाले उम्मीदवारों ने दी है, लेकिन यह अभी इस गाइड में शामिल नहीं है। अगर आपने असली exam में इस scenario के प्रश्न देखे हैं, तो कृपया उन्हें [GitHub Issues](https://github.com/paullarionov/claude-certified-architect/issues) में साझा करें ताकि हम इसे पूरी तरह कवर कर सकें। आपका योगदान exam की तैयारी कर रहे सभी लोगों की मदद करेगा।
+इस scenario की जानकारी exam देने वाले उम्मीदवारों ने दी है, लेकिन यह अभी इस गाइड में शामिल नहीं है।
 
 ---
 

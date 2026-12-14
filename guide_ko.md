@@ -73,7 +73,7 @@ Agent가 엔지니어가 낯선 코드베이스를 탐색하고, boilerplate 코
 context window 관리, 턴 간 지시사항 지속성, memory 전략, 안전한 실행을 위한 tool 설계, 모호하거나 충돌하는 사용자 입력 처리 등을 포함하는 멀티턴 대화 시스템을 설계합니다.
 
 ### 시나리오 8: Agentic AI tool *(내용 누락 — 채워 넣을 수 있게 도와주세요!)*
-이 시나리오는 응시자 제보로 확인됐지만, 아직 이 가이드에는 정리되어 있지 않습니다. 실제 시험에서 관련 문제를 봤다면 [GitHub Issues](https://github.com/paullarionov/claude-certified-architect/issues)에 공유해 주세요. 내용을 보강하면 이 시험을 준비하는 다른 사람들에게도 도움이 됩니다.
+이 시나리오는 응시자 제보로 확인됐지만, 아직 이 가이드에는 정리되어 있지 않습니다.
 
 ---
 

@@ -73,7 +73,7 @@ Hệ thống trích xuất thông tin từ các tài liệu phi cấu trúc, val
 Bạn thiết kế các hệ thống hội thoại multi-turn bao gồm quản lý context window, duy trì chỉ dẫn xuyên suốt các lượt, các chiến lược memory, thiết kế tool để thực thi an toàn, và xử lý các đầu vào người dùng mơ hồ hoặc mâu thuẫn.
 
 ### Kịch bản 8: Công cụ Agentic AI *(thiếu nội dung — hãy giúp chúng tôi bổ sung!)*
-Kịch bản này đã được các ứng viên thi báo cáo nhưng chưa được đề cập trong hướng dẫn này. Nếu bạn từng gặp các câu hỏi từ kịch bản này trong bài thi thật, hãy chia sẻ chúng tại [GitHub Issues](https://github.com/paullarionov/claude-certified-architect/issues) để chúng tôi có thể bổ sung đầy đủ. Đóng góp của bạn sẽ giúp ích cho mọi người đang ôn tập cho bài thi.
+Kịch bản này đã được các ứng viên thi báo cáo nhưng chưa được đề cập trong hướng dẫn này.
 
 ---
 

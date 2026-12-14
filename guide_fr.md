@@ -73,7 +73,7 @@ Le système extrait des informations de documents non structurés, valide la sor
 Vous concevez des systèmes conversationnels multi-tours couvrant la gestion de la fenêtre de contexte, la persistance des instructions au fil des tours, les stratégies de mémoire, la conception d'outils pour une exécution sûre, et la gestion d'entrées utilisateur ambiguës ou contradictoires.
 
 ### Scénario 8 : Outils d'IA agentique *(contenu manquant — aidez-nous à le compléter !)*
-Ce scénario a été signalé par des candidats à l'examen, mais n'est pas encore couvert dans ce guide. Si vous avez rencontré des questions de ce scénario lors du véritable examen, veuillez les partager dans les [GitHub Issues](https://github.com/paullarionov/claude-certified-architect/issues) afin que nous puissions ajouter une couverture complète. Votre contribution aidera tous ceux qui préparent l'examen.
+Ce scénario a été signalé par des candidats à l'examen, mais n'est pas encore couvert dans ce guide.
 
 ---
 

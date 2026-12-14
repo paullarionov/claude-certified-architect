@@ -73,7 +73,7 @@ Sistem, yapılandırılmamış belgelerden bilgi çıkarır, çıktı üzerinde 
 Bağlam penceresi yönetimi, turlar arasında talimat kalıcılığı, bellek stratejileri, güvenli yürütme için araç tasarımı ve belirsiz ya da çelişkili kullanıcı girdilerini ele alma konularını kapsayan çok turlu konuşma sistemleri tasarlarsınız.
 
 ### Senaryo 8: Agentic AI Araçları *(içerik eksik — tamamlamamıza yardım edin!)*
-Bu senaryo sınav adayları tarafından bildirilmiştir, ancak henüz bu kılavuzda kapsanmamaktadır. Gerçek sınavda bu senaryodan sorularla karşılaştıysanız, tam kapsam ekleyebilmemiz için lütfen bunları [GitHub Issues](https://github.com/paullarionov/claude-certified-architect/issues) üzerinden paylaşın. Katkınız, sınava hazırlanan herkese yardımcı olacaktır.
+Bu senaryo sınav adayları tarafından bildirilmiştir, ancak henüz bu kılavuzda kapsanmamaktadır.
 
 ---
 

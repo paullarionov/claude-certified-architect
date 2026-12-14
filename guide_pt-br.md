@@ -73,7 +73,7 @@ O sistema extrai informações de documentos não estruturados, valida saídas c
 Você projeta sistemas conversacionais multi-turnos cobrindo gerenciamento de janela de contexto, persistência de instruções entre turnos, estratégias de memória, design de ferramentas para execução segura e tratamento de entradas ambíguas ou conflitantes.
 
 ### Cenário 8: Ferramentas de IA Agêntica *(conteúdo ausente — ajude-nos a preencher!)*
-Este cenário foi relatado por candidatos do exame, mas ainda não está coberto neste guia. Se você encontrou questões deste cenário no exame real, por favor compartilhe nas [GitHub Issues](https://github.com/paullarionov/claude-certified-architect/issues) para que possamos adicionar cobertura completa. Sua contribuição ajudará todos que estão se preparando para o exame.
+Este cenário foi relatado por candidatos do exame, mas ainda não está coberto neste guia.
 
 ---
 

@@ -81,7 +81,7 @@ Si progettano sistemi conversazionali multi-turno che includono gestione della f
 
 ### Scenario 8: Strumenti di AI agentica *(contenuto mancante — aiutaci!)*
 
-Questo scenario è stato segnalato dai candidati all’esame ma non è ancora coperto in questa guida. Se hai incontrato domande relative a questo scenario durante l’esame reale, condividili qui [GitHub Issues](https://github.com/paullarionov/claude-certified-architect/issues) così da aumentare la completezza della guida. Il tuo contributo aiuterà tutti nella preparazione dell'esame.
+Questo scenario è stato segnalato dai candidati all’esame ma non è ancora coperto in questa guida.
 
 ---
 
