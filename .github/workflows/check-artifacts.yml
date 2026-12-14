@@ -40,6 +40,9 @@ jobs:
       - name: Guides are safe to convert, links resolve
         run: python3 utils/check_artifacts.py --only markdown,readme
 
+      - name: Validator self-check
+        run: python3 utils/test_validate_questions.py
+
       - name: Question bank is valid
         run: python3 utils/validate_questions.py ${{ github.event_name == 'schedule' && '--urls' || '' }}
 

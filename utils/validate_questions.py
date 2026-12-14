@@ -3,7 +3,8 @@
 
 Errors fail the run; warnings point at things a reviewer should look at.
 Usage: python3 utils/validate_questions.py [--urls] [files...]   (default: exams/*/questions.*.json)
-  --urls  also requests every source URL once and requires HTTP 200 (needs network)
+  --urls  also requests every source URL once and requires HTTP 200; on markdown pages every
+          cited section must still be a heading, which is how a changed doc page gets noticed (needs network)
 """
 import json
 import re
@@ -130,14 +131,29 @@ def check(data, path):
     return errors, warnings
 
 
-def dead_urls(urls):
+def alnum(text):
+    return re.sub(r"[^a-z0-9]", "", text.lower())
+
+
+def missing_sections(text, sections):
+    """Sections that are no longer a heading (or a titled block) of a markdown page."""
+    heads = re.findall(r"(?m)^#{1,6}\s+(.+?)\s*$", text) + re.findall(r'title="([^"]+)"', text)
+    heads = {alnum(h) for h in heads}
+    return sorted(s for s in sections if alnum(s) not in heads)
+
+
+def dead_urls(cited):
+    """cited: {url: set of sections}. Returns problems: unreachable pages and vanished sections."""
     dead = []
-    for url in sorted(urls):
+    for url in sorted(cited):
         req = urllib.request.Request(url, headers={"User-Agent": "question-validator"})
         try:
             with urllib.request.urlopen(req, timeout=30) as r:
                 if r.status != 200:
                     dead.append(f"{url} -> {r.status}")
+                elif url.endswith(".md"):
+                    text = r.read().decode("utf-8", "replace")
+                    dead += [f"{url} -> no section {s!r}" for s in missing_sections(text, cited[url])]
         except Exception as e:  # report any network or HTTP failure
             dead.append(f"{url} -> {e}")
     return dead
@@ -150,7 +166,7 @@ def main(argv):
     if not files:
         print("no question files found")
         return 1
-    failed, urls = False, set()
+    failed, urls = False, {}
     for f in files:
         try:
             data = json.loads(Path(f).read_text(encoding="utf-8"))
@@ -159,7 +175,9 @@ def main(argv):
             failed = True
             continue
         errors, warnings = check(data, Path(f))
-        urls |= {s.get("url", "") for q in data.get("questions", []) for s in q.get("sources") or []}
+        for q in data.get("questions", []):
+            for s in q.get("sources") or []:
+                urls.setdefault(s.get("url", ""), set()).add(s.get("section", ""))
         print(f"{f}: {len(data.get('questions', []))} questions, {len(errors)} errors, {len(warnings)} warnings")
         for e in errors:
             print(f"  ERROR {e}")
