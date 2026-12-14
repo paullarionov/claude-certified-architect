@@ -264,8 +264,8 @@ def anchors(path):
 
 
 def check_readme(root, rep):
-    """Relative links in README.md and the exam pages point to existing files and anchors."""
-    pages = [root / "README.md", *sorted((root / "exams").rglob("*.md"))]
+    """Relative links in README.md, CONTRIBUTING.md and the exam pages point to existing files and anchors."""
+    pages = [root / "README.md", root / "CONTRIBUTING.md", *sorted((root / "exams").rglob("*.md"))]
     for page in pages:
         if not page.exists():
             continue

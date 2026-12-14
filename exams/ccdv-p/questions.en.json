@@ -1074,7 +1074,7 @@
       "sources": [
         {
           "section": "Design the eval harness and graders",
-          "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents"
+          "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents"
         },
         {
           "section": "Tips for LLM-based grading",

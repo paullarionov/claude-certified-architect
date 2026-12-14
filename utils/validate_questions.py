@@ -3,12 +3,14 @@
 
 Errors fail the run; warnings point at things a reviewer should look at.
 Usage: python3 utils/validate_questions.py [--urls] [files...]   (default: exams/*/questions.*.json)
-  --urls  also requests every source URL once and requires HTTP 200; on markdown pages every
-          cited section must still be a heading, which is how a changed doc page gets noticed (needs network)
+  --urls  also requests every source URL once and requires HTTP 200; where the page is served as
+          markdown, every cited section must still be a heading, which is how a changed doc page
+          gets noticed (needs network)
 """
 import json
 import re
 import sys
+import time
 import urllib.request
 from collections import Counter
 from datetime import date
@@ -22,6 +24,8 @@ OFFICIAL_HOSTS = (
     "modelcontextprotocol.io", "anthropic.skilljar.com", "academy.claude.com", "cc.sj-cdn.net",
 )
 OFFICIAL_GITHUB = ("anthropics", "modelcontextprotocol")
+# These hosts serve every page as markdown at <url>.md, which is what the section check reads.
+MARKDOWN_HOSTS = ("platform.claude.com", "docs.claude.com", "code.claude.com", "modelcontextprotocol.io")
 QUESTION_KEYS = {"id", "domain", "scenario", "question", "options", "answer",
                  "explanations", "sources", "verified_on", "status", "volatile"}
 TOP_KEYS = {"exam", "title", "lang", "blueprint", "questions"}
@@ -106,6 +110,8 @@ def check(data, path):
                 err(f"{qid}: source is not official documentation: {s.get('url')}")
             if not s.get("section"):
                 err(f"{qid}: source needs a section")
+            if urlparse(s.get("url", "")).netloc in MARKDOWN_HOSTS and not s["url"].endswith(".md"):
+                err(f"{qid}: link the markdown page, {s['url']}.md")
         if not is_date(q.get("verified_on")):
             err(f"{qid}: verified_on must be an ISO date")
         if q.get("status") not in ("ai-checked", "verified"):
@@ -132,29 +138,49 @@ def check(data, path):
 
 
 def alnum(text):
-    return re.sub(r"[^a-z0-9]", "", text.lower())
+    return re.sub(r"[\W_]+", "", text.casefold())
 
 
 def missing_sections(text, sections):
-    """Sections that are no longer a heading (or a titled block) of a markdown page."""
-    heads = re.findall(r"(?m)^#{1,6}\s+(.+?)\s*$", text) + re.findall(r'title="([^"]+)"', text)
-    heads = {alnum(h) for h in heads}
+    """Sections that are no longer a heading of a markdown page."""
+    text = re.sub(r"(?ms)^[ \t]*(```|~~~).*?^[ \t]*\1[^\n]*$", "", text)  # a "# comment" in code is not a heading
+    heads = re.findall(r"(?m)^[ \t]*#{1,6}[ \t]+(.+?)[ \t]*$", text)
+    # a heading can be a link, and can end in an explicit {#id}
+    heads = {alnum(re.sub(r"\[([^\]]*)\]\([^)]*\)|\{#[^}]*\}", r"\1", h)) for h in heads}
     return sorted(s for s in sections if alnum(s) not in heads)
 
 
-def dead_urls(cited):
-    """cited: {url: set of sections}. Returns problems: unreachable pages and vanished sections."""
-    dead = []
-    for url in sorted(cited):
-        req = urllib.request.Request(url, headers={"User-Agent": "question-validator"})
+def markdown_url(url):
+    """Where the page can be read as markdown, or None when it only exists as HTML."""
+    if url.endswith(".md"):
+        return url
+    return url + ".md" if urlparse(url).netloc == "support.claude.com" else None
+
+
+def fetch(url):
+    """Page text. Retries once, so that one timeout does not fail a weekly run."""
+    req = urllib.request.Request(url, headers={"User-Agent": "question-validator"})
+    for attempt in (1, 2):
         try:
             with urllib.request.urlopen(req, timeout=30) as r:
-                if r.status != 200:
-                    dead.append(f"{url} -> {r.status}")
-                elif url.endswith(".md"):
-                    text = r.read().decode("utf-8", "replace")
-                    dead += [f"{url} -> no section {s!r}" for s in missing_sections(text, cited[url])]
-        except Exception as e:  # report any network or HTTP failure
+                return r.read().decode("utf-8", "replace")
+        except OSError as e:  # HTTPError, URLError and timeouts
+            if attempt == 2 or getattr(e, "code", None) in (404, 410):
+                raise
+            time.sleep(5)
+
+
+def dead_urls(cited):
+    """cited: {url: {section: [question ids]}}. Returns unreachable pages and vanished sections."""
+    dead = []
+    for url in sorted(cited):
+        try:
+            text, md = fetch(url), markdown_url(url)
+            if md:
+                text = text if md == url else fetch(md)
+                dead += [f"{url} -> no section {s!r} (cited by {', '.join(cited[url][s])})"
+                         for s in missing_sections(text, cited[url])]
+        except OSError as e:
             dead.append(f"{url} -> {e}")
     return dead
 
@@ -177,7 +203,7 @@ def main(argv):
         errors, warnings = check(data, Path(f))
         for q in data.get("questions", []):
             for s in q.get("sources") or []:
-                urls.setdefault(s.get("url", ""), set()).add(s.get("section", ""))
+                urls.setdefault(s.get("url", ""), {}).setdefault(s.get("section", ""), []).append(q.get("id", "?"))
         print(f"{f}: {len(data.get('questions', []))} questions, {len(errors)} errors, {len(warnings)} warnings")
         for e in errors:
             print(f"  ERROR {e}")

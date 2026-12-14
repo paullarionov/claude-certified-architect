@@ -1,7 +1,7 @@
 name: Wrong answer
 description: A practice question has a wrong answer, a wrong explanation or an outdated source.
 title: "Wrong answer: "
-labels: ["wrong-answer"]
+labels: ["bug"]
 body:
   - type: input
     id: question

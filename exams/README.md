@@ -20,6 +20,8 @@ All five are proctored, last 120 minutes, pass at a scaled 720 out of 1,000 and 
 
 No exam requires another. The Professional guides recommend the matching Foundations exam as preparation.
 
+Other names you may see: CCAR-F was formerly called CCA-F, CCA-P is community shorthand for CCAR-P, and some course vendors label CCAO-F as CCAS-F.
+
 Before you book, read [what a certificate gives you, and what it does not](career.md).
 
 The [study guide](../README.md#study-guide) at the root of this repository was written for CCAR-F and is available in 18 languages. The other exams have practice questions only so far.

@@ -957,7 +957,7 @@ Sources: [Tips for LLM-based grading](https://platform.claude.com/docs/en/test-a
 - ❌ **C.** Equal averages can conceal case-level disagreement.
 - ❌ **D.** Pass rate alone omits correctness.
 
-Sources: [Design the eval harness and graders](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) · [Tips for LLM-based grading](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests.md)
+Sources: [Design the eval harness and graders](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) · [Tips for LLM-based grading](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests.md)
 
 </details>
 

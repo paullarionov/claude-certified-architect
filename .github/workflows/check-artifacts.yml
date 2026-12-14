@@ -10,6 +10,7 @@ on:
       - 'exams/**'
       - 'utils/**'
       - 'README.md'
+      - 'CONTRIBUTING.md'
       - '.github/workflows/check-artifacts.yml'
   workflow_run:
     workflows:
@@ -30,6 +31,7 @@ jobs:
   sources:
     if: github.event_name != 'workflow_run'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
 
@@ -44,7 +46,7 @@ jobs:
         run: python3 utils/test_validate_questions.py
 
       - name: Question bank is valid
-        run: python3 utils/validate_questions.py ${{ github.event_name == 'schedule' && '--urls' || '' }}
+        run: python3 utils/validate_questions.py ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && '--urls' || '' }}
 
       - name: Practice pages match the question bank
         run: python3 utils/build_exam_pages.py --check
