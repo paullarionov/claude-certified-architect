@@ -2591,211 +2591,215 @@ Quando o Edit falha devido a correspondências de texto não únicas:
 
 ## Questão 30 (Cenário: Claude Code para CI/CD)
 
-**Situação:** Sua equipe deseja reduzir custos de API para análises automatizadas. Atualmente, chamadas síncronas ao Claude atendem dois fluxos de trabalho: (1) uma checagem pré-merge bloqueante que deve ser concluída antes que os desenvolvedores façam o merge, e (2) um relatório de débito técnico gerado da noite para o dia para revisão na manhã seguinte. Seu gerente propõe mover ambos para a Message Batches API para economizar 50%. Como você deve avaliar esta proposta?
+**Situação:** Sua equipe deseja reduzir custos de API para análises automatizadas. Atualmente, chamadas síncronas ao Claude atendem dois fluxos de trabalho: (1) uma checagem pré-merge bloqueante que deve ser concluída antes que os desenvolvedores possam fazer o merge, e (2) um relatório de débito técnico gerado durante a noite para revisão na manhã seguinte. Seu gerente propõe mover ambos para a Message Batches API para economizar 50%. Como você deve avaliar esta proposta?
 
 **Como você deve avaliar esta proposta?**
 
-- A) Mover o relatório de débito técnico para lote e manter a checagem pré-merge síncrona. **[CORRETA]**
-- B) Mover ambos para processamento em lote e fazer polling até a conclusão.
-- C) Manter chamadas síncronas para ambos para evitar problemas de ordenação nos resultados.
-- D) Mover ambos para lote com um fallback síncrono caso o lote demore muito.
+- A) Mover ambos para processamento em lote com fallback para chamadas síncronas caso os lotes demorem demais.
+- B) Mover ambos os fluxos de trabalho para processamento em lote com polling de status para verificar a conclusão.
+- C) Usar processamento em lote apenas para os relatórios de débito técnico; manter chamadas síncronas para as checagens pré-merge. **[CORRETA]**
+- D) Manter chamadas síncronas para ambos os fluxos de trabalho para evitar problemas com a ordenação dos resultados do lote.
 
-**Por que a A:** A API de Message Batches oferece 50% de economia mas pode levar até 24 horas sem SLA de latência garantido, tornando-a inadequada para checagens pré-merge em tempo real, mas perfeita para tarefas agendadas sem urgência imediata.
-
----
-
-## Questão 31 (Cenário: Extração de Dados Estruturados)
-
-**Situação:** Você está projetando um sistema de extração para faturas que contêm campos opcionais (ex: número da ordem de compra, identificador de isenção fiscal). Seu esquema JSON marca esses campos como obrigatórios (`required`). O que provavelmente acontecerá durante a extração?
-
-**O que provavelmente acontecerá?**
-
-- A) O modelo falhará ao gerar o JSON e retornará um erro sintático.
-- B) O modelo omitirá o objeto inteiro de fatura quando um campo opcional estiver ausente.
-- C) O modelo inventará ou alucinará valores para atender às restrições de campos obrigatórios. **[CORRETA]**
-- D) O modelo retornará automaticamente `null` para campos ausentes.
-
-**Por que a C:** Marcar campos como obrigatórios no esquema JSON força o modelo a fornecer um valor para cada campo exigido. Quando a informação está ausente no documento de origem, a restrição obriga o modelo a inventar ou alucinar valores para produzir um JSON válido que atenda ao esquema.
+**Por que a C:** O processamento da Message Batches API pode levar até 24 horas sem SLA de latência, o que é aceitável para relatórios noturnos de débito técnico, mas inaceitável para checagens pré-merge bloqueantes, nas quais os desenvolvedores ficam esperando. Isso associa cada fluxo de trabalho à API adequada com base nos requisitos de latência.
 
 ---
 
-## Questão 32 (Cenário: Extração de Dados Estruturados)
-
-**Situação:** Seu sistema extrai dados de relatórios financeiros onde os valores numéricos são apresentados em diferentes formatos (ex: "US$ 1,2 milhão", "1.200.000 USD", "R$ 1,2M"). Você precisa que a saída contenha valores numéricos padronizados e códigos de moeda ISO. Qual abordagem é mais confiável?
-
-**Qual abordagem é mais confiável?**
-
-- A) Incluir regras explícitas de normalização no prompt com exemplos few-shot demonstrando a conversão de vários formatos de entrada para valores numéricos padrão e códigos ISO. **[CORRETA]**
-- B) Usar um pós-processamento com expressões regulares (*regex*) para identificar e converter os valores numéricos após a extração.
-- C) Confiar que o esquema JSON sozinho converterá os formatos de entrada para números.
-- D) Solicitar ao modelo que retorne os valores exatamente como aparecem no documento e fazer a conversão em código posteriormente.
-
-**Por que a A:** O modelo possui excelente capacidade de compreensão contextual para interpretar linguagens naturais e formatos variados de valores numéricos. Fornecer regras explícitas de normalização e exemplos few-shot guia o modelo a realizar a padronização diretamente durante a extração de forma altamente confiável.
+## Cenário: Geração de Código com o Claude Code
 
 ---
 
-## Questão 33 (Cenário: Extração de Dados Estruturados)
+## Questão 31 (Cenário: Geração de Código com o Claude Code)
 
-**Situação:** Um sistema de extração de currículos precisa categorizar o nível de experiência dos candidatos em um dos quatro níveis: "Júnior", "Pleno", "Sênior" ou "Especialista". Alguns currículos contêm perfis atípicos ou informações insuficientes para determinar o nível com clareza. Qual design de esquema e prompt é mais adequado?
+**Situação:** Você pediu ao Claude Code para implementar uma função que transforma respostas de API em um formato interno normalizado. Após duas iterações, a estrutura da saída ainda não corresponde ao esperado — alguns campos estão aninhados de forma diferente e os timestamps estão formatados incorretamente. Você descreveu os requisitos em prosa, mas o Claude os interpreta de maneira diferente a cada vez.
 
-**Qual design é mais adequado?**
+**Qual abordagem é mais eficaz para a próxima iteração?**
 
-- A) Usar um enum com `["Júnior", "Pleno", "Sênior", "Especialista"]` e instruir o modelo a escolher o nível mais próximo mesmo que duvidoso.
-- B) Usar um enum incluindo `"Indeterminado"` mais um campo opcional `justificativa` para explicar a incerteza. **[CORRETA]**
-- C) Usar uma string livre para o nível de experiência em vez de um enum.
-- D) Marcar o campo de nível de experiência como opcional e omiti-lo quando for incerto.
+- A) Escrever um esquema JSON descrevendo a estrutura de saída esperada e validar a saída do Claude contra ele após cada iteração.
+- B) Fornecer 2–3 exemplos concretos de entrada e saída mostrando a transformação esperada para respostas de API representativas. **[CORRETA]**
+- C) Reescrever os requisitos com mais precisão técnica, especificando os mapeamentos exatos de campos, as regras de aninhamento e as strings de formato dos timestamps.
+- D) Pedir ao Claude que explique seu entendimento atual dos requisitos para identificar onde as interpretações divergem.
 
-**Por que a B:** Permitir uma opção explícita de incerteza (`"Indeterminado"`) juntamente com uma justificativa evita que o modelo force uma classificação incorreta ao se deparar com casos ambíguos, mantendo a integridade dos dados categorizados.
-
----
-
-## Questão 34 (Cenário: Extração de Dados Estruturados)
-
-**Situação:** Seu pipeline extrai itens de linha de faturas. Em 5% dos casos, a soma dos valores extraídos dos itens de linha não atinge o valor total declarado na fatura devido a taxas ou descontos não detectados. Como seu pipeline de validação deve tratar essa inconsistência?
-
-**Como tratar essa inconsistência?**
-
-- A) Falhar o pipeline e descartar a extração.
-- B) Ajustar automaticamente o total declarado para igualar a soma dos itens de linha.
-- C) Disparar um loop de retentativa com feedback incluindo os itens extraídos, a soma calculada, o total declarado e a instrução para re-verificar o documento em busca de taxas ou descontos omitidos. **[CORRETA]**
-- D) Aceitar a extração e marcar uma flag global de erro.
-
-**Por que a C:** Um loop de retentativa com feedback de erro específico orienta o modelo a re-examinar o documento com foco nos itens ou valores que podem ter sido ignorados, corrigindo a inconsistência sem alterar dados declarados de forma arbitrária.
+**Por que a B:** Exemplos concretos de entrada e saída eliminam a ambiguidade inerente às descrições em prosa, mostrando ao Claude os resultados exatos esperados da transformação. Isso ataca diretamente a causa raiz — a interpretação equivocada de requisitos textuais — ao fornecer padrões inequívocos para o aninhamento de campos e a formatação de timestamps.
 
 ---
 
-## Questão 35 (Cenário: Extração de Dados Estruturados)
+## Questão 32 (Cenário: Geração de Código com o Claude Code)
 
-**Situação:** Você processa 50.000 documentos usando a Message Batches API. Ao receber os resultados do lote, você nota que 350 documentos falharam devido a limites de tokens excedidos. Como você deve proceder para concluir o processamento desses documentos com falha?
+**Situação:** Você precisa adicionar o Slack como um novo canal de notificação. A base de código existente possui padrões claros e estabelecidos para os canais de e-mail, SMS e push. No entanto, a API do Slack oferece abordagens de integração fundamentalmente diferentes — incoming webhooks (simples, unidirecionais), bot tokens (suportam confirmação de entrega e controle programático) ou Slack Apps (eventos bidirecionais, exigem aprovação do workspace). Sua tarefa diz "adicionar suporte ao Slack" sem especificar o método de integração nem exigir recursos avançados como rastreamento de entrega.
 
-**Como você deve proceder?**
+**Como você deve abordar esta tarefa?**
 
-- A) Re-enviar todo o lote de 50.000 documentos novamente.
-- B) Identificar os 350 documentos pelo `custom_id`, aplicar uma estratégia de divisão (*chunking*) nos documentos longos e re-enviar apenas esses 350 em um novo lote. **[CORRETA]**
-- C) Processar os 350 documentos individualmente de forma síncrona sem alterar a estratégia de prompt.
-- D) Marcar os 350 documentos como irrecuperáveis e descartá-los.
+- A) Começar no modo de execução direta usando incoming webhooks para seguir o padrão existente de notificação unidirecional.
+- B) Mudar para o modo de planejamento para explorar as opções de integração e as implicações arquiteturais e, em seguida, apresentar uma recomendação antes da implementação. **[CORRETA]**
+- C) Começar no modo de execução direta criando a estrutura de uma classe de canal Slack com base nos padrões existentes, adiando a decisão sobre o método de integração.
+- D) Começar no modo de execução direta usando uma abordagem com bot token para garantir que a confirmação de entrega seja possível.
 
-**Por que a B:** O uso de `custom_id` permite isolar exatamente os itens que falharam. Modificar a estratégia para tratar documentos muito longos (como dividi-los em partes) e re-enviar apenas o subconjunto afetado otimiza tempo e custos.
-
----
-
-## Questão 36 (Cenário: Extração de Dados Estruturados)
-
-**Situação:** Uma empresa precisa extrair dados de formulários médicos digitalizados. A precisão geral do sistema é de 98%, mas para um tipo específico de formulário antigo a taxa de erro nos nomes dos medicamentos chega a 30%. Qual estratégia de supervisão/auditoria é mais eficaz para detectar e mitigar esse problema?
-
-**Qual estratégia é mais eficaz?**
-
-- A) Realizar amostragem aleatória simples de 1% de todos os formulários processados.
-- B) Implementar amostragem aleatória estratificada analisando a precisão dividida por tipo de formulário e por campo específico. **[CORRETA]**
-- C) Aumentar o limite de confiança necessário para automação de 90% para 99% em todos os campos.
-- D) Exigir revisão humana para 100% dos formulários médicos.
-
-**Por que a B:** A amostragem estratificada permite segmentar as métricas de qualidade por tipo de documento e campo individual, revelando bolsas de alta taxa de erro que seriam mascaradas por métricas de precisão agregadas globais.
+**Por que a B:** A integração com o Slack possui várias abordagens válidas com implicações arquiteturais significativamente diferentes, e os requisitos são ambíguos. O modo de planejamento permite avaliar os trade-offs entre webhooks, bot tokens e Slack Apps e alinhar uma abordagem antes da implementação.
 
 ---
 
-## Questão 37 (Cenário: Padrões de Arquitetura de IA Conversacional)
+## Questão 33 (Cenário: Geração de Código com o Claude Code)
 
-**Situação:** Um assistente conversacional de suporte financeiro atende a uma conversa longa que atingiu 60 turnos e 80.000 tokens. O usuário mencionou sua renda e metas no 3º turno. No 60º turno, ao pedir uma recomendação de plano de aposentadoria, o assistente ignora as metas mencionadas no início. O histórico é enviado completo a cada turno. Qual é o fenômeno causador deste problema?
+**Situação:** Seu arquivo CLAUDE.md cresceu para mais de 400 linhas contendo padrões de codificação, convenções de testes, um checklist detalhado de revisão de PR, instruções de deploy e procedimentos de migração de banco de dados. Você quer que o Claude sempre siga os padrões de codificação e as convenções de testes, mas aplique as orientações de revisão de PR, deploy e migração apenas ao executar essas tarefas.
 
-**Qual é a causa?**
+**Qual abordagem de reestruturação é mais eficaz?**
 
-- A) O modelo atingiu o limite rígido da API e truncou as mensagens iniciais.
-- B) O efeito "Lost in the Middle" (Perdido no Meio), onde informações no meio de um histórico muito longo perdem a atenção do modelo em relação ao início e ao fim. **[CORRETA]**
-- C) Falta de um parâmetro de temperatura adequado para conversas longas.
-- D) O assistente limpou a memória automaticamente ao ultrapassar 50 turnos.
+- A) Mover todas as orientações para arquivos de Skills separados, organizados por tipo de fluxo de trabalho, deixando apenas uma breve descrição do projeto no CLAUDE.md.
+- B) Manter tudo no CLAUDE.md, mas usar a sintaxe `@import` para organizar o conteúdo em arquivos mantidos separadamente por categoria.
+- C) Dividir o CLAUDE.md em arquivos dentro de `.claude/rules/` com padrões glob vinculados a caminhos, para que cada regra seja carregada apenas para os tipos de arquivo relevantes.
+- D) Manter os padrões universais no CLAUDE.md e criar Skills para as orientações específicas de fluxos de trabalho (revisão de PR, deploy, migrações) com palavras-chave de acionamento. **[CORRETA]**
 
-**Por que a B:** Em janelas de contexto muito grandes, a atenção do modelo tende a se concentrar no início (system prompt e primeiras mensagens) e no final (mensagens mais recentes), reduzindo a capacidade de resgatar detalhes específicos localizados no meio da sequência de contexto.
-
----
-
-## Questão 38 (Cenário: Padrões de Arquitetura de IA Conversacional)
-
-**Situação:** Para mitigar o crescimento descontrolado do histórico em um chat de suporte, sua equipe decide aplicar uma sumarização progressiva das mensagens antigas. Qual é o principal risco dessa abordagem para dados transacionais e de identificação?
-
-**Qual é o principal risco?**
-
-- A) O tempo de resposta da API aumentará proporcionalmente ao tamanho do resumo.
-- B) Dados precisos como números de documentos, códigos de erro, datas e valores podem ser generalizados ou perder precisão durante a sumarização. **[CORRETA]**
-- C) O modelo se recusará a responder mensagens que tenham resumos no histórico.
-- D) A sumarização altera o papel (*role*) das mensagens de `user` para `system`.
-
-**Por que a B:** A sumarização abstrativa frequentemente substitui valores exatos e datas específicas por descrições aproximadas ou resumidas (ex: "o cliente mencionou um valor alto"), perdendo detalhes cruciais necessários para chamadas de ferramentas de precisão.
+**Por que a D:** O conteúdo do CLAUDE.md é carregado em todas as sessões, garantindo que os padrões de codificação e as convenções de testes sempre se apliquem, enquanto as Skills são invocadas sob demanda quando o Claude detecta palavras-chave de acionamento — ideal para orientações específicas de fluxos de trabalho como revisão de PR, deploy e migrações.
 
 ---
 
-## Questão 39 (Cenário: Padrões de Arquitetura de IA Conversacional)
+## Questão 34 (Cenário: Geração de Código com o Claude Code)
 
-**Situação:** Como arquiteto, você deseja implementar a melhor estratégia para manter informações transacionais críticas (como ID do cliente, número do pedido e status da conta) sempre disponíveis e precisas em uma conversa longa de suporte, sem depender da sumarização do histórico. Qual estrutura você deve adotar?
+**Situação:** Você recebeu a tarefa de reestruturar a aplicação monolítica da sua equipe em microsserviços. Isso envolve alterações em dezenas de arquivos e exige decisões sobre as fronteiras dos serviços e as dependências entre módulos.
 
-**Qual estrutura você deve adotar?**
+**Qual abordagem você deve escolher?**
 
-- A) Gravar as informações em um banco vetorial e fazer busca semântica a cada turno.
-- B) Manter um bloco estruturado de "Fatos do Caso" (*Case Facts*) atualizado, que é anexado a todo prompt fora do histórico sumarizado. **[CORRETA]**
-- C) Repetir as informações cruciais no final de cada mensagem enviada pelo usuário.
-- D) Confiar que o system prompt sozinho manterá a memória de todas as variáveis.
+- A) Mudar para o modo de planejamento para explorar a base de código, entender as dependências e projetar a abordagem de implementação antes de fazer alterações. **[CORRETA]**
+- B) Começar no modo de execução direta e mudar para o planejamento apenas após encontrar uma complexidade inesperada durante a implementação.
+- C) Começar no modo de execução direta e fazer alterações incrementais, deixando que a implementação revele as fronteiras naturais dos serviços.
+- D) Usar a execução direta com instruções detalhadas antecipadas que especifiquem a estrutura de cada serviço.
 
-**Por que a B:** Extrair e manter um bloco explícito de "Fatos do Caso" garante que dados exatos permaneçam intactos e visíveis a cada requisição, imunes à perda de precisão que ocorre na sumarização do histórico de conversa.
+**Por que a A:** O modo de planejamento é a estratégia correta para reestruturações arquiteturais complexas como a divisão de um monolito: ele permite uma exploração segura e decisões informadas sobre as fronteiras antes de se comprometer com alterações potencialmente caras em muitos arquivos.
 
 ---
 
-## Questão 40 (Cenário: Padrões de Arquitetura de IA Conversacional)
+## Questão 35 (Cenário: Geração de Código com o Claude Code)
 
-**Situação:** Durante uma interação de atendimento, o usuário diz: "Quero alterar o endereço de entrega do meu pedido #9988". Em seguida, o agente chama `update_shipping_address` diretamente. No entanto, o sistema da empresa exige confirmação explícita do usuário com a exibição do novo endereço formatado antes de efetivar qualquer alteração de cadastro. Como estruturar essa interação com segurança?
+**Situação:** Sua equipe criou uma skill `/analyze-codebase` que realiza uma análise profunda do código — varredura de dependências, contagens de cobertura de testes e métricas de qualidade de código. Após executar o comando, os membros da equipe relatam que o Claude fica menos responsivo na sessão e perde o contexto da tarefa original.
 
-**Como estruturar com segurança?**
+**Como corrigir isso da forma mais eficaz mantendo todas as capacidades de análise?**
 
-- A) Confiar na instrução do prompt para que o agente peça confirmação verbal antes de chamar a ferramenta.
-- B) Dividir o processo em duas ferramentas: `preview_address_change` (que retorna o endereço formatado e um token de confirmação) e `confirm_address_change` (que exige o token para efetivar a alteração no banco). **[CORRETA]**
-- C) Executar a alteração e enviar uma mensagem dizendo "Endereço alterado, me avise se quiser desfazer".
-- D) Usar uma ferramenta única com um parâmetro `force: true`.
+- A) Adicionar `context: fork` no frontmatter da skill para executar a análise em um contexto de subagente isolado. **[CORRETA]**
+- B) Adicionar `model: haiku` no frontmatter para usar um modelo mais rápido e barato na análise.
+- C) Dividir a skill em três skills menores, cada uma produzindo menos saída.
+- D) Adicionar instruções à skill para comprimir todos os resultados em um resumo curto antes de exibi-los.
 
-**Por que a B:** Garantir a exigência no nível da arquitetura de ferramentas (exigindo um token que só a ferramenta de prévia gera) impede que o modelo execute a alteração final diretamente sem passar pela etapa de exibição e confirmação prévias.
+**Por que a A:** `context: fork` executa a análise em um contexto de subagente isolado, de modo que a saída volumosa não polui a janela de contexto da sessão principal e o Claude não perde o fio da tarefa original. Isso preserva toda a capacidade de análise enquanto mantém a sessão principal responsiva.
+
+---
+
+## Questão 36 (Cenário: Geração de Código com o Claude Code)
+
+**Situação:** Sua equipe usa uma skill `/commit` em `.claude/skills/commit/SKILL.md`. Um desenvolvedor quer personalizá-la para seu fluxo de trabalho pessoal (formato diferente de mensagem de commit, verificações extras) sem afetar os colegas de equipe.
+
+**O que você recomenda?**
+
+- A) Criar uma versão pessoal em `~/.claude/skills/` com um nome diferente, por exemplo, `/my-commit`.
+- B) Adicionar lógica condicional baseada no nome de usuário no frontmatter da skill do projeto.
+- C) Criar uma versão pessoal em `~/.claude/skills/commit/SKILL.md` com o mesmo nome. **[CORRETA]**
+- D) Definir `override: true` no frontmatter da skill pessoal para priorizá-la sobre a versão do projeto.
+
+**Por que a C:** A resolução de skills é posicional: a corporativa (enterprise) sobrepõe a pessoal, e a pessoal sobrepõe a do projeto. Uma skill pessoal em `~/.claude/skills/commit/SKILL.md` portanto sombreia a `.claude/skills/commit/SKILL.md` da equipe apenas para aquele desenvolvedor — nada no repositório muda, então os colegas continuam executando a versão do projeto e `/commit` se comporta da mesma forma para todos os demais. A funciona mecanicamente, mas é a recomendação mais fraca: o `/commit` do projeto permanece ativo ao lado de `/my-commit`, e duas skills com campos `description` quase idênticos tornam imprevisível a seleção automática de skills pelo Claude, além de quebrar a memória muscular e a documentação da equipe que dizem para executar `/commit`. B falha porque o frontmatter de skills não possui nenhum recurso condicional ou de nome de usuário, e exigiria editar o arquivo compartilhado do projeto, o que o cenário descarta. D falha porque não existe o campo `override` — a precedência vem da localização, não de uma declaração.
+
+---
+
+## Questão 37 (Cenário: Geração de Código com o Claude Code)
+
+**Situação:** Sua equipe usa o Claude Code há meses. Recentemente, três desenvolvedores relatam que o Claude segue a orientação "sempre inclua tratamento de erros abrangente", mas um quarto desenvolvedor que acabou de entrar diz que o Claude não a segue. Os quatro trabalham no mesmo repositório e têm o código atualizado.
+
+**Qual é a causa mais provável e a correção?**
+
+- A) A orientação está nos arquivos `~/.claude/CLAUDE.md` de nível de usuário dos desenvolvedores originais, e não no `.claude/CLAUDE.md` do projeto. Mova a instrução para o arquivo de nível de projeto para que todos os membros da equipe a recebam. **[CORRETA]**
+- B) O `~/.claude/CLAUDE.md` do novo desenvolvedor contém instruções conflitantes que sobrepõem as configurações do projeto; ele deve excluir a seção conflitante.
+- C) O Claude Code aprende preferências por usuário ao longo do tempo; o novo desenvolvedor precisa repetir o requisito até que o Claude o "memorize".
+- D) O Claude Code armazena o CLAUDE.md em cache após a primeira leitura; os desenvolvedores originais usam versões em cache. Todos devem limpar o cache do Claude Code.
+
+**Por que a A:** Se a orientação foi adicionada apenas às configurações de nível de usuário dos desenvolvedores originais e não ao `.claude/CLAUDE.md` de nível de projeto, os novos membros da equipe não a receberão. Movê-la para a configuração de nível de projeto garante que todos os membros atuais e futuros da equipe recebam a orientação automaticamente.
+
+---
+
+## Questão 38 (Cenário: Geração de Código com o Claude Code)
+
+**Situação:** Você descobre que incluir 2–3 exemplos completos de implementação de endpoints como contexto melhora significativamente a consistência ao gerar novos endpoints de API. No entanto, esse contexto é útil apenas ao criar novos endpoints — não ao depurar, revisar código ou realizar outros trabalhos no diretório da API.
+
+**Qual abordagem de configuração é mais eficaz?**
+
+- A) Adicionar os exemplos de endpoints e a documentação dos padrões ao CLAUDE.md do projeto para que estejam sempre disponíveis.
+- B) Referenciar manualmente os exemplos de endpoints em cada solicitação de geração, copiando o código para o prompt.
+- C) Configurar regras específicas de caminho em `.claude/rules/api/` que incluam os exemplos de endpoints e sejam ativadas ao trabalhar no diretório da API.
+- D) Criar uma skill que referencie os exemplos de endpoints e contenha instruções para seguir os padrões, invocada sob demanda via slash command. **[CORRETA]**
+
+**Por que a D:** Uma skill invocada sob demanda carrega o contexto dos exemplos apenas ao gerar novos endpoints, e não durante tarefas não relacionadas como depuração ou revisão. Isso mantém o contexto principal limpo, preservando a geração de alta qualidade quando necessária.
+
+---
+
+## Questão 39 (Cenário: Geração de Código com o Claude Code)
+
+**Situação:** Sua equipe criou uma skill `/migration` que gera arquivos de migração de banco de dados. Ela recebe o nome da migração via `$ARGUMENTS`. Em produção, você observa três problemas: (1) os desenvolvedores frequentemente executam a skill sem argumentos, gerando arquivos mal nomeados, (2) a skill às vezes usa detalhes do esquema do banco de dados de conversas anteriores não relacionadas, e (3) um desenvolvedor executou acidentalmente uma limpeza de testes destrutiva quando a skill tinha amplo acesso a ferramentas.
+
+**Qual abordagem de configuração corrige os três problemas?**
+
+- A) Usar os parâmetros posicionais `$1` e `$2` em vez de `$ARGUMENTS` para exigir entradas específicas, incluir referências explícitas a arquivos de esquema via sintaxe `@` para controle de contexto e adicionar uma descrição no frontmatter alertando sobre operações destrutivas.
+- B) Adicionar `argument-hint` no frontmatter para solicitar os parâmetros obrigatórios, usar `context: fork` para isolar a execução e restringir `allowed-tools` a operações de escrita de arquivos. **[CORRETA]**
+- C) Dividir nas skills `/migration-create` e `/migration-apply`, adicionar instruções de validação para solicitar o nome da migração se estiver ausente e usar escopos diferentes de `allowed-tools` para cada uma.
+- D) Adicionar instruções de validação no SKILL.md da skill para garantir que `$ARGUMENTS` seja um nome válido, adicionar prompts para ignorar o contexto de conversas anteriores e listar as operações proibidas a serem evitadas.
+
+**Por que a B:** Isso usa três recursos de configuração distintos para resolver cada problema: `argument-hint` melhora a entrada de argumentos e reduz a falta de argumentos, `context: fork` impede o vazamento de contexto de conversas anteriores, e `allowed-tools` restringe a skill a operações seguras de escrita de arquivos, impedindo ações destrutivas.
+
+---
+
+## Questão 40 (Cenário: Geração de Código com o Claude Code)
+
+**Situação:** Sua base de código contém áreas com convenções de codificação diferentes: componentes React usam estilo funcional com hooks, handlers de API usam async/await com um tratamento de erros específico, e modelos de banco de dados seguem o padrão repository. Os arquivos de teste estão distribuídos pela base de código ao lado do código testado (por exemplo, `Button.test.tsx` ao lado de `Button.tsx`), e você quer que todos os testes sigam as mesmas convenções independentemente da localização.
+
+**Qual é a forma com maior suporte para garantir que o Claude aplique automaticamente as convenções corretas ao gerar código?**
+
+- A) Colocar todas as convenções no CLAUDE.md raiz sob títulos para cada área e confiar que o Claude inferirá qual seção se aplica.
+- B) Criar skills em `.claude/skills/` para cada tipo de código, incorporando as convenções em cada SKILL.md.
+- C) Colocar um arquivo CLAUDE.md separado em cada subdiretório contendo as convenções daquela área.
+- D) Criar arquivos de regras em `.claude/rules/` com frontmatter YAML especificando padrões glob para aplicar as convenções condicionalmente com base nos caminhos dos arquivos. **[CORRETA]**
+
+**Por que a D:** Arquivos em `.claude/rules/` com frontmatter YAML e padrões glob (por exemplo, `**/*.test.tsx`, `src/api/**/*.ts`) permitem a aplicação determinística de convenções baseada em caminhos, independentemente da estrutura de diretórios. Esta é a abordagem com maior suporte para padrões transversais como arquivos de teste distribuídos.
 
 ---
 
 ## Questão 41 (Cenário: Geração de Código com o Claude Code)
 
-**Situação:** Você precisa configurar o Claude Code em um projeto monorepo para que as regras de linting e estilo do React sejam aplicadas apenas quando arquivos sob a pasta `packages/ui/` forem modificados. O que você deve fazer?
+**Situação:** Você quer criar um slash command personalizado `/review` que execute o checklist padrão de revisão de código da sua equipe. Ele deve estar disponível para todos os desenvolvedores quando clonarem ou atualizarem o repositório.
 
-**O que você deve fazer?**
+**Onde você deve criar o arquivo do comando?**
 
-- A) Criar um arquivo `~/.claude/CLAUDE.md` com as regras do React.
-- B) Criar um arquivo `.claude/rules/react-ui.md` com o frontmatter YAML contendo `paths: ["packages/ui/**/*"]`. **[CORRETA]**
-- C) Incluir as regras no `package.json` da raiz.
-- D) Adicionar as regras diretamente na descrição da ferramenta Edit.
+- A) Em `~/.claude/commands/` no diretório home de cada desenvolvedor.
+- B) No repositório do projeto, em `.claude/commands/`. **[CORRETA]**
+- C) Em `.claude/config.json` como um array de comandos.
+- D) No CLAUDE.md raiz do projeto.
 
-**Por que a B:** O uso de arquivos em `.claude/rules/` com a propriedade `paths` no frontmatter YAML permite o carregamento condicional e direcionado de convenções com base em padrões de caminho, economizando contexto.
+**Por que a B:** Colocar slash commands personalizados em `.claude/commands/` dentro do repositório do projeto garante que eles fiquem sob controle de versão e disponíveis automaticamente para todos os desenvolvedores que clonarem ou atualizarem o repositório. Este é o local previsto para comandos personalizados de nível de projeto no Claude Code.
 
 ---
 
 ## Questão 42 (Cenário: Geração de Código com o Claude Code)
 
-**Situação:** Um desenvolvedor deseja criar um comando personalizado `/benchmark` no Claude Code para uso estritamente pessoal, sem compartilhar com o restante da equipe no repositório Git. Onde esse arquivo de comando deve ser salvo?
+**Situação:** O CLAUDE.md da sua equipe cresceu para mais de 500 linhas, misturando convenções de TypeScript, orientações de testes, padrões de API e procedimentos de deploy. Os desenvolvedores têm dificuldade para localizar e atualizar as seções certas.
 
-**Onde o arquivo deve ser salvo?**
+**Qual abordagem o Claude Code suporta para organizar instruções de nível de projeto em módulos temáticos focados?**
 
-- A) Em `.claude/commands/benchmark.md` no repositório do projeto.
-- B) Em `~/.claude/commands/benchmark.md` ou `~/.claude/skills/benchmark/SKILL.md` no diretório home do usuário. **[CORRETA]**
-- C) No arquivo `CLAUDE.md` na raiz do projeto.
-- D) Em `/tmp/benchmark.md`.
+- A) Definir um `.claude/config.yaml` que mapeie padrões de arquivos para seções específicas dentro do CLAUDE.md.
+- B) Criar arquivos Markdown separados em `.claude/rules/`, cada um cobrindo um tema (por exemplo, `testing.md`, `api-conventions.md`). **[CORRETA]**
+- C) Dividir as instruções em arquivos README.md nos subdiretórios relevantes, que o Claude carrega automaticamente como instruções.
+- D) Criar vários arquivos chamados CLAUDE.md em diferentes níveis da árvore de diretórios, cada um sobrepondo as instruções do nível superior.
 
-**Por que a B:** Arquivos salvos no diretório home do usuário (`~/.claude/`) são pessoais e não entram no controle de versão do projeto, mantendo os comandos individuais isolados.
+**Por que a B:** O Claude Code suporta um diretório `.claude/rules/` no qual você pode criar arquivos Markdown separados para orientações temáticas (por exemplo, `testing.md`, `api-conventions.md`), permitindo que as equipes organizem grandes conjuntos de instruções em módulos focados e fáceis de manter.
 
 ---
 
 ## Questão 43 (Cenário: Geração de Código com o Claude Code)
 
-**Situação:** Ao utilizar o Claude Code em uma sessão longa de refatoração, o modelo começa a apresentar respostas mais lentas e omite convenções definidas no início da sessão. Qual comando nativo da CLI pode ser executado para condensar o histórico e liberar a janela de contexto?
+**Situação:** Você cria uma skill personalizada `/explore-alternatives` que sua equipe usa para fazer brainstorming e avaliar abordagens de implementação antes de escolher uma. Os desenvolvedores relatam que, após executar a skill, as respostas seguintes do Claude são influenciadas pela discussão de alternativas — às vezes referenciando abordagens rejeitadas ou retendo um contexto de exploração que interfere na implementação propriamente dita.
 
-**Qual comando nativo usar?**
+**Como configurar esta skill da forma mais eficaz?**
 
-- A) `/reset`
-- B) `/compact` **[CORRETA]**
-- C) `/clear`
-- D) `/clean-context`
+- A) Usar o prefixo `!` na skill para executar a lógica de exploração como um subprocesso bash.
+- B) Adicionar `context: fork` no frontmatter da skill. **[CORRETA]**
+- C) Dividir em duas skills — `/explore-start` e `/explore-end` — para marcar os limites de quando o contexto de exploração deve ser descartado.
+- D) Criar a skill em `~/.claude/skills/` em vez de `.claude/skills/`.
 
-**Por que a B:** O comando `/compact` sumariza o histórico de conversa acumulado até o momento, reduzindo o uso da janela de contexto e restaurando o desempenho e a atenção do modelo.
+**Por que a B:** `context: fork` executa a skill em um contexto de subagente isolado, de modo que as discussões de exploração não poluem o histórico da conversa principal. Isso impede que abordagens rejeitadas e o contexto de brainstorming influenciem o trabalho de implementação seguinte.
 
 ---
 
