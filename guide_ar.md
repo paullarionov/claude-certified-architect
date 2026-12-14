@@ -2141,6 +2141,8 @@ Good: "Source A (2023) says 10%, source B (2024) says 15%. Likely +5% growth ove
 # اختبار تدريبي
 
 > ملاحظة: هذه الأسئلة مصممة لتدريبك على نمط التفكير المطلوب في الاختبار. ركز على سبب صحة الإجابة، لا على حفظ الحروف.
+> 
+> يمكنك أيضًا التدرب على هذه الأسئلة في صفحة HTML تحاكي الاختبار: [Practical Test (EN)](https://paullarionov.github.io/claude-certified-architect/practical_test_en.html)
 
 ---
 
