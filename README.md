@@ -1,6 +1,6 @@
 # Claude Certified Architect — Foundations
 
-This repository contains study materials for the **Claude Certified Architect — Foundations** certification, plus original practice questions for all five Claude certification exams.
+This repository contains study materials for the **Claude Certified Architect — Foundations** certification, plus practice questions for all five Claude certification exams.
 
 Maintained by **Paul Larionov**, Lead Engineer working on applied AI and agentic engineering with Claude Code and MCP. Questions, ideas or feedback: [connect on LinkedIn](https://www.linkedin.com/in/paullarionov/).
 
@@ -116,7 +116,7 @@ Not sure which one fits? See [which exam to take](exams/README.md#which-exam-to-
 
 ## How to Read the Practical Test Questions
 
-The practical test questions come from the real exam materials and are kept as they are. Some of them are deliberately compact: the correct answer often depends on one deciding phrase in the stem, while the stem leaves out details an engineer would normally ask about (traffic share, cost, whether the tools can be changed). Wording like this can be debated, and that is fine.
+Some of the practical test questions are deliberately compact: the correct answer often depends on one deciding phrase in the stem, while the stem leaves out details an engineer would normally ask about (traffic share, cost, whether the tools can be changed). Wording like this can be debated, and that is fine.
 
 A few habits that help:
 

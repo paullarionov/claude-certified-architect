@@ -2144,7 +2144,7 @@ Good: "Source A (2023) says 10%, source B (2024) says 15%. Likely +5% growth ove
 
 > 4 scenarios में 60 प्रश्न। Format और कठिनाई स्तर असली exam जैसा है।
 > 
-> आप इन प्रश्नों का अभ्यास exam जैसी HTML file में भी कर सकते हैं: [Practical Test (EN)](practical_test_en.html)
+> आप इन प्रश्नों का अभ्यास exam जैसी HTML file में भी कर सकते हैं: [Practical Test (EN)](https://github.com/paullarionov/claude-certified-architect/blob/main/practical_test_en.html)
 
 ## Scenario: Multi-agent Research System
 

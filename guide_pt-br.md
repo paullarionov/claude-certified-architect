@@ -2144,7 +2144,7 @@ Quando o Edit falha devido a correspondências de texto não únicas:
 
 > 60 questões cobrindo os cenários do exame. O formato e a dificuldade correspondem ao exame real.
 > 
-> Alternativamente, você pode praticar estas questões em uma interface HTML interativa: [Teste Prático (PT-BR)](practical_test_pt-br.html)
+> Alternativamente, você pode praticar estas questões em uma interface HTML interativa: [Teste Prático (PT-BR)](https://github.com/paullarionov/claude-certified-architect/blob/main/practical_test_pt-br.html)
 
 ## Cenário: Sistema de Pesquisa Multi-Agente
 

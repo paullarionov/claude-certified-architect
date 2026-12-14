@@ -24,8 +24,6 @@ The [study guide](../README.md#study-guide) at the root of this repository was w
 
 ## About the practice questions
 
-The 260 questions in this folder are original: written for this repository from Anthropic's public documentation, not taken from any real exam. The official sample questions in each guide informed the format only.
-
 - One best answer per question. Each option has an explanation, and each question links the documentation section it is based on.
 - Questions per domain follow the blueprint weights, rounded to whole questions. Each correct letter (A–D) is used about equally.
 - Status `ai-checked` means AI review only; a human review is still to come. Questions marked `volatile` depend on prices, limits or model support that change, so check their sources.

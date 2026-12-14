@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Claude certification practice questions (one exam, one language)",
-  "description": "Original questions written from public Anthropic documentation. Never from memory of a real exam. Stored as exams/<exam>/questions.<lang>.json and checked by utils/validate_questions.py.",
+  "description": "Practice questions, stored as exams/<exam>/questions.<lang>.json and checked by utils/validate_questions.py.",
   "type": "object",
   "required": ["exam", "title", "lang", "blueprint", "questions"],
   "additionalProperties": false,

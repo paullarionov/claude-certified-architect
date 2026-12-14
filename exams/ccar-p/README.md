@@ -128,7 +128,6 @@ The guide lists named skills per domain; they are numbered here in their publish
 
 ## About these questions
 
-- Written for this repository from Anthropic's public documentation. They are not real exam questions.
 - Each has one best answer, even where the real exam uses multiple-response items.
 - Every option has an explanation, and every question links the documentation section it is based on.
 - Status `ai-checked`: reviewed by AI, not yet by a human. 7 questions are marked volatile because they depend on prices, limits or model support that change.

@@ -2144,7 +2144,7 @@ Edit이 고유하지 않은 텍스트 일치 때문에 실패할 때:
 
 > 4개 시나리오에 걸친 60개 문제입니다. 형식과 난이도는 실제 시험과 일치합니다.
 > 
-> 또는 시험과 유사한 HTML 파일에서 이 문제들을 연습할 수 있습니다: [Practical Test (KO)](practical_test_ko.html)
+> 또는 시험과 유사한 HTML 파일에서 이 문제들을 연습할 수 있습니다: [Practical Test (KO)](https://github.com/paullarionov/claude-certified-architect/blob/main/practical_test_ko.html)
 
 ## 시나리오: Multi-Agent Research System
 

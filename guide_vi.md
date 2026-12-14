@@ -2142,7 +2142,7 @@ Khi Edit thất bại do khớp văn bản không duy nhất:
 
 > 60 câu hỏi trải dài trên 4 kịch bản. Định dạng và độ khó khớp với bài thi thật.
 > 
-> Ngoài ra, bạn có thể luyện tập các câu hỏi này trong một file HTML giống như bài thi: [Practical Test (EN)](practical_test_en.html)
+> Ngoài ra, bạn có thể luyện tập các câu hỏi này trong một file HTML giống như bài thi: [Practical Test (EN)](https://github.com/paullarionov/claude-certified-architect/blob/main/practical_test_en.html)
 
 ## Kịch bản: Hệ thống Nghiên cứu Đa tác nhân
 

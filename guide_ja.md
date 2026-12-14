@@ -2145,7 +2145,7 @@ def trim_order_fields(result):
 
 > 4つのシナリオにわたる60問。形式と難易度は実際の試験と一致しています。
 >
-> または、これらの問題をインタラクティブなHTML形式で練習できます: [練習テスト (JA)](practical_test_ja.html)
+> または、これらの問題をインタラクティブなHTML形式で練習できます: [練習テスト (JA)](https://github.com/paullarionov/claude-certified-architect/blob/main/practical_test_ja.html)
 
 ## シナリオ：マルチエージェント調査システム
 

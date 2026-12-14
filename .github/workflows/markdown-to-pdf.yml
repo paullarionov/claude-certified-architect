@@ -43,7 +43,10 @@ jobs:
           shopt -s nullglob nocaseglob
           for file in guide_*.md; do
             echo "Processing $file"
+            # Without a title Chrome names the PDF after md-to-pdf's local server URL.
+            title="$(grep -m1 '^# ' "$file" | sed 's/^# //')"
             md-to-pdf "$file" \
+              --document-title "$title" \
               --basedir "$(pwd)" \
               --stylesheet "$(pwd)/.github/workflows/pdf-style.css" \
               --launch-options '{"args":["--no-sandbox","--disable-setuid-sandbox"]}'

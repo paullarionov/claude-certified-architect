@@ -2142,7 +2142,7 @@ Main agent: keeps one line in context instead of 15 files
 
 > 涵蓋 4 個情境、共 60 道考題。格式與難度皆比照正式考試。
 > 
-> 此外,你也可以在類似考試的 HTML 檔案中練習這些考題:[Practical Test (EN)](practical_test_en.html)
+> 此外,你也可以在類似考試的 HTML 檔案中練習這些考題:[Practical Test (EN)](https://github.com/paullarionov/claude-certified-architect/blob/main/practical_test_en.html)
 
 ## 情境:多代理研究系統
 
