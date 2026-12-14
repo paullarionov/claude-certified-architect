@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" role="img" aria-labelledby="t d">
+  <title id="t">Claude Certification Prep</title>
+  <desc id="d">Free study guide, practice questions and timed exams for all five Claude certification exams.</desc>
+  <style>
+    .bg { fill: #faf9f5; } .ink { fill: #1f1e1d; } .soft { fill: #5e5d59; } .line { stroke: #e8e6dc; }
+    .card { fill: #ffffff; stroke: #e8e6dc; } .accent { fill: #d97757; } .accent-s { stroke: #d97757; }
+    .chip { fill: #f0eee6; } .code { fill: #b0553a; }
+    text { font-family: ui-sans-serif, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #1f1e1d; } .ink { fill: #faf9f5; } .soft { fill: #b7b5a9; } .line { stroke: #3a3936; }
+      .card { fill: #2a2927; stroke: #3a3936; } .chip { fill: #34332f; } .code { fill: #e8957a; }
+    }
+  </style>
+  <rect class="bg" width="1200" height="340" rx="20"/>
+
+  <!-- certificate seal: neutral mark, not Anthropic's logo -->
+  <g transform="translate(90 92)">
+    <circle r="30" class="accent"/>
+    <path d="M-12 1l8 8 16-17" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <text x="60" y="176" class="ink" font-size="50" font-weight="700" letter-spacing="-1">Claude Certification Prep</text>
+  <text x="62" y="218" class="soft" font-size="21">Study guide · practice questions · timed exams</text>
+  <text x="62" y="248" class="soft" font-size="21">for all five Claude certification exams</text>
+
+  <g font-size="16" font-weight="600">
+    <rect class="chip" x="60" y="276" width="112" height="34" rx="17"/><text class="ink" x="116" y="298" text-anchor="middle">5 exams</text>
+    <rect class="chip" x="182" y="276" width="146" height="34" rx="17"/><text class="ink" x="255" y="298" text-anchor="middle">260 questions</text>
+    <rect class="chip" x="338" y="276" width="138" height="34" rx="17"/><text class="ink" x="407" y="298" text-anchor="middle">18 languages</text>
+    <rect class="chip" x="486" y="276" width="86" height="34" rx="17"/><text class="ink" x="529" y="298" text-anchor="middle">free</text>
+  </g>
+
+  <!-- stacked question cards -->
+  <g transform="translate(760 40) rotate(4)">
+    <rect class="card" width="360" height="236" rx="16" stroke-width="2"/>
+  </g>
+  <g transform="translate(740 52)">
+    <rect class="card" width="380" height="250" rx="16" stroke-width="2"/>
+    <text x="24" y="40" class="code mono" font-size="15" font-weight="700">CCAR-F</text>
+    <text x="92" y="40" class="soft" font-size="15">Question 12 of 60</text>
+    <rect x="24" y="58" width="300" height="9" rx="4.5" class="chip"/>
+    <rect x="24" y="76" width="240" height="9" rx="4.5" class="chip"/>
+    <g font-size="15">
+      <rect x="24" y="102" width="332" height="38" rx="9" class="card" stroke-width="1.5"/>
+      <text x="40" y="127" class="ink" font-weight="700">A</text><rect x="64" y="117" width="180" height="8" rx="4" class="chip"/>
+      <rect x="24" y="148" width="332" height="38" rx="9" fill="none" class="accent-s" stroke-width="2"/>
+      <text x="40" y="173" class="code" font-weight="700">B</text><rect x="64" y="163" width="210" height="8" rx="4" class="chip"/>
+      <circle cx="334" cy="167" r="11" class="accent"/>
+      <path d="M328.5 167.5l4 4 7-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="24" y="194" width="332" height="38" rx="9" class="card" stroke-width="1.5"/>
+      <text x="40" y="219" class="ink" font-weight="700">C</text><rect x="64" y="209" width="150" height="8" rx="4" class="chip"/>
+    </g>
+  </g>
+</svg>

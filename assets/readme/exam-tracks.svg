@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" width="1000" height="400" role="img" aria-labelledby="t d">
+  <title id="t">Claude certification tracks</title>
+  <desc id="d">Three tracks. Associate: CCAO-F. Developer: CCDV-F, then CCDV-P. Architect: CCAR-F, then CCAR-P. Foundations exams cost 99 or 125 dollars, Professional exams 175 dollars.</desc>
+  <style>
+    .bg { fill: #faf9f5; } .ink { fill: #1f1e1d; } .soft { fill: #5e5d59; } .rule { stroke: #e8e6dc; }
+    .card { fill: #ffffff; stroke: #e8e6dc; } .pro { fill: #fdf3ee; stroke: #d97757; } .code { fill: #b0553a; }
+    .arrow { stroke: #d97757; fill: none; } .head { fill: #d97757; }
+    text { font-family: ui-sans-serif, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #1f1e1d; } .ink { fill: #faf9f5; } .soft { fill: #b7b5a9; } .rule { stroke: #3a3936; }
+      .card { fill: #2a2927; stroke: #3a3936; } .pro { fill: #3a2a23; stroke: #d97757; } .code { fill: #e8957a; }
+    }
+  </style>
+  <rect class="bg" width="1000" height="400" rx="18"/>
+
+  <!-- column headers -->
+  <g font-size="14" font-weight="700" letter-spacing="1.5" class="soft">
+    <text x="40" y="48">TRACK</text>
+    <text x="250" y="48">FOUNDATIONS</text>
+    <text x="640" y="48">PROFESSIONAL</text>
+  </g>
+  <line x1="40" y1="64" x2="960" y2="64" class="rule" stroke-width="2"/>
+
+  <!-- rows -->
+  <g font-size="20" font-weight="700" class="ink">
+    <text x="40" y="128">Associate</text>
+    <text x="40" y="236">Developer</text>
+    <text x="40" y="344">Architect</text>
+  </g>
+  <g font-size="14" class="soft">
+    <text x="40" y="150">Using Claude at work</text>
+    <text x="40" y="258">Building on Claude</text>
+    <text x="40" y="366">Designing with Claude</text>
+  </g>
+
+  <!-- cards: x, y, w, h -->
+  <g stroke-width="2">
+    <rect class="card" x="250" y="88" width="320" height="76" rx="12"/>
+    <rect class="card" x="250" y="196" width="320" height="76" rx="12"/>
+    <rect class="pro"  x="640" y="196" width="320" height="76" rx="12"/>
+    <rect class="card" x="250" y="304" width="320" height="76" rx="12"/>
+    <rect class="pro"  x="640" y="304" width="320" height="76" rx="12"/>
+  </g>
+
+  <g font-size="18" font-weight="700">
+    <text x="272" y="122" class="code mono">CCAO-F</text>
+    <text x="272" y="230" class="code mono">CCDV-F</text>
+    <text x="662" y="230" class="code mono">CCDV-P</text>
+    <text x="272" y="338" class="code mono">CCAR-F</text>
+    <text x="662" y="338" class="code mono">CCAR-P</text>
+  </g>
+  <g font-size="15" class="soft">
+    <text x="272" y="148">$99 · 50 practice questions</text>
+    <text x="272" y="256">$125 · 50 practice questions</text>
+    <text x="662" y="256">$175 · 50 practice questions</text>
+    <text x="272" y="364">$125 · 60 questions + full guide</text>
+    <text x="662" y="364">$175 · 50 practice questions</text>
+  </g>
+
+  <!-- progression arrows -->
+  <g stroke-width="2.5" stroke-linecap="round">
+    <path class="arrow" d="M578 234 H626"/>
+    <path class="arrow" d="M578 342 H626"/>
+  </g>
+  <path class="head" d="M634 234 l-11 -7 v14 z"/>
+  <path class="head" d="M634 342 l-11 -7 v14 z"/>
+</svg>
