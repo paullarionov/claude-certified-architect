@@ -2142,7 +2142,7 @@ Wenn Edit aufgrund eines nicht eindeutigen Textabgleichs fehlschlägt:
 
 > 60 Fragen zu 4 Szenarien. Format und Schwierigkeitsgrad entsprechen der echten Prüfung.
 > 
-> Alternativ können Sie diese Fragen in einer prüfungsähnlichen HTML-Datei üben: [Practical Test (EN)](https://github.com/paullarionov/claude-certified-architect/blob/main/practical_test_en.html)
+> Alternativ können Sie diese Fragen in einer prüfungsähnlichen HTML-Datei üben: [Practical Test (EN)](https://paullarionov.github.io/claude-certified-architect/practical_test_en.html)
 
 ## Szenario: Multi-Agent-Recherchesystem
 

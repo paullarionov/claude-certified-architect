@@ -2256,7 +2256,7 @@ Quando `Edit` fallisce per match non univoco:
 
 > 60 domande distribuite su 4 scenari. Il formato e la difficoltà corrispondono a quelli dell'esame reale.
 >
-> In alternativa, puoi esercitarti con queste domande in un file HTML simile a un esame: [Test Pratico (EN)](https://github.com/paullarionov/claude-certified-architect/blob/main/practical_test_en.html)
+> In alternativa, puoi esercitarti con queste domande in un file HTML simile a un esame: [Test Pratico (EN)](https://paullarionov.github.io/claude-certified-architect/practical_test_en.html)
 
 ## Scenario: Sistema di Ricerca Multiagente
 

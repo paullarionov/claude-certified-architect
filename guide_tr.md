@@ -2137,7 +2137,7 @@ Edit, benzersiz olmayan metin eşleşmesi nedeniyle başarısız olduğunda:
 
 > 4 senaryoya yayılmış 60 soru. Format ve zorluk gerçek sınavla aynı düzeydedir.
 > 
-> Alternatif olarak, bu soruları sınav benzeri bir HTML dosyasında çözebilirsiniz: [Deneme Sınavı (EN)](https://github.com/paullarionov/claude-certified-architect/blob/main/practical_test_en.html)
+> Alternatif olarak, bu soruları sınav benzeri bir HTML dosyasında çözebilirsiniz: [Deneme Sınavı (EN)](https://paullarionov.github.io/claude-certified-architect/practical_test_en.html)
 
 ## Senaryo: Çoklu-ajan Araştırma Sistemi
 

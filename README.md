@@ -93,6 +93,20 @@ Not sure which one fits? See [which exam to take](exams/README.md#which-exam-to-
 - **German guide**: [`guide_de.epub`](./epub/guide_de.epub)
 - **Hindi guide**: [`guide_hi.epub`](./epub/guide_hi.epub)
 
+## Practical Test (Online)
+
+60 questions in an exam-like page that runs in the browser:
+
+- **English**: [practical_test_en.html](https://paullarionov.github.io/claude-certified-architect/practical_test_en.html)
+- **French**: [practical_test_fr.html](https://paullarionov.github.io/claude-certified-architect/practical_test_fr.html)
+- **Japanese**: [practical_test_ja.html](https://paullarionov.github.io/claude-certified-architect/practical_test_ja.html)
+- **Korean**: [practical_test_ko.html](https://paullarionov.github.io/claude-certified-architect/practical_test_ko.html)
+- **Russian**: [practical_test_ru.html](https://paullarionov.github.io/claude-certified-architect/practical_test_ru.html)
+- **Chinese**: [practical_test_zh.html](https://paullarionov.github.io/claude-certified-architect/practical_test_zh.html)
+- **Portuguese (Brazil)**: [practical_test_pt-br.html](https://paullarionov.github.io/claude-certified-architect/practical_test_pt-br.html)
+- **Spanish**: [practical_test_es.html](https://paullarionov.github.io/claude-certified-architect/practical_test_es.html)
+- **Ukrainian**: [practical_test_uk.html](https://paullarionov.github.io/claude-certified-architect/practical_test_uk.html)
+
 ## Anki Deck (Practical Test)
 
 - **English**: [`practical_test_en.apkg`](./anki/practical_test_en.apkg)

@@ -2109,7 +2109,7 @@ Cuando Edit falla por texto no único:
 
 > 60 preguntas en 4 escenarios. El formato y la dificultad corresponden al examen real.
 > 
-> También puedes practicar estas preguntas en un archivo HTML con formato de examen: [Test Práctico (ES)](https://github.com/paullarionov/claude-certified-architect/blob/main/practical_test_es.html)
+> También puedes practicar estas preguntas en un archivo HTML con formato de examen: [Test Práctico (ES)](https://paullarionov.github.io/claude-certified-architect/practical_test_es.html)
 
 ## Escenario: Sistema de investigación multiagente
 

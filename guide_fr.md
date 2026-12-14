@@ -2142,7 +2142,7 @@ Lorsque Edit échoue en raison d'une correspondance de texte non unique :
 
 > 60 questions réparties sur 4 scénarios. Le format et la difficulté correspondent au véritable examen.
 >
-> Vous pouvez également vous entraîner sur ces questions dans un fichier HTML de type examen : [Test pratique (FR)](https://github.com/paullarionov/claude-certified-architect/blob/main/practical_test_fr.html)
+> Vous pouvez également vous entraîner sur ces questions dans un fichier HTML de type examen : [Test pratique (FR)](https://paullarionov.github.io/claude-certified-architect/practical_test_fr.html)
 
 ## Scénario : Système de recherche multi-agents
 

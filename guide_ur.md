@@ -2142,7 +2142,7 @@ Good: "Source A (2023) says 10%, source B (2024) says 15%. Likely ایک سال 
 
 > 4 scenarios میں 60 سوالات۔ Format اور difficulty اصل امتحان جیسی ہے۔
 > 
-> متبادل طور پر، آپ یہ سوالات exam جیسی HTML file میں بھی practice کر سکتے ہیں: [Practical Test (EN)](https://github.com/paullarionov/claude-certified-architect/blob/main/practical_test_en.html)
+> متبادل طور پر، آپ یہ سوالات exam جیسی HTML file میں بھی practice کر سکتے ہیں: [Practical Test (EN)](https://paullarionov.github.io/claude-certified-architect/practical_test_en.html)
 
 ## Scenario: Multi-agent Research System
 
