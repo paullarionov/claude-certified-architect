@@ -138,6 +138,7 @@ Each exam page also lists the courses that match each of its domains.
 - [Claude Code commands cheatsheet](https://claude-guides.com)
 - [Top 80 Claude Skills, agents and GitHub repos](https://x.com/paullarionov/status/2038254131849134220)
 - [Claude Certified Architect in Spanish](https://github.com/juanmartincoma-collab/claude-certified-architect-es): guides for Foundations and Professional, an EN→ES glossary and a free 163-question simulator
+- [claudecerts.ai](https://claudecerts.ai): free cheat sheets, four-week study plans, a glossary and one notes page per domain for all five exams. Independent, not affiliated with Anthropic. (Disclosure: I maintain it.)
 
 ## Contributing
 
