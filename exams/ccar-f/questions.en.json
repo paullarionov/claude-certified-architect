@@ -1374,12 +1374,12 @@
       },
       "sources": [
         {
-          "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs.md",
-          "section": "Using both features together"
+          "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/combine-with-strict-tool-use.md",
+          "section": "Send a schema and a strict tool"
         },
         {
           "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs.md",
-          "section": "Usage"
+          "section": "Basic usage"
         }
       ],
       "verified_on": "2026-12-13",
@@ -1406,12 +1406,12 @@
       },
       "sources": [
         {
-          "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs.md",
-          "section": "Using both features together"
+          "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/combine-with-strict-tool-use.md",
+          "section": "Send a schema and a strict tool"
         },
         {
           "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs.md",
-          "section": "Strict tool use"
+          "section": "How structured outputs work"
         },
         {
           "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools.md",
@@ -1446,8 +1446,8 @@
       },
       "sources": [
         {
-          "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs.md",
-          "section": "Invalid outputs"
+          "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting.md",
+          "section": "The JSON is cut off"
         }
       ],
       "verified_on": "2026-12-13",

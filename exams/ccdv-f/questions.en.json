@@ -1225,8 +1225,8 @@
       },
       "sources": [
         {
-          "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs.md",
-          "section": "Invalid outputs"
+          "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting.md",
+          "section": "Claude refuses the request"
         }
       ],
       "verified_on": "2026-12-13",
@@ -1253,8 +1253,8 @@
       },
       "sources": [
         {
-          "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs.md",
-          "section": "Using both features together"
+          "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/combine-with-strict-tool-use.md",
+          "section": "Send a schema and a strict tool"
         }
       ],
       "verified_on": "2026-12-13",

@@ -1094,7 +1094,7 @@ Sources: [Use examples effectively](https://platform.claude.com/docs/en/build-wi
 - ✅ **C.** On a safety refusal the response has `stop_reason: "refusal"` with a 200 status, and the output might not match your schema because the refusal message takes precedence over schema constraints; check `stop_reason` before parsing.
 - ❌ **D.** Refusal text can still fall outside the schema.
 
-Sources: [Invalid outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs.md)
+Sources: [Claude refuses the request](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting.md)
 
 </details>
 
@@ -1121,7 +1121,7 @@ Sources: [Invalid outputs](https://platform.claude.com/docs/en/build-with-claude
 - ❌ **C.** Tool parameters remain unconstrained by that schema.
 - ❌ **D.** The final response remains outside that constraint.
 
-Sources: [Using both features together](https://platform.claude.com/docs/en/build-with-claude/structured-outputs.md)
+Sources: [Send a schema and a strict tool](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/combine-with-strict-tool-use.md)
 
 </details>
 
