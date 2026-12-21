@@ -28,7 +28,7 @@ The [study guide](../README.md#study-guide) at the root of this repository was w
 
 ## About the practice questions
 
-You can [practice in the browser](https://paullarionov.github.io/claude-certified-architect/practice/): pick an exam and domains, or take a timed run and review your mistakes.
+You can [practice in the browser](https://claude-guides.com/practice/): pick an exam and domains, or take a timed run and review your mistakes.
 
 - One best answer per question. Each option has an explanation, and each question links the documentation section it is based on.
 - Questions per domain follow the blueprint weights, rounded to whole questions. Each correct letter (A–D) is used about equally.

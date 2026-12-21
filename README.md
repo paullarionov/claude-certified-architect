@@ -7,7 +7,7 @@
 ![Questions](https://img.shields.io/badge/practice_questions-260-1f1e1d)
 ![Languages](https://img.shields.io/badge/languages-18-1f1e1d)
 
-**[Practice in the browser →](https://paullarionov.github.io/claude-certified-architect/practice/)** &nbsp;·&nbsp;
+**[Practice in the browser →](https://claude-guides.com/practice/)** &nbsp;·&nbsp;
 **[Read the guide →](guide_en.md)** &nbsp;·&nbsp;
 **[Pick your exam →](exams/README.md#which-exam-to-take)**
 
@@ -19,7 +19,7 @@
 
 1. **Pick an exam.** Five exams on three tracks. Not sure which one? Read [which exam to take](exams/README.md#which-exam-to-take).
 2. **Learn the material.** The [study guide](#study-guide) covers the Architect – Foundations exam end to end, in 18 languages, as Markdown, PDF and EPUB.
-3. **Test yourself.** [Practice in the browser](https://paullarionov.github.io/claude-certified-architect/practice/): pick domains, or take a timed run. Every answer links to the documentation behind it.
+3. **Test yourself.** [Practice in the browser](https://claude-guides.com/practice/): pick domains, or take a timed run. Every answer links to the documentation behind it.
 4. **Decide if it is worth it.** Read [what a certificate gives you, and what it does not](exams/career.md) before you book.
 
 ## See it in action
@@ -27,17 +27,17 @@
 <table>
 <tr>
 <td width="50%" valign="top">
-<a href="https://paullarionov.github.io/claude-certified-architect/practice/"><img src="assets/readme/practice-explanation.png" alt="A practice question after answering: the correct option is green, the chosen wrong option is red, and every option has an explanation and a documentation source"></a>
+<a href="https://claude-guides.com/practice/"><img src="assets/readme/practice-explanation.png" alt="A practice question after answering: the correct option is green, the chosen wrong option is red, and every option has an explanation and a documentation source"></a>
 <p><b>Learn from every answer.</b> Each option explains why it is right or wrong and links the documentation it comes from.</p>
 </td>
 <td width="50%" valign="top">
-<a href="https://paullarionov.github.io/claude-certified-architect/practice/"><img src="assets/readme/practice-results.png" alt="Exam-mode results: 80% correct, with a score bar for each of the five domains and a button to retry missed questions"></a>
+<a href="https://claude-guides.com/practice/"><img src="assets/readme/practice-results.png" alt="Exam-mode results: 80% correct, with a score bar for each of the five domains and a button to retry missed questions"></a>
 <p><b>See where you stand.</b> A timed exam mode scores you by domain, then lets you retry only what you missed.</p>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="https://paullarionov.github.io/claude-certified-architect/practice/"><img src="assets/readme/practice-home.png" alt="The practice home page listing all five exams with their question counts and exam guide dates"></a>
+<a href="https://claude-guides.com/practice/"><img src="assets/readme/practice-home.png" alt="The practice home page listing all five exams with their question counts and exam guide dates"></a>
 <p><b>All five exams in one place.</b> Pick an exam, choose domains, and go. Nothing to install, no sign-up.</p>
 </td>
 <td width="50%" valign="top">
