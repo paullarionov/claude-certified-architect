@@ -26,7 +26,7 @@ jobs:
       # The build workflows commit their output after the triggering push,
       # so release from the tip of main rather than the triggering commit.
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: main
 
@@ -37,7 +37,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: .github/scripts/builds-busy.sh
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         if: steps.builds.outputs.busy == '0' || github.event_name == 'workflow_dispatch'
         with:
           python-version: '3.12'

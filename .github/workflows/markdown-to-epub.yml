@@ -22,7 +22,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       # Pinned: Ubuntu's pandoc ignores dir=rtl in EPUB chapters, which
       # utils/check_artifacts.py (and so every release) rejects.
