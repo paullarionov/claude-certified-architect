@@ -7,71 +7,58 @@
 ![Questions](https://img.shields.io/badge/practice_questions-260-1f1e1d)
 ![Languages](https://img.shields.io/badge/languages-18-1f1e1d)
 
-**[Practice in the browser →](https://claude-guides.com/practice/)** &nbsp;·&nbsp;
-**[Read the guide →](guide_en.md)** &nbsp;·&nbsp;
-**[Pick your exam →](exams/README.md#which-exam-to-take)**
+### Free practice tests for the Claude certification exams
+
+260 scenario questions with explained answers, timed exams and a study guide in 18 languages.
+
+## **[▶ Start a free practice test](https://claude-guides.com/practice/)**
+
+In your browser · no sign-up · works offline
 
 </div>
 
 ---
 
-## Start here
+## How it works
 
-1. **Pick an exam.** Five exams on three tracks. Not sure which one? Read [which exam to take](exams/README.md#which-exam-to-take).
-2. **Learn the material.** The [study guide](#study-guide) covers the Architect – Foundations exam end to end, in 18 languages, as Markdown, PDF and EPUB.
-3. **Test yourself.** [Practice in the browser](https://claude-guides.com/practice/): pick domains, or take a timed run. Every answer links to the documentation behind it.
-4. **Decide if it is worth it.** Read [what a certificate gives you, and what it does not](exams/career.md) before you book.
-
-## See it in action
+1. **[Pick your exam](exams/README.md#which-exam-to-take)** from the five below.
+2. **[Practice on claude-guides.com](https://claude-guides.com/practice/)**: every answer is explained and linked to the official docs. Your progress is saved, missed questions come back for review, and a readiness score shows your weak domains.
+3. **Take a timed exam** at the real pace before you book.
 
 <table>
 <tr>
 <td width="50%" valign="top">
 <a href="https://claude-guides.com/practice/"><img src="assets/readme/practice-explanation.png" alt="A practice question after answering: the correct option is green, the chosen wrong option is red, and every option has an explanation and a documentation source"></a>
-<p><b>Learn from every answer.</b> Each option explains why it is right or wrong and links the documentation it comes from.</p>
+<p><b>Learn from every answer.</b> Each option explains why it is right or wrong.</p>
 </td>
 <td width="50%" valign="top">
 <a href="https://claude-guides.com/practice/"><img src="assets/readme/practice-results.png" alt="Exam-mode results: 80% correct, with a score bar for each of the five domains and a button to retry missed questions"></a>
-<p><b>See where you stand.</b> A timed exam mode scores you by domain, then lets you retry only what you missed.</p>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<a href="https://claude-guides.com/practice/"><img src="assets/readme/practice-home.png" alt="The practice home page listing all five exams with their question counts and exam guide dates"></a>
-<p><b>All five exams in one place.</b> Pick an exam, choose domains, and go. Nothing to install, no sign-up.</p>
-</td>
-<td width="50%" valign="top">
-<a href="https://paullarionov.github.io/claude-certified-architect/practical_test_en.html"><img src="assets/readme/practical-test.png" alt="The CCAR-F practical test: a question navigator on the left grouped by scenario, and a scenario question with four options"></a>
-<p><b>The CCAR-F practical test.</b> 60 scenario questions in nine languages, also as Anki decks.</p>
+<p><b>See where you stand.</b> Scores by domain, then retry only what you missed.</p>
 </td>
 </tr>
 </table>
 
 ## The exams
 
-<img src="assets/readme/exam-tracks.svg" width="100%" alt="Three tracks. Associate: CCAO-F. Developer: CCDV-F, then CCDV-P. Architect: CCAR-F, then CCAR-P.">
-
-| Exam | Level | For | Fee | Practice |
+| Exam | Level | For | Fee | Free practice |
 |---|---|---|---:|---|
-| [**CCAO-F** · Associate](exams/ccao-f/README.md) | Foundations | People who use Claude for writing, analysis and operations | $99 | [50 questions](exams/ccao-f/practice.en.md) |
-| [**CCDV-F** · Developer](exams/ccdv-f/README.md) | Foundations | Developers building on the Claude API, Agent SDK and Claude Code | $125 | [50 questions](exams/ccdv-f/practice.en.md) |
-| [**CCDV-P** · Developer](exams/ccdv-p/README.md) | Professional | Engineers running Claude systems in production | $175 | [50 questions](exams/ccdv-p/practice.en.md) |
-| [**CCAR-F** · Architect](exams/ccar-f/README.md) | Foundations | Solution architects designing Claude applications | $125 | [60 questions](exams/ccar-f/practice.en.md) + full guide |
-| [**CCAR-P** · Architect](exams/ccar-p/README.md) | Professional | Technical leads who own Claude solutions end to end | $175 | [50 questions](exams/ccar-p/practice.en.md) |
+| [**CCAO-F** · Associate](exams/ccao-f/README.md) | Foundations | People who use Claude for writing, analysis and operations | $99 | [50 questions →](https://claude-guides.com/practice/#/ccao-f) |
+| [**CCDV-F** · Developer](exams/ccdv-f/README.md) | Foundations | Developers building on the Claude API, Agent SDK and Claude Code | $125 | [50 questions →](https://claude-guides.com/practice/#/ccdv-f) |
+| [**CCDV-P** · Developer](exams/ccdv-p/README.md) | Professional | Engineers running Claude systems in production | $175 | [50 questions →](https://claude-guides.com/practice/#/ccdv-p) |
+| [**CCAR-F** · Architect](exams/ccar-f/README.md) | Foundations | Solution architects designing Claude applications | $125 | [60 questions →](https://claude-guides.com/practice/#/ccar-f) |
+| [**CCAR-P** · Architect](exams/ccar-p/README.md) | Professional | Technical leads who own Claude solutions end to end | $175 | [50 questions →](https://claude-guides.com/practice/#/ccar-p) |
 
-All five are proctored, last 120 minutes, pass at 720 out of 1,000 and stay valid for 12 months. Registration is open to people at [Claude Partner Network](https://www.anthropic.com/news/claude-partner-network) organizations ([FAQ](https://anthropic-partners.skilljar.com/page/faq-certifications)). Fees and formats are from the official exam guides as of December 2026; each exam page links its guide.
+All five are proctored, last 120 minutes, pass at 720 out of 1,000 and stay valid for 12 months. Registration is open to people at [Claude Partner Network](https://www.anthropic.com/news/claude-partner-network) organizations ([FAQ](https://anthropic-partners.skilljar.com/page/faq-certifications)). Fees and formats are from the official exam guides as of December 2026. Is it worth it? Read [what a certificate gives you, and what it does not](exams/career.md).
 
-<details>
-<summary><b>What the certificate looks like</b></summary>
-<br>
-
-![Claude Certified Architect certificate example](image-1.png)
-
-</details>
+**Want a full mock exam?** [Premium](https://claude-guides.com/practice/) adds 500 harder questions (100 per exam) and full-length mock exams in the real format: 70 questions in 120 minutes (60 for CCAR-F). $29 once for all five exams, with a 10-day money-back guarantee.
 
 ## Study guide
 
-Written for **CCAR-F (Architect – Foundations)**: API basics, tool use, agentic loops, MCP, Claude Code, prompt engineering, context management and reliability, with exam scenarios and practical exercises. Much of it also prepares you for CCDV-F.
+Written for **CCAR-F (Architect – Foundations)**: API basics, tool use, agentic loops, MCP, Claude Code, prompt engineering, context management and reliability. Much of it also prepares you for CCDV-F. Read it as Markdown, PDF or EPUB, or take its 60-question practical test.
+
+<details>
+<summary><b>All 18 languages</b></summary>
+<br>
 
 | Language | Read | PDF | EPUB | Online test | Anki |
 |---|---|---|---|---|---|
@@ -95,6 +82,8 @@ Written for **CCAR-F (Architect – Foundations)**: API basics, tool use, agenti
 | עברית | [guide_he.md](guide_he.md) | [PDF](pdf/guide_he.pdf) | [EPUB](epub/guide_he.epub) | | |
 
 The online test and Anki deck are the 60-question CCAR-F practical test. All ebooks in one download: [latest release](https://github.com/paullarionov/claude-certified-architect/releases/latest) (one zip per language, or `claude-certified-architect-guide-all-languages.zip`). Prefer audio? Try the [NotebookLM notebook](https://notebooklm.google.com/notebook/4ffc65a7-5395-4a36-8832-23ed9b57f369) (English).
+
+</details>
 
 ## How to read the questions
 

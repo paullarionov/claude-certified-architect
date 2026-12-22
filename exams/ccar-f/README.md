@@ -4,7 +4,7 @@ Solution architects who design and ship production applications with Claude: age
 
 **[Practice questions](practice.en.md)** (60) · [Question bank (JSON)](questions.en.json) · [Official exam guide (PDF)](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf) · [Official sample questions](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=28) · [All exams](../README.md)
 
-The repository's [study guide](../../guide_en.md) covers this exam in 18 languages (see the [main page](../../README.md#study-guide)), with [interactive practical tests](../../practical_test_en.html) and [Anki decks](../../anki/).
+The repository's [study guide](../../guide_en.md) covers this exam in 18 languages (see the [main page](../../README.md#study-guide)), with [interactive practical tests](https://paullarionov.github.io/claude-certified-architect/practical_test_en.html) and [Anki decks](../../anki/).
 
 ## Exam format
 
