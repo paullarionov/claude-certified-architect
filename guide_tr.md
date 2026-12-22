@@ -2,6 +2,9 @@
 
 ## Çalışma Kılavuzu (Resmî Sınav Kılavuzu'na Dayalı)
 
+<!-- claude-guides-cta -->
+> **Çevrimiçi pratik yapın:** beş Claude sertifikasının tamamı için ücretsiz alıştırma soruları ve süreli sınavlar: [claude-guides.com](https://claude-guides.com/tr/) · [60 soruluk pratik test](https://claude-guides.com/practice/?lang=tr#/ccar-f-practical)
+
 ---
 
 ## Giriş
@@ -2137,7 +2140,7 @@ Edit, benzersiz olmayan metin eşleşmesi nedeniyle başarısız olduğunda:
 
 > 4 senaryoya yayılmış 60 soru. Format ve zorluk gerçek sınavla aynı düzeydedir.
 > 
-> Alternatif olarak, bu soruları sınav benzeri bir HTML dosyasında çözebilirsiniz: [Deneme Sınavı (EN)](https://paullarionov.github.io/claude-certified-architect/practical_test_en.html)
+> Alternatif olarak, bu soruları sınav benzeri bir HTML dosyasında çözebilirsiniz: [Deneme Sınavı (EN)](https://claude-guides.com/practice/?lang=tr#/ccar-f-practical)
 
 ## Senaryo: Çoklu-ajan Araştırma Sistemi
 
@@ -3419,3 +3422,8 @@ Aşağıdaki ilişkili konular sınavda yer **ALMAYACAKTIR**:
 7. **Eskalasyonu ve human-in-the-loop yaklaşımını anlayın** — ne zaman insana yönlendirmek gerektiğini (politika boşlukları, açık kullanıcı isteği, ilerleme sağlayamama) ve güvene dayalı yönlendirme iş akışlarını öğrenin.
 
 8. **Gerçek sınavdan önce bir deneme sınavı çözün**. Aynı senaryoları ve formatı kullanır.
+
+---
+
+<!-- claude-guides-cta -->
+> **Çevrimiçi pratik yapın:** beş Claude sertifikasının tamamı için ücretsiz alıştırma soruları ve süreli sınavlar: [claude-guides.com](https://claude-guides.com/tr/) · [60 soruluk pratik test](https://claude-guides.com/practice/?lang=tr#/ccar-f-practical)

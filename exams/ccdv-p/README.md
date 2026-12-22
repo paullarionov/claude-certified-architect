@@ -2,7 +2,7 @@
 
 Experienced engineers who answer for the reliability, quality, cost and safety of live Claude systems, and who direct fleets of coding agents doing engineering work under their supervision.
 
-**[Practice questions](practice.en.md)** (50) · [Question bank (JSON)](questions.en.json) · [Official exam guide (PDF)](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794947325/Claude_Certified_Developer-Professional_Exam_Guide.pdf) · [Official sample questions](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794947325/Claude_Certified_Developer-Professional_Exam_Guide.pdf#page=9) · [All exams](../README.md)
+**[▶ Practice CCDV-P online](https://claude-guides.com/practice/#/ccdv-p)** · [Practice questions on GitHub](practice.en.md) (50) · [Question bank (JSON)](questions.en.json) · [Official exam guide (PDF)](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794947325/Claude_Certified_Developer-Professional_Exam_Guide.pdf) · [Official sample questions](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794947325/Claude_Certified_Developer-Professional_Exam_Guide.pdf#page=9) · [All exams](../README.md)
 
 ## Exam format
 

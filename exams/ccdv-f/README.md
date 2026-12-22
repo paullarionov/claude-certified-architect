@@ -2,7 +2,7 @@
 
 Developers who integrate Claude through the Messages API and SDKs, build agents with the Claude Agent SDK, use Claude Code on real codebases, write tools and MCP servers, pick models for cost and latency, debug failures and build securely.
 
-**[Practice questions](practice.en.md)** (50) · [Question bank (JSON)](questions.en.json) · [Official exam guide (PDF)](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf) · [Official sample questions](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf#page=9) · [All exams](../README.md)
+**[▶ Practice CCDV-F online](https://claude-guides.com/practice/#/ccdv-f)** · [Practice questions on GitHub](practice.en.md) (50) · [Question bank (JSON)](questions.en.json) · [Official exam guide (PDF)](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf) · [Official sample questions](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf#page=9) · [All exams](../README.md)
 
 ## Exam format
 

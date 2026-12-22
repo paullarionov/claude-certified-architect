@@ -9,8 +9,8 @@ For every guide_<lang>.md:
   - epub/guide_<lang>.epub is a valid EPUB container, every XHTML file parses,
     dc:language matches the guide, right-to-left guides are marked rtl, every
     heading is present and no raw ``` fence leaked into the text.
-For every practical_test_<lang>.html: anki/practical_test_<lang>.apkg holds one
-note per question. README.md and exams/**/*.md: every relative link points to an
+For every exams/ccar-f/practical/questions.<lang>.json: anki/practical_test_<lang>.apkg
+holds one note per question. README.md and exams/**/*.md: every relative link points to an
 existing file and, for Markdown targets, an existing anchor.
 
 Usage: python3 utils/check_artifacts.py [--root DIR] [--only pdf,epub,anki,readme,markdown]
@@ -220,15 +220,15 @@ def check_epubs(root, guides, rep):
 
 
 def check_anki(root, rep):
-    for html in sorted(root.glob("practical_test_*.html")):
-        lang = html.stem[len("practical_test_"):]
+    for bank in sorted(root.glob("exams/ccar-f/practical/questions.*.json")):
+        lang = bank.name[len("questions."):-len(".json")]
         apkg = root / "anki" / f"practical_test_{lang}.apkg"
         what = apkg.relative_to(root).as_posix()
-        m = re.search(r"const QUESTIONS = (\[.*?\]);\s*\n", html.read_text(encoding="utf-8"), re.S)
-        if not m:
-            rep.fail(html.name, "no QUESTIONS array found")
+        try:
+            expected = len(json.loads(bank.read_text(encoding="utf-8"))["questions"])
+        except (ValueError, KeyError) as e:
+            rep.fail(bank.name, f"unreadable: {e}")
             continue
-        expected = len(json.loads(m.group(1)))
         if not apkg.exists():
             rep.fail(what, "missing")
             continue
@@ -247,7 +247,7 @@ def check_anki(root, rep):
             rep.fail(what, f"unreadable: {e}")
             continue
         if notes != expected:
-            rep.fail(what, f"{notes} notes, but {html.name} has {expected} questions")
+            rep.fail(what, f"{notes} notes, but {bank.name} has {expected} questions")
 
 
 @functools.lru_cache(maxsize=None)

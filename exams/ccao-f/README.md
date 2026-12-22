@@ -2,7 +2,7 @@
 
 Knowledge workers outside engineering (operations, marketing, project management, education, HR and similar) who turn business goals into well-specified Claude tasks, check Claude's output before using it, choose the right capability and model, build repeatable team workflows and handle data responsibly.
 
-**[Practice questions](practice.en.md)** (50) · [Question bank (JSON)](questions.en.json) · [Official exam guide (PDF)](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf) · [Official sample questions](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf#page=9) · [All exams](../README.md)
+**[▶ Practice CCAO-F online](https://claude-guides.com/practice/#/ccao-f)** · [Practice questions on GitHub](practice.en.md) (50) · [Question bank (JSON)](questions.en.json) · [Official exam guide (PDF)](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf) · [Official sample questions](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf#page=9) · [All exams](../README.md)
 
 ## Exam format
 

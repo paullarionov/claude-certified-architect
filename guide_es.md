@@ -2,6 +2,9 @@
 
 ## Guía de estudio (basada en la guía oficial del examen)
 
+<!-- claude-guides-cta -->
+> **Practica en línea:** preguntas de práctica gratuitas y exámenes cronometrados para las cinco certificaciones de Claude en [claude-guides.com](https://claude-guides.com/es/) · [test práctico de 60 preguntas](https://claude-guides.com/practice/?lang=es#/ccar-f-practical)
+
 ---
 
 ## Introducción
@@ -2109,7 +2112,7 @@ Cuando Edit falla por texto no único:
 
 > 60 preguntas en 4 escenarios. El formato y la dificultad corresponden al examen real.
 > 
-> También puedes practicar estas preguntas en un archivo HTML con formato de examen: [Test Práctico (ES)](https://paullarionov.github.io/claude-certified-architect/practical_test_es.html)
+> También puedes practicar estas preguntas en un archivo HTML con formato de examen: [Test Práctico (ES)](https://claude-guides.com/practice/?lang=es#/ccar-f-practical)
 
 ## Escenario: Sistema de investigación multiagente
 
@@ -3382,3 +3385,8 @@ Los siguientes temas **NO** aparecerán en el examen:
 Esta guía proporciona una base sólida para el examen Claude Certified Architect -- Foundations. Revisa los dominios, practica con los ejercicios y asegúrate de entender los antipatrones además de los patrones correctos.
 
 ¡Buena suerte en tu examen!
+
+---
+
+<!-- claude-guides-cta -->
+> **Practica en línea:** preguntas de práctica gratuitas y exámenes cronometrados para las cinco certificaciones de Claude en [claude-guides.com](https://claude-guides.com/es/) · [test práctico de 60 preguntas](https://claude-guides.com/practice/?lang=es#/ccar-f-practical)

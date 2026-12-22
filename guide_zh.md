@@ -2,6 +2,9 @@
 
 ## 学习指南（基于官方考试指南）
 
+<!-- claude-guides-cta -->
+> **在线练习：** 在 [claude-guides.com](https://claude-guides.com/zh/) 免费练习全部五门 Claude 认证考试的题目和限时模拟考试 · [60 题实操测试](https://claude-guides.com/practice/?lang=zh#/ccar-f-practical)
+
 ---
 
 ## 简介
@@ -2142,7 +2145,7 @@ def trim_order_fields(result):
 
 > 涵盖4个场景的60道题。格式和难度与真实考试相匹配。
 >
-> 或者，您可以通过互动HTML文件练习这些题目: [模拟测试 (ZH)](https://paullarionov.github.io/claude-certified-architect/practical_test_zh.html)
+> 或者，您可以通过互动HTML文件练习这些题目: [模拟测试 (ZH)](https://claude-guides.com/practice/?lang=zh#/ccar-f-practical)
 
 ## 场景：多代理研究系统
 
@@ -3423,3 +3426,8 @@ def trim_order_fields(result):
 7. **理解升级和人在环中** — 何时升级（策略缺口、用户明确请求、无法取得进展）以及基于置信度的路由工作流。
 
 8. **在真正考试前参加模拟考试** — 它使用相同的场景和格式。
+
+---
+
+<!-- claude-guides-cta -->
+> **在线练习：** 在 [claude-guides.com](https://claude-guides.com/zh/) 免费练习全部五门 Claude 认证考试的题目和限时模拟考试 · [60 题实操测试](https://claude-guides.com/practice/?lang=zh#/ccar-f-practical)

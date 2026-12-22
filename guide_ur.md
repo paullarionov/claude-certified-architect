@@ -2,6 +2,9 @@
 
 ## مطالعہ گائیڈ (سرکاری امتحانی گائیڈ کی بنیاد پر)
 
+<!-- claude-guides-cta -->
+> **آن لائن مشق کریں:** Claude کے پانچوں سرٹیفکیشن امتحانات کے لیے مفت مشقی سوالات اور ٹائمڈ امتحانات [claude-guides.com](https://claude-guides.com/ur/) پر · [60 سوالات کا عملی ٹیسٹ](https://claude-guides.com/practice/?lang=ur#/ccar-f-practical)
+
 ---
 
 ## تعارف
@@ -2142,7 +2145,7 @@ Good: "Source A (2023) says 10%, source B (2024) says 15%. Likely ایک سال 
 
 > 4 scenarios میں 60 سوالات۔ Format اور difficulty اصل امتحان جیسی ہے۔
 > 
-> متبادل طور پر، آپ یہ سوالات exam جیسی HTML file میں بھی practice کر سکتے ہیں: [Practical Test (EN)](https://paullarionov.github.io/claude-certified-architect/practical_test_en.html)
+> متبادل طور پر، آپ یہ سوالات exam جیسی HTML file میں بھی practice کر سکتے ہیں: [Practical Test (EN)](https://claude-guides.com/practice/?lang=ur#/ccar-f-practical)
 
 ## Scenario: Multi-agent Research System
 
@@ -3374,3 +3377,8 @@ Goal: subagent orchestration، explicit context passing، error propagation، ا
 6. Context management patterns سیکھیں
 7. Escalation اور human-in-the-loop workflows سمجھیں
 8. Practice exam حل کریں
+
+---
+
+<!-- claude-guides-cta -->
+> **آن لائن مشق کریں:** Claude کے پانچوں سرٹیفکیشن امتحانات کے لیے مفت مشقی سوالات اور ٹائمڈ امتحانات [claude-guides.com](https://claude-guides.com/ur/) پر · [60 سوالات کا عملی ٹیسٹ](https://claude-guides.com/practice/?lang=ur#/ccar-f-practical)

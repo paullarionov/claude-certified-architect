@@ -19,6 +19,13 @@ ROOT = Path(__file__).resolve().parent.parent
 LETTERS = "ABCD"
 
 
+def cta(exam):
+    """The same questions in the online trainer, which keeps progress and brings missed ones back."""
+    url = f"https://claude-guides.com/practice/#/{exam}"
+    return (f"> **Practice these questions online:** [{exam.upper()} on claude-guides.com]({url}) "
+            "saves your progress, brings missed questions back for review and runs timed exams. Free, no sign-up.")
+
+
 def render(bank):
     exam, title = bank["exam"], bank["title"]
     domains = {d["id"]: d for d in bank["blueprint"]["domains"]}
@@ -35,6 +42,8 @@ def render(bank):
         "and the documentation it is based on.",
         "",
         f"Back to the [{exam.upper()} overview](README.md).",
+        "",
+        cta(exam),
         "",
     ]
     for n, (did, d) in enumerate(domains.items(), 1):
@@ -59,6 +68,7 @@ def render(bank):
                 out += ["", "_Depends on details Anthropic may change (prices, limits, model support). "
                         "Check the source before relying on it._"]
             out += ["", "</details>", ""]
+    out += ["---", "", cta(exam)]
     return "\n".join(out).rstrip() + "\n"
 
 

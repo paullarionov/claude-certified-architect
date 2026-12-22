@@ -1,4 +1,4 @@
-"""Generate Anki decks from practical_test_*.html question banks."""
+"""Generate Anki decks from the practical test banks: exams/ccar-f/practical/questions.<lang>.json."""
 
 import hashlib
 import json
@@ -61,33 +61,32 @@ def _deck_id(lang: str) -> int:
     return int(hashlib.sha256(f'cca-deck:{lang}'.encode()).hexdigest()[:8], 16)
 
 
+BANKS = ROOT / 'exams' / 'ccar-f' / 'practical'
+
+
+def _lang(path: Path) -> str:
+    return path.name.removeprefix('questions.').removesuffix('.json')
+
+
 def _validate_question(q: dict, index: int) -> None:
-    for field in ('question', 'correct', 'explanation', 'options'):
+    for field in ('question', 'answer', 'explanation', 'options'):
         if not q.get(field):
             raise ValueError(f'question {index}: missing field "{field}"')
-    letters = {o['letter'] for o in q['options']}
     for letter in ('A', 'B', 'C', 'D'):
-        if letter not in letters:
+        if not q['options'].get(letter):
             raise ValueError(f'question {index}: missing option "{letter}"')
 
 
-def _compute_source_hashes(html_files: list[Path]) -> dict[str, str]:
-    return {
-        path.stem.removeprefix('practical_test_'): hashlib.sha256(path.read_bytes()).hexdigest()
-        for path in html_files
-    }
+def _compute_source_hashes(bank_files: list[Path]) -> dict[str, str]:
+    return {_lang(path): hashlib.sha256(path.read_bytes()).hexdigest() for path in bank_files}
 
 
-def extract_questions(html_path: Path) -> list[dict]:
-    """Returns the QUESTIONS list parsed from a practical_test_*.html file."""
-    content = html_path.read_text(encoding='utf-8')
-    match = re.search(r'const QUESTIONS = (\[.*?\]);', content, re.DOTALL)
-    if not match:
-        raise ValueError(f'No QUESTIONS array found in {html_path}')
+def extract_questions(bank_path: Path) -> list[dict]:
+    """Returns the questions of one practical test bank."""
     try:
-        return json.loads(match.group(1))
-    except json.JSONDecodeError as e:
-        raise ValueError(f'{html_path}: {e}') from e
+        return json.loads(bank_path.read_text(encoding='utf-8'))['questions']
+    except (json.JSONDecodeError, KeyError) as e:
+        raise ValueError(f'{bank_path}: {e}') from e
 
 
 def build_deck(lang: str, questions: list[dict]) -> genanki.Deck:
@@ -97,26 +96,27 @@ def build_deck(lang: str, questions: list[dict]) -> genanki.Deck:
         f'Claude Certified Architect :: {lang}',
         description=(
             'Multiple-choice questions from the Claude Certified Architect '
-            'practical tests. Source: practical_test_*.html.'
+            'practical tests. Source: exams/ccar-f/practical/questions.<lang>.json.'
         ),
     )
     for i, q in enumerate(questions):
         _validate_question(q, i)
-        opts = {o['letter']: o['text'] for o in q['options']}
+        opts = q['options']
+        # The bank's topic is the short scenario title, its scenario the situation text.
         scenario_tag = re.sub(
-            r'\W+', '-', (q.get('scenario') or 'misc').lower()
+            r'\W+', '-', (q.get('topic') or 'misc').lower()
         ).strip('-')
         deck.add_note(genanki.Note(
             model=_MODEL,
             fields=[
+                q.get('topic') or '',
                 q.get('scenario') or '',
-                q.get('situation') or '',
                 q.get('question') or '',
                 opts.get('A') or '',
                 opts.get('B') or '',
                 opts.get('C') or '',
                 opts.get('D') or '',
-                q.get('correct') or '',
+                q.get('answer') or '',
                 q.get('explanation') or '',
             ],
             tags=[lang, scenario_tag],
@@ -126,34 +126,34 @@ def build_deck(lang: str, questions: list[dict]) -> genanki.Deck:
 
 
 def main() -> None:
-    """Generates Anki decks for all practical_test_*.html files at ROOT."""
+    """Generates an Anki deck for every practical test bank."""
     out_dir = ROOT / 'anki'
     out_dir.mkdir(exist_ok=True)
-    html_files = sorted(ROOT.glob('practical_test_*.html'))
-    if not html_files:
-        print('No practical_test_*.html files found', file=sys.stderr)
+    bank_files = sorted(BANKS.glob('questions.*.json'))
+    if not bank_files:
+        print(f'No question banks found in {BANKS}', file=sys.stderr)
         sys.exit(1)
     hash_file = out_dir / '.source-hash'
-    new_hashes = _compute_source_hashes(html_files)
+    new_hashes = _compute_source_hashes(bank_files)
     try:
         old_hashes = json.loads(hash_file.read_text()) if hash_file.exists() else {}
     except ValueError:
         old_hashes = {}
     to_build = [
-        ROOT / f'practical_test_{lang}.html'
+        BANKS / f'questions.{lang}.json'
         for lang, h in new_hashes.items()
         if h != old_hashes.get(lang)
     ]
     if not to_build:
-        print('Source HTML unchanged, skipping generation.')
+        print('Question banks unchanged, skipping generation.')
         return
-    for html_path in to_build:
-        lang = html_path.stem.removeprefix('practical_test_')
-        questions = extract_questions(html_path)
+    for bank_path in to_build:
+        lang = _lang(bank_path)
+        questions = extract_questions(bank_path)
         deck = build_deck(lang, questions)
         out_path = out_dir / f'practical_test_{lang}.apkg'
         genanki.Package(deck).write_to_file(out_path, timestamp=MODEL_ID)
-        print(f'Processing {html_path.name} ({lang})')
+        print(f'Processing {bank_path.name} ({lang})')
         print(f'  → {out_path.name} ({len(questions)} cards)')
     hash_file.write_text(json.dumps(new_hashes) + '\n')
 

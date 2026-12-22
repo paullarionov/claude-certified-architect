@@ -2,7 +2,7 @@
 
 Experienced technical leads who own a Claude solution end to end: choosing models, architectures and deployment surfaces, engineering prompts and context, integrating with enterprise systems, evaluating and monitoring quality, and building in security, compliance and governance.
 
-**[Practice questions](practice.en.md)** (50) · [Question bank (JSON)](questions.en.json) · [Official exam guide (PDF)](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf) · [Official sample questions](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf#page=11) · [All exams](../README.md)
+**[▶ Practice CCAR-P online](https://claude-guides.com/practice/#/ccar-p)** · [Practice questions on GitHub](practice.en.md) (50) · [Question bank (JSON)](questions.en.json) · [Official exam guide (PDF)](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf) · [Official sample questions](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf#page=11) · [All exams](../README.md)
 
 ## Exam format
 

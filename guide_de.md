@@ -2,6 +2,9 @@
 
 ## Studienleitfaden (basierend auf dem offiziellen Exam Guide)
 
+<!-- claude-guides-cta -->
+> **Online üben:** kostenlose Übungsfragen und Probeprüfungen mit Zeitlimit für alle fünf Claude-Zertifizierungen auf [claude-guides.com](https://claude-guides.com/de/) · [Praxistest mit 60 Fragen](https://claude-guides.com/practice/?lang=de#/ccar-f-practical)
+
 ---
 
 ## Einführung
@@ -2142,7 +2145,7 @@ Wenn Edit aufgrund eines nicht eindeutigen Textabgleichs fehlschlägt:
 
 > 60 Fragen zu 4 Szenarien. Format und Schwierigkeitsgrad entsprechen der echten Prüfung.
 > 
-> Alternativ können Sie diese Fragen in einer prüfungsähnlichen HTML-Datei üben: [Practical Test (EN)](https://paullarionov.github.io/claude-certified-architect/practical_test_en.html)
+> Alternativ können Sie diese Fragen in einer prüfungsähnlichen HTML-Datei üben: [Practical Test (EN)](https://claude-guides.com/practice/?lang=de#/ccar-f-practical)
 
 ## Szenario: Multi-Agent-Recherchesystem
 
@@ -3424,3 +3427,8 @@ Die folgenden angrenzenden Themen sind **NICHT** Teil der Prüfung:
 7. **Eskalation und menschliche Aufsicht (Human-in-the-Loop) verstehen** — wann eskaliert werden soll (Richtlinienlücken, expliziter Benutzerwunsch, Unfähigkeit, Fortschritte zu erzielen) und konfidenzbasierte Routing-Workflows.
 
 8. **Eine Übungsprüfung ablegen**, bevor Sie die echte Prüfung machen. Sie verwendet dieselben Szenarien und dasselbe Format.
+
+---
+
+<!-- claude-guides-cta -->
+> **Online üben:** kostenlose Übungsfragen und Probeprüfungen mit Zeitlimit für alle fünf Claude-Zertifizierungen auf [claude-guides.com](https://claude-guides.com/de/) · [Praxistest mit 60 Fragen](https://claude-guides.com/practice/?lang=de#/ccar-f-practical)

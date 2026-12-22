@@ -4,11 +4,13 @@ Anthropic's Claude certification program has five exams on three tracks. Each ex
 
 | Exam | Track and level | Who it is for | Fee | Practice |
 |---|---|---|---:|---:|
-| [CCAO-F](ccao-f/README.md) · Associate – Foundations | Associate · Foundations | Knowledge workers using Claude in day-to-day work | $99 | [50 questions](ccao-f/practice.en.md) |
-| [CCDV-F](ccdv-f/README.md) · Developer – Foundations | Developer · Foundations | Developers building on the Claude API, Agent SDK and Claude Code | $125 | [50 questions](ccdv-f/practice.en.md) |
-| [CCDV-P](ccdv-p/README.md) · Developer – Professional | Developer · Professional | Engineers running Claude systems in production | $175 | [50 questions](ccdv-p/practice.en.md) |
-| [CCAR-F](ccar-f/README.md) · Architect – Foundations | Architect · Foundations | Solution architects designing Claude applications | $125 | [60 questions](ccar-f/practice.en.md) |
-| [CCAR-P](ccar-p/README.md) · Architect – Professional | Architect · Professional | Technical leads who own Claude solutions end to end | $175 | [50 questions](ccar-p/practice.en.md) |
+| [CCAO-F](ccao-f/README.md) · Associate – Foundations | Associate · Foundations | Knowledge workers using Claude in day-to-day work | $99 | [Practice 50 online](https://claude-guides.com/practice/#/ccao-f) · [read](ccao-f/practice.en.md) |
+| [CCDV-F](ccdv-f/README.md) · Developer – Foundations | Developer · Foundations | Developers building on the Claude API, Agent SDK and Claude Code | $125 | [Practice 50 online](https://claude-guides.com/practice/#/ccdv-f) · [read](ccdv-f/practice.en.md) |
+| [CCDV-P](ccdv-p/README.md) · Developer – Professional | Developer · Professional | Engineers running Claude systems in production | $175 | [Practice 50 online](https://claude-guides.com/practice/#/ccdv-p) · [read](ccdv-p/practice.en.md) |
+| [CCAR-F](ccar-f/README.md) · Architect – Foundations | Architect · Foundations | Solution architects designing Claude applications | $125 | [Practice 60 online](https://claude-guides.com/practice/#/ccar-f) · [read](ccar-f/practice.en.md) |
+| [CCAR-P](ccar-p/README.md) · Architect – Professional | Architect · Professional | Technical leads who own Claude solutions end to end | $175 | [Practice 50 online](https://claude-guides.com/practice/#/ccar-p) · [read](ccar-p/practice.en.md) |
+
+**Practice in your browser:** [claude-guides.com/practice](https://claude-guides.com/practice/) keeps your progress, brings missed questions back and runs timed exams at the real pace. It is free and needs no sign-up.
 
 All five are proctored, last 120 minutes, pass at a scaled 720 out of 1,000 and stay valid for 12 months. Fees and formats come from the official exam guides as of December 2026; check the guide linked on each exam page before booking.
 

@@ -2,6 +2,9 @@
 
 ## 學習指南(依據官方考試指南)
 
+<!-- claude-guides-cta -->
+> **線上練習：** 在 [claude-guides.com](https://claude-guides.com/zh-tw/) 免費練習全部五項 Claude 認證考試的題目與限時模擬考試 · [60 題實作測驗](https://claude-guides.com/practice/?lang=zh-tw#/ccar-f-practical)
+
 ---
 
 ## 簡介
@@ -2142,7 +2145,7 @@ Main agent: keeps one line in context instead of 15 files
 
 > 涵蓋 4 個情境、共 60 道考題。格式與難度皆比照正式考試。
 > 
-> 此外,你也可以在類似考試的 HTML 檔案中練習這些考題:[Practical Test (EN)](https://paullarionov.github.io/claude-certified-architect/practical_test_en.html)
+> 此外,你也可以在類似考試的 HTML 檔案中練習這些考題:[Practical Test (EN)](https://claude-guides.com/practice/?lang=zh-tw#/ccar-f-practical)
 
 ## 情境:多代理研究系統
 
@@ -3424,3 +3427,8 @@ Main agent: keeps one line in context instead of 15 files
 7. **理解升級與人在迴路(human-in-the-loop)** — 何時該升級(政策缺口、使用者明確要求、無法取得進展)以及以信心為基礎的路由工作流程。
 
 8. 在正式考試前先**做一份模擬考**。它使用相同的情境與格式。
+
+---
+
+<!-- claude-guides-cta -->
+> **線上練習：** 在 [claude-guides.com](https://claude-guides.com/zh-tw/) 免費練習全部五項 Claude 認證考試的題目與限時模擬考試 · [60 題實作測驗](https://claude-guides.com/practice/?lang=zh-tw#/ccar-f-practical)

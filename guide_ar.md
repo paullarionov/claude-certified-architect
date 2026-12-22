@@ -2,6 +2,9 @@
 
 ## دليل الدراسة (بناءً على دليل الاختبار الرسمي)
 
+<!-- claude-guides-cta -->
+> **تدرّب عبر الإنترنت:** أسئلة تدريبية مجانية واختبارات موقوتة لامتحانات شهادات Claude الخمسة كلها على [claude-guides.com](https://claude-guides.com/ar/) · [اختبار عملي من 60 سؤالًا](https://claude-guides.com/practice/?lang=ar#/ccar-f-practical)
+
 ---
 
 ## المقدمة
@@ -2142,7 +2145,7 @@ Good: "Source A (2023) says 10%, source B (2024) says 15%. Likely +5% growth ove
 
 > ملاحظة: هذه الأسئلة مصممة لتدريبك على نمط التفكير المطلوب في الاختبار. ركز على سبب صحة الإجابة، لا على حفظ الحروف.
 > 
-> يمكنك أيضًا التدرب على هذه الأسئلة في صفحة HTML تحاكي الاختبار: [Practical Test (EN)](https://paullarionov.github.io/claude-certified-architect/practical_test_en.html)
+> يمكنك أيضًا التدرب على هذه الأسئلة في صفحة HTML تحاكي الاختبار: [Practical Test (EN)](https://claude-guides.com/practice/?lang=ar#/ccar-f-practical)
 
 ---
 
@@ -3418,3 +3421,8 @@ Good: "Source A (2023) says 10%, source B (2024) says 15%. Likely +5% growth ove
 7. **افهم التصعيد وإدخال الإنسان في الحلقة** — متى تصعّد: فجوات السياسة، طلب المستخدم الصريح، عدم القدرة على إحراز تقدم، وworkflows التوجيه حسب الثقة.
 
 8. **خذ اختبارًا تدريبيًا قبل الاختبار الحقيقي.** فهو يستخدم السيناريوهات والصيغة نفسها.
+
+---
+
+<!-- claude-guides-cta -->
+> **تدرّب عبر الإنترنت:** أسئلة تدريبية مجانية واختبارات موقوتة لامتحانات شهادات Claude الخمسة كلها على [claude-guides.com](https://claude-guides.com/ar/) · [اختبار عملي من 60 سؤالًا](https://claude-guides.com/practice/?lang=ar#/ccar-f-practical)

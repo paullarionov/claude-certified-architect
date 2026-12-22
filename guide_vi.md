@@ -2,6 +2,9 @@
 
 ## Hướng dẫn ôn tập (Dựa trên Hướng dẫn thi chính thức)
 
+<!-- claude-guides-cta -->
+> **Luyện tập trực tuyến:** câu hỏi luyện tập miễn phí và bài thi tính giờ cho cả năm kỳ thi chứng chỉ Claude tại [claude-guides.com](https://claude-guides.com/vi/) · [bài kiểm tra thực hành 60 câu](https://claude-guides.com/practice/?lang=vi#/ccar-f-practical)
+
 ---
 
 ## Giới thiệu
@@ -2142,7 +2145,7 @@ Khi Edit thất bại do khớp văn bản không duy nhất:
 
 > 60 câu hỏi trải dài trên 4 kịch bản. Định dạng và độ khó khớp với bài thi thật.
 > 
-> Ngoài ra, bạn có thể luyện tập các câu hỏi này trong một file HTML giống như bài thi: [Practical Test (EN)](https://paullarionov.github.io/claude-certified-architect/practical_test_en.html)
+> Ngoài ra, bạn có thể luyện tập các câu hỏi này trong một file HTML giống như bài thi: [Practical Test (EN)](https://claude-guides.com/practice/?lang=vi#/ccar-f-practical)
 
 ## Kịch bản: Hệ thống Nghiên cứu Đa tác nhân
 
@@ -3424,3 +3427,8 @@ Các chủ đề liên quan sau đây sẽ **KHÔNG** xuất hiện trong bài t
 7. **Hiểu về escalation và human-in-the-loop** — khi nào nên escalate (lỗ hổng chính sách, yêu cầu tường minh từ người dùng, không thể tiến triển) và các quy trình định tuyến dựa trên độ tin cậy.
 
 8. **Làm một bài thi thử** trước khi thi thật. Nó dùng cùng các kịch bản và định dạng.
+
+---
+
+<!-- claude-guides-cta -->
+> **Luyện tập trực tuyến:** câu hỏi luyện tập miễn phí và bài thi tính giờ cho cả năm kỳ thi chứng chỉ Claude tại [claude-guides.com](https://claude-guides.com/vi/) · [bài kiểm tra thực hành 60 câu](https://claude-guides.com/practice/?lang=vi#/ccar-f-practical)

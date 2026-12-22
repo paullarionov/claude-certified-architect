@@ -2,9 +2,9 @@
 
 Solution architects who design and ship production applications with Claude: agentic systems on the Claude Agent SDK, Claude Code in team and CI/CD workflows, MCP integrations, structured extraction and the trade-offs between them.
 
-**[Practice questions](practice.en.md)** (60) · [Question bank (JSON)](questions.en.json) · [Official exam guide (PDF)](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf) · [Official sample questions](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=28) · [All exams](../README.md)
+**[▶ Practice CCAR-F online](https://claude-guides.com/practice/#/ccar-f)** · [Practice questions on GitHub](practice.en.md) (60) · [Question bank (JSON)](questions.en.json) · [Official exam guide (PDF)](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf) · [Official sample questions](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=28) · [All exams](../README.md)
 
-The repository's [study guide](../../guide_en.md) covers this exam in 18 languages (see the [main page](../../README.md#study-guide)), with [interactive practical tests](https://paullarionov.github.io/claude-certified-architect/practical_test_en.html) and [Anki decks](../../anki/).
+The repository's [study guide](../../guide_en.md) covers this exam in 18 languages (see the [main page](../../README.md#study-guide)), with a [60-question practical test](https://claude-guides.com/practice/#/ccar-f-practical) in 9 languages and [Anki decks](../../anki/).
 
 ## Exam format
 

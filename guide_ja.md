@@ -3,6 +3,9 @@
 
 ## 学習ガイド（公式試験ガイドに基づく）
 
+<!-- claude-guides-cta -->
+> **オンラインで練習：** Claude の5つの認定試験すべてに対応した無料の練習問題と時間制限付きの模擬試験は [claude-guides.com](https://claude-guides.com/ja/) で · [60問の実践テスト](https://claude-guides.com/practice/?lang=ja#/ccar-f-practical)
+
 ---
 
 ## はじめに
@@ -2145,7 +2148,7 @@ def trim_order_fields(result):
 
 > 4つのシナリオにわたる60問。形式と難易度は実際の試験と一致しています。
 >
-> または、これらの問題をインタラクティブなHTML形式で練習できます: [練習テスト (JA)](https://paullarionov.github.io/claude-certified-architect/practical_test_ja.html)
+> または、これらの問題をインタラクティブなHTML形式で練習できます: [練習テスト (JA)](https://claude-guides.com/practice/?lang=ja#/ccar-f-practical)
 
 ## シナリオ：マルチエージェント調査システム
 
@@ -3426,3 +3429,8 @@ def trim_order_fields(result):
 7. **エスカレーションとヒューマンインザループを理解する** — エスカレーションするタイミング（ポリシーのギャップ、明示的なユーザーリクエスト、進展不可能）と信頼度ベースのルーティングワークフロー。
 
 8. **実際の試験前に模擬試験を受ける。** 同じシナリオと形式を使用します。
+
+---
+
+<!-- claude-guides-cta -->
+> **オンラインで練習：** Claude の5つの認定試験すべてに対応した無料の練習問題と時間制限付きの模擬試験は [claude-guides.com](https://claude-guides.com/ja/) で · [60問の実践テスト](https://claude-guides.com/practice/?lang=ja#/ccar-f-practical)

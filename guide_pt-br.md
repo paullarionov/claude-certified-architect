@@ -2,6 +2,9 @@
 
 ## Guia de Estudos (Baseado no Guia Oficial do Exame)
 
+<!-- claude-guides-cta -->
+> **Pratique online:** questões gratuitas e simulados cronometrados para as cinco certificações Claude em [claude-guides.com](https://claude-guides.com/pt-br/) · [teste prático com 60 questões](https://claude-guides.com/practice/?lang=pt-br#/ccar-f-practical)
+
 ---
 
 ## Introdução
@@ -2144,7 +2147,7 @@ Quando o Edit falha devido a correspondências de texto não únicas:
 
 > 60 questões cobrindo os cenários do exame. O formato e a dificuldade correspondem ao exame real.
 > 
-> Alternativamente, você pode praticar estas questões em uma interface HTML interativa: [Teste Prático (PT-BR)](https://paullarionov.github.io/claude-certified-architect/practical_test_pt-br.html)
+> Alternativamente, você pode praticar estas questões em uma interface HTML interativa: [Teste Prático (PT-BR)](https://claude-guides.com/practice/?lang=pt-br#/ccar-f-practical)
 
 ## Cenário: Sistema de Pesquisa Multi-Agente
 
@@ -3405,3 +3408,8 @@ Os seguintes tópicos correlatos **NÃO** serão cobrados no exame:
 - Benchmarks de desempenho ou métricas de comparação de modelos
 - Detalhes de implementação de cache de prompt (além de saber que ele existe)
 - Contagem detalhada de tokens ou algoritmos de tokenização
+
+---
+
+<!-- claude-guides-cta -->
+> **Pratique online:** questões gratuitas e simulados cronometrados para as cinco certificações Claude em [claude-guides.com](https://claude-guides.com/pt-br/) · [teste prático com 60 questões](https://claude-guides.com/practice/?lang=pt-br#/ccar-f-practical)

@@ -2,6 +2,9 @@
 
 ## Study Guide (Based on the Official Exam Guide)
 
+<!-- claude-guides-cta -->
+> **Practice online:** free practice questions and timed exams for all five Claude certification exams on [claude-guides.com](https://claude-guides.com/) · [60-question practical test](https://claude-guides.com/practice/#/ccar-f-practical)
+
 ---
 
 ## Introduction
@@ -2145,7 +2148,7 @@ When Edit fails due to a non-unique text match:
 
 > 60 questions across 4 scenarios. Format and difficulty match the real exam.
 > 
-> Alternatively, you can practice these questions in an exam-like HTML file: [Practical Test (EN)](https://paullarionov.github.io/claude-certified-architect/practical_test_en.html)
+> Alternatively, you can practice these questions in an exam-like HTML file: [Practical Test (EN)](https://claude-guides.com/practice/#/ccar-f-practical)
 
 ## Scenario: Multi-agent Research System
 
@@ -3427,3 +3430,8 @@ The following adjacent topics will **NOT** be on the exam:
 7. **Understand escalation and human-in-the-loop** — when to escalate (policy gaps, explicit user request, inability to make progress) and confidence-based routing workflows.
 
 8. **Take a practice exam** before the real one. It uses the same scenarios and format.
+
+---
+
+<!-- claude-guides-cta -->
+> **Practice online:** free practice questions and timed exams for all five Claude certification exams on [claude-guides.com](https://claude-guides.com/) · [60-question practical test](https://claude-guides.com/practice/#/ccar-f-practical)

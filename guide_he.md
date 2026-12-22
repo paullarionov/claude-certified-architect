@@ -2,6 +2,9 @@
 
 ## מדריך לימוד (מבוסס על מדריך המבחן הרשמי)
 
+<!-- claude-guides-cta -->
+> **תרגלו אונליין:** שאלות תרגול בחינם ומבחנים עם הגבלת זמן לכל חמשת מבחני ההסמכה של Claude באתר [claude-guides.com](https://claude-guides.com/he/) · [מבחן מעשי של 60 שאלות](https://claude-guides.com/practice/?lang=he#/ccar-f-practical)
+
 ---
 
 ## הקדמה
@@ -2145,7 +2148,7 @@ Good: "Source A (2023) says 10%, source B (2024) says 15%. Likely +5% growth ove
 
 > 60 שאלות על פני 4 תרחישים. הפורמט ורמת הקושי תואמים את המבחן האמיתי.
 > 
-> לחלופין, אפשר לתרגל את השאלות האלה בקובץ HTML בסגנון מבחן: [Practical Test (EN)](https://paullarionov.github.io/claude-certified-architect/practical_test_en.html)
+> לחלופין, אפשר לתרגל את השאלות האלה בקובץ HTML בסגנון מבחן: [Practical Test (EN)](https://claude-guides.com/practice/?lang=he#/ccar-f-practical)
 
 ## תרחיש: Multi-agent Research System
 
@@ -3433,3 +3436,8 @@ Good: "Source A (2023) says 10%, source B (2024) says 15%. Likely +5% growth ove
 > 📝 **על התרגום:** המדריך הזה הוא תרגום עברי של המדריך האנגלי `guide_en.md`, מותאם להישראלי-טכני. מונחים טכניים (CLAUDE.md, MCP, tool_use, וכו') נשמרו באנגלית לפי המוסכמה הישראלית. דוגמאות קוד, סכמות וערכי enum נשמרו באנגלית כיוון שהם תחביר API.
 >
 > תרומות לשיפור התרגום מתקבלות בברכה דרך [GitHub Issues](https://github.com/paullarionov/claude-certified-architect/issues).
+
+---
+
+<!-- claude-guides-cta -->
+> **תרגלו אונליין:** שאלות תרגול בחינם ומבחנים עם הגבלת זמן לכל חמשת מבחני ההסמכה של Claude באתר [claude-guides.com](https://claude-guides.com/he/) · [מבחן מעשי של 60 שאלות](https://claude-guides.com/practice/?lang=he#/ccar-f-practical)

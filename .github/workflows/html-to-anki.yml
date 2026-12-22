@@ -6,7 +6,7 @@ on:
     branches:
       - main
     paths:
-      - 'practical_test_*.html'
+      - 'exams/ccar-f/practical/*.json'
       - '.github/workflows/*anki*'
       - 'utils/*anki*'
 

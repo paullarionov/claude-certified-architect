@@ -6,6 +6,8 @@
 
 Back to the [CCAO-F overview](README.md).
 
+> **Practice these questions online:** [CCAO-F on claude-guides.com](https://claude-guides.com/practice/#/ccao-f) saves your progress, brings missed questions back for review and runs timed exams. Free, no sign-up.
+
 - [Domain 1. Task Definition and Prompting](#domain-1) · 8 questions
 - [Domain 2. Output Evaluation and Quality Control](#domain-2) · 10 questions
 - [Domain 3. Capability, Model, and Context Selection](#domain-3) · 7 questions
@@ -1392,3 +1394,7 @@ Sources: [Your responsibility](https://support.claude.com/en/articles/13364135-u
 Sources: [Security considerations](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills)
 
 </details>
+
+---
+
+> **Practice these questions online:** [CCAO-F on claude-guides.com](https://claude-guides.com/practice/#/ccao-f) saves your progress, brings missed questions back for review and runs timed exams. Free, no sign-up.

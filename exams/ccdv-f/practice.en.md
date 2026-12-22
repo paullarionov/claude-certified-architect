@@ -6,6 +6,8 @@
 
 Back to the [CCDV-F overview](README.md).
 
+> **Practice these questions online:** [CCDV-F on claude-guides.com](https://claude-guides.com/practice/#/ccdv-f) saves your progress, brings missed questions back for review and runs timed exams. Free, no sign-up.
+
 - [Domain 1. Agents and Workflows](#domain-1) · 9 questions
 - [Domain 2. Applications and Integration](#domain-2) · 10 questions
 - [Domain 3. Claude Code](#domain-3) · 4 questions
@@ -1402,3 +1404,7 @@ Sources: [Core Server Features](https://modelcontextprotocol.io/docs/2026-07-28/
 Sources: [Skills vs. MCP (Model Context Protocol)](https://support.claude.com/en/articles/12512176-what-are-skills) · [Core Server Features](https://modelcontextprotocol.io/docs/2026-07-28/learn/server-concepts.md) · [Tools](https://modelcontextprotocol.io/docs/2026-07-28/learn/server-concepts.md)
 
 </details>
+
+---
+
+> **Practice these questions online:** [CCDV-F on claude-guides.com](https://claude-guides.com/practice/#/ccdv-f) saves your progress, brings missed questions back for review and runs timed exams. Free, no sign-up.

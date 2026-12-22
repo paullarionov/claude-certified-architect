@@ -6,6 +6,8 @@
 
 Back to the [CCDV-P overview](README.md).
 
+> **Practice these questions online:** [CCDV-P on claude-guides.com](https://claude-guides.com/practice/#/ccdv-p) saves your progress, brings missed questions back for review and runs timed exams. Free, no sign-up.
+
 - [Domain 1. Advanced Agent Architecture and Orchestration](#domain-1) · 9 questions
 - [Domain 2. Production Integration, Reliability, and Knowledge Grounding](#domain-2) · 10 questions
 - [Domain 3. Observability and Production Monitoring](#domain-3) · 6 questions
@@ -1406,3 +1408,7 @@ Sources: [Interactive and automation modes](https://code.claude.com/docs/en/gith
 Sources: [Check that a policy is in force](https://code.claude.com/docs/en/managed-settings.md)
 
 </details>
+
+---
+
+> **Practice these questions online:** [CCDV-P on claude-guides.com](https://claude-guides.com/practice/#/ccdv-p) saves your progress, brings missed questions back for review and runs timed exams. Free, no sign-up.

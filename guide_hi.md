@@ -2,6 +2,9 @@
 
 ## स्टडी गाइड (आधिकारिक Exam Guide पर आधारित)
 
+<!-- claude-guides-cta -->
+> **ऑनलाइन अभ्यास करें:** Claude की पाँचों सर्टिफ़िकेशन परीक्षाओं के लिए मुफ़्त अभ्यास प्रश्न और टाइम्ड टेस्ट [claude-guides.com](https://claude-guides.com/hi/) पर · [60 प्रश्नों का प्रैक्टिकल टेस्ट](https://claude-guides.com/practice/?lang=hi#/ccar-f-practical)
+
 ---
 
 ## परिचय
@@ -2144,7 +2147,7 @@ Good: "Source A (2023) says 10%, source B (2024) says 15%. Likely +5% growth ove
 
 > 4 scenarios में 60 प्रश्न। Format और कठिनाई स्तर असली exam जैसा है।
 > 
-> आप इन प्रश्नों का अभ्यास exam जैसी HTML file में भी कर सकते हैं: [Practical Test (EN)](https://paullarionov.github.io/claude-certified-architect/practical_test_en.html)
+> आप इन प्रश्नों का अभ्यास exam जैसी HTML file में भी कर सकते हैं: [Practical Test (EN)](https://claude-guides.com/practice/?lang=hi#/ccar-f-practical)
 
 ## Scenario: Multi-agent Research System
 
@@ -3426,3 +3429,8 @@ Good: "Source A (2023) says 10%, source B (2024) says 15%. Likely +5% growth ove
 7. **Escalation और human-in-the-loop को समझें** — कब escalate करना है (policy में कमियाँ, user की स्पष्ट माँग, आगे न बढ़ पाना) और confidence-आधारित routing workflows।
 
 8. **असली exam से पहले एक practice exam दें।** इसमें वही scenarios और format होते हैं।
+
+---
+
+<!-- claude-guides-cta -->
+> **ऑनलाइन अभ्यास करें:** Claude की पाँचों सर्टिफ़िकेशन परीक्षाओं के लिए मुफ़्त अभ्यास प्रश्न और टाइम्ड टेस्ट [claude-guides.com](https://claude-guides.com/hi/) पर · [60 प्रश्नों का प्रैक्टिकल टेस्ट](https://claude-guides.com/practice/?lang=hi#/ccar-f-practical)

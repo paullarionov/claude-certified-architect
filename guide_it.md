@@ -2,6 +2,9 @@
 
 ## Guida allo Studio (Basata sulla Guida Ufficiale all'Esame)
 
+<!-- claude-guides-cta -->
+> **Esercitati online:** domande di pratica gratuite e simulazioni d'esame a tempo per tutte e cinque le certificazioni Claude su [claude-guides.com](https://claude-guides.com/it/) · [test pratico di 60 domande](https://claude-guides.com/practice/?lang=it#/ccar-f-practical)
+
 ---
 
 ## Introduzione
@@ -2256,7 +2259,7 @@ Quando `Edit` fallisce per match non univoco:
 
 > 60 domande distribuite su 4 scenari. Il formato e la difficoltà corrispondono a quelli dell'esame reale.
 >
-> In alternativa, puoi esercitarti con queste domande in un file HTML simile a un esame: [Test Pratico (EN)](https://paullarionov.github.io/claude-certified-architect/practical_test_en.html)
+> In alternativa, puoi esercitarti con queste domande in un file HTML simile a un esame: [Test Pratico (EN)](https://claude-guides.com/practice/?lang=it#/ccar-f-practical)
 
 ## Scenario: Sistema di Ricerca Multiagente
 
@@ -3541,3 +3544,8 @@ I seguenti argomenti correlati **NON** saranno presenti all'esame:
 7. **Comprendi escalation e supervisione umana (*human-in-the-loop*)** — quando effettuare un'escalation (lacune nelle policy, richiesta esplicita di un operatore umano, impossibilità di progredire) e come progettare flussi di instradamento basati sulla confidenza.
 
 8. **Sostieni un esame di prova** prima di affrontare quello reale. Utilizza gli stessi scenari e lo stesso formato dell'esame ufficiale.
+
+---
+
+<!-- claude-guides-cta -->
+> **Esercitati online:** domande di pratica gratuite e simulazioni d'esame a tempo per tutte e cinque le certificazioni Claude su [claude-guides.com](https://claude-guides.com/it/) · [test pratico di 60 domande](https://claude-guides.com/practice/?lang=it#/ccar-f-practical)

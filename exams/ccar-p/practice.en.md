@@ -6,6 +6,8 @@
 
 Back to the [CCAR-P overview](README.md).
 
+> **Practice these questions online:** [CCAR-P on claude-guides.com](https://claude-guides.com/practice/#/ccar-p) saves your progress, brings missed questions back for review and runs timed exams. Free, no sign-up.
+
 - [Domain 1. Solution Design and Architecture](#domain-1) · 9 questions
 - [Domain 2. Claude Models, Prompting, and Context Engineering](#domain-2) · 6 questions
 - [Domain 3. Integration](#domain-3) · 11 questions
@@ -1405,3 +1407,7 @@ Sources: [Stream responses](https://code.claude.com/docs/en/headless.md) · [Get
 Sources: [Code Review](https://code.claude.com/docs/en/code-review.md)
 
 </details>
+
+---
+
+> **Practice these questions online:** [CCAR-P on claude-guides.com](https://claude-guides.com/practice/#/ccar-p) saves your progress, brings missed questions back for review and runs timed exams. Free, no sign-up.

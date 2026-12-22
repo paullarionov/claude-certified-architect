@@ -2,6 +2,9 @@
 
 ## 학습 가이드(공식 시험 가이드 기반)
 
+<!-- claude-guides-cta -->
+> **온라인으로 연습하기:** Claude 인증 시험 5종 모두를 위한 무료 연습 문제와 시간 제한 모의고사: [claude-guides.com](https://claude-guides.com/ko/) · [60문항 실전 테스트](https://claude-guides.com/practice/?lang=ko#/ccar-f-practical)
+
 ---
 
 ## 소개
@@ -2144,7 +2147,7 @@ Edit이 고유하지 않은 텍스트 일치 때문에 실패할 때:
 
 > 4개 시나리오에 걸친 60개 문제입니다. 형식과 난이도는 실제 시험과 일치합니다.
 > 
-> 또는 시험과 유사한 HTML 파일에서 이 문제들을 연습할 수 있습니다: [Practical Test (KO)](https://paullarionov.github.io/claude-certified-architect/practical_test_ko.html)
+> 또는 시험과 유사한 HTML 파일에서 이 문제들을 연습할 수 있습니다: [Practical Test (KO)](https://claude-guides.com/practice/?lang=ko#/ccar-f-practical)
 
 ## 시나리오: Multi-Agent Research System
 
@@ -3426,3 +3429,8 @@ Edit이 고유하지 않은 텍스트 일치 때문에 실패할 때:
 7. **escalation과 human-in-the-loop를 이해하세요** — 언제 escalation할지(정책 공백, 명시적 사용자 요청, 진행 불가)와 confidence 기반 routing workflow를 익힙니다.
 
 8. **실제 시험 전에 연습 시험을 보세요.** 같은 시나리오와 형식을 사용합니다.
+
+---
+
+<!-- claude-guides-cta -->
+> **온라인으로 연습하기:** Claude 인증 시험 5종 모두를 위한 무료 연습 문제와 시간 제한 모의고사: [claude-guides.com](https://claude-guides.com/ko/) · [60문항 실전 테스트](https://claude-guides.com/practice/?lang=ko#/ccar-f-practical)

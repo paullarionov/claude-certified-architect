@@ -2,6 +2,9 @@
 
 ## Guide d'étude (basé sur le guide officiel de l'examen)
 
+<!-- claude-guides-cta -->
+> **Entraînez-vous en ligne :** questions d'entraînement gratuites et examens blancs chronométrés pour les cinq certifications Claude sur [claude-guides.com](https://claude-guides.com/fr/) · [test pratique de 60 questions](https://claude-guides.com/practice/?lang=fr#/ccar-f-practical)
+
 ---
 
 ## Introduction
@@ -2142,7 +2145,7 @@ Lorsque Edit échoue en raison d'une correspondance de texte non unique :
 
 > 60 questions réparties sur 4 scénarios. Le format et la difficulté correspondent au véritable examen.
 >
-> Vous pouvez également vous entraîner sur ces questions dans un fichier HTML de type examen : [Test pratique (FR)](https://paullarionov.github.io/claude-certified-architect/practical_test_fr.html)
+> Vous pouvez également vous entraîner sur ces questions dans un fichier HTML de type examen : [Test pratique (FR)](https://claude-guides.com/practice/?lang=fr#/ccar-f-practical)
 
 ## Scénario : Système de recherche multi-agents
 
@@ -3425,12 +3428,7 @@ Les sujets adjacents suivants ne seront **PAS** à l'examen :
 
 8. **Passer un examen blanc** avant le vrai. Il utilise les mêmes scénarios et le même format.
 
+---
 
-
-
-
-
-
-
-
-
+<!-- claude-guides-cta -->
+> **Entraînez-vous en ligne :** questions d'entraînement gratuites et examens blancs chronométrés pour les cinq certifications Claude sur [claude-guides.com](https://claude-guides.com/fr/) · [test pratique de 60 questions](https://claude-guides.com/practice/?lang=fr#/ccar-f-practical)

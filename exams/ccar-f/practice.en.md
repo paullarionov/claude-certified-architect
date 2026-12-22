@@ -6,6 +6,8 @@
 
 Back to the [CCAR-F overview](README.md).
 
+> **Practice these questions online:** [CCAR-F on claude-guides.com](https://claude-guides.com/practice/#/ccar-f) saves your progress, brings missed questions back for review and runs timed exams. Free, no sign-up.
+
 - [Domain 1. Agentic Architecture & Orchestration](#domain-1) · 16 questions
 - [Domain 2. Tool Design & MCP Integration](#domain-2) · 11 questions
 - [Domain 3. Claude Code Configuration & Workflows](#domain-3) · 12 questions
@@ -1661,3 +1663,7 @@ Sources: [Basic hallucination minimization strategies](https://platform.claude.c
 Sources: [Basic hallucination minimization strategies](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations.md) · [Advanced techniques](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations.md)
 
 </details>
+
+---
+
+> **Practice these questions online:** [CCAR-F on claude-guides.com](https://claude-guides.com/practice/#/ccar-f) saves your progress, brings missed questions back for review and runs timed exams. Free, no sign-up.
