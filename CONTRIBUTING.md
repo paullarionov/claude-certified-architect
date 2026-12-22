@@ -32,3 +32,7 @@ python3 utils/build_exam_pages.py
 ## Wrong answer?
 
 Open an issue with the "Wrong answer" template. Include the question id and the page that contradicts it.
+
+## License of contributions
+
+This repository is licensed under [CC BY-NC 4.0](LICENSE). By opening a pull request you agree that your contribution is published under the same license, and you also allow the maintainer to use it in Claude Guides (claude-guides.com), including in its paid features, without the non-commercial restriction.

@@ -145,6 +145,10 @@ Each exam page also lists the courses that match each of its domains.
 - **Practice questions:** see [CONTRIBUTING.md](CONTRIBUTING.md). Questions recalled from a real exam are not accepted.
 - **Found a wrong answer?** [Report it](https://github.com/paullarionov/claude-certified-architect/issues/new?template=wrong-answer.yml).
 
+## License
+
+The study guide, practice questions, practical tests, ebooks and Anki decks are licensed under [Creative Commons Attribution-NonCommercial 4.0](LICENSE) (CC BY-NC 4.0). You can share and adapt them for non-commercial use, such as your own study, a study group or a free course, as long as you credit this repository. Selling them or using them in a paid product needs the maintainer's permission.
+
 ## Maintainer
 
 **Paul Larionov**, Lead Engineer working on applied AI and agentic engineering with Claude Code and MCP.
