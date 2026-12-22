@@ -579,14 +579,14 @@ Sources: [Link traces to your application](https://code.claude.com/docs/en/agent
 
 ### ccdv-p-021
 
-*You reconcile token totals from OpenTelemetry. Every Messages request has an SDK CLIENT span and an API SERVER span, and the dashboard doubles usage.*
+*You reconcile token totals from OpenTelemetry. Every Messages request has an SDK CLIENT span and an API SERVER span, both named anthropic.messages.create, and the API adds anthropic.model_request spans under the SERVER span. The dashboard doubles usage.*
 
 **Which aggregation corrects these paired requests?**
 
 - **A.** Deduplicate by model name alone
 - **B.** Sum all spans named anthropic.messages.create
 - **C.** Add the parent total to its children
-- **D.** Sum the API SERVER spans once per request
+- **D.** Sum only the anthropic.model_request spans
 
 <details>
 <summary>Answer</summary>
@@ -594,9 +594,9 @@ Sources: [Link traces to your application](https://code.claude.com/docs/en/agent
 **Correct: D**
 
 - ❌ **A.** Distinct requests to one model would collapse.
-- ❌ **B.** Both layers use that name.
+- ❌ **B.** Both the SDK and the API spans use that name, so each request is counted twice.
 - ❌ **C.** The same tokens enter both totals.
-- ✅ **D.** To count tokens once, sum one source per request: when a Messages request has both an SDK `CLIENT` span and an API `SERVER` span (both named `anthropic.messages.create`), sum the API spans.
+- ✅ **D.** To count each token once, sum usage on the API's anthropic.model_request spans (plus compaction and outcome-evaluation spans). The SDK CLIENT span counts only for requests that have no API spans.
 
 Sources: [Counting tokens](https://platform.claude.com/docs/en/manage-claude/opentelemetry.md)
 
