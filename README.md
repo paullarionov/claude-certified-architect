@@ -122,7 +122,6 @@ Each exam page also lists the courses that match each of its domains.
 
 ## More on claude-guides.com
 
-- [Claude Code cheatsheet](https://claude-guides.com/cheatsheet.html): shortcuts, slash commands, flags and MCP setup on one page, in 30 languages
 - [Practice questions explained](https://claude-guides.com/blog/claude-certified-architect-practice-questions.html): how the Architect exam scenarios are built
 - [Blog](https://claude-guides.com/blog/): guides to agents, hooks, skills, MCP and token limits
 
