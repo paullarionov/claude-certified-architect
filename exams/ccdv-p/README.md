@@ -12,7 +12,7 @@ From the official exam guide (blueprint of November 2026). Check the guide befor
 |---|---|
 | Level | Developer · Professional |
 | Items | 70 (60 scored, 10 unscored) |
-| Item format | Scenario-based multiple choice and multiple response |
+| Item format | Scenario-based multiple choice and multiple response; each item states how many responses to select |
 | Time limit | 120 minutes |
 | Delivery | Proctored, online or at a test center |
 | Passing score | 720 on a 100–1,000 scale |

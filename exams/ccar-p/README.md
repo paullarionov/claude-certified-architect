@@ -12,7 +12,7 @@ From the official exam guide (blueprint of December 7, 2026). Check the guide be
 |---|---|
 | Level | Architect · Professional |
 | Items | 70 (60 scored, 10 unscored) |
-| Item format | Scenario-based multiple choice |
+| Item format | Scenario-based multiple choice; each item states how many responses to select |
 | Time limit | 120 minutes |
 | Delivery | Proctored, online or at a test center |
 | Passing score | 720 on a 100–1,000 scale |

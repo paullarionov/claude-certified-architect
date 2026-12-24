@@ -4,6 +4,8 @@ Developers who integrate Claude through the Messages API and SDKs, build agents 
 
 **[▶ Practice CCDV-F online](https://claude-guides.com/practice/#/ccdv-f)** · [Exam page and study plan](https://claude-guides.com/exams/ccdv-f/) · [Practice questions on GitHub](practice.en.md) (50) · [Question bank (JSON)](questions.en.json) · [Official exam guide (PDF)](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf) · [Official sample questions](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf#page=9) · [All exams](../README.md)
 
+**Study guide:** [CCDV-F study guide in English](guide.en.md)
+
 ## Exam format
 
 From the official exam guide (blueprint of December 7, 2026). Check the guide before booking: Anthropic may change these details.
@@ -12,7 +14,7 @@ From the official exam guide (blueprint of December 7, 2026). Check the guide be
 |---|---|
 | Level | Developer · Foundations |
 | Items | 70 (60 scored, 10 unscored) |
-| Item format | Scenario-based multiple choice |
+| Item format | Scenario-based multiple choice; each item states how many responses to select |
 | Time limit | 120 minutes |
 | Delivery | Proctored, online or at a test center |
 | Passing score | 720 on a 100–1,000 scale |

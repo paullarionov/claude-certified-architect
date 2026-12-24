@@ -62,6 +62,8 @@ All five are proctored, last 120 minutes, pass at 720 out of 1,000 and stay vali
 
 In 18 languages, written for **CCAR-F (Architect – Foundations)**: API basics, tool use, agentic loops, MCP, Claude Code, prompt engineering, context management and reliability. Much of it also prepares you for CCDV-F. Read it on GitHub, as PDF or EPUB, then test yourself with the [CCAR-F practice questions](https://claude-guides.com/practice/#/ccar-f) in the trainer.
 
+Study guides for CCAO-F and CCDV-F are in English: [CCAO-F study guide](exams/ccao-f/guide.en.md) for Claude app users, [CCDV-F study guide](exams/ccdv-f/guide.en.md) for developers.
+
 | Language | Site | Read the guide |
 |---|---|---|
 | English | [Open](https://claude-guides.com/) | [guide_en.md](guide_en.md) · [PDF](pdf/guide_en.pdf) · [EPUB](epub/guide_en.epub) |
