@@ -17,7 +17,7 @@ Die Prüfungsfragen basieren auf realistischen Praxisszenarien: dem Aufbau agent
 
 ## Zielgruppe
 
-Die ideale Zielgruppe sind Solution Architects, die produktive Anwendungen mit Claude entwerfen und ausliefern. Empfohlen werden mindestens 6 Monate praktische Erfahrung mit:
+Die ideale Zielgruppe sind **Solution Architects**, die produktive Anwendungen mit Claude entwerfen und ausliefern. Empfohlen werden mindestens 6 Monate praktische Erfahrung mit:
 
 - **Claude Agent SDK** — Multi-Agent-Orchestrierung, Delegation an Subagents, Tool-Integration, Lifecycle-Hooks
 - **Claude Code** — CLAUDE.md, MCP-Server, Agent Skills, Planungsmodus
@@ -1126,8 +1126,11 @@ Die Message Batches API erlaubt es, Batches von Anfragen zur asynchronen Verarbe
 |---|---|
 | Ersparnis | **50 %** im Vergleich zu synchronen Aufrufen |
 | Verarbeitungsfenster | Bis zu **24 Stunden** (keine Latenz-SLA-Garantie) |
+| Größenlimit pro Batch | **100.000** Anfragen oder **256 MB** pro Batch, je nachdem, was zuerst erreicht wird |
 | Mehrstufiger Tool-Aufruf (Multi-Turn) | **Nicht unterstützt** (eine Anfrage = eine Antwort) |
 | Korrelation | Feld `custom_id` zur Verknüpfung von Anfrage und Antwort |
+
+Aufträge, die das Größenlimit eines Batches überschreiten, müssen auf mehrere Batches aufgeteilt werden.
 
 ## 7.2 Wann die Batch API vs. die synchrone API verwenden
 

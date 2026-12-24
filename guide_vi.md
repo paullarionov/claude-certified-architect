@@ -1126,8 +1126,11 @@ Message Batches API cho phép bạn gửi các batch yêu cầu để xử lý b
 |---|---|
 | Tiết kiệm | **50%** so với các lệnh gọi đồng bộ |
 | Cửa sổ xử lý | Lên đến **24 giờ** (không có cam kết SLA về latency) |
+| Giới hạn kích thước batch | **100.000** yêu cầu hoặc **256 MB** mỗi batch, tùy giới hạn nào đạt trước |
 | Tool calling nhiều lượt | **Không được hỗ trợ** (một yêu cầu = một phản hồi) |
 | Tương quan | Trường `custom_id` để liên kết yêu cầu và phản hồi |
+
+Các tác vụ vượt quá giới hạn kích thước batch phải được chia thành nhiều batch.
 
 ## 7.2 Khi nào dùng Batch API so với Synchronous API
 

@@ -1126,8 +1126,11 @@ La Message Batches API vous permet de soumettre des lots de requêtes pour un tr
 |---|---|
 | Économies | **50 %** par rapport aux appels synchrones |
 | Fenêtre de traitement | Jusqu'à **24 heures** (aucune garantie de SLA de latence) |
+| Taille maximale d'un lot | **100 000** requêtes ou **256 Mo** par lot, selon la limite atteinte en premier |
 | Appels d'outils multi-tours | **Non pris en charge** (une requête = une réponse) |
 | Corrélation | Champ `custom_id` pour relier requête et réponse |
+
+Les tâches qui dépassent la taille maximale d'un lot doivent être réparties sur plusieurs lots.
 
 ## 7.2 Quand utiliser la Batch API vs l'API synchrone
 

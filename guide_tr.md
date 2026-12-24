@@ -391,7 +391,7 @@ options = ClaudeAgentOptions(agents={"customer_support": customer_support_agent}
 - Sonuçları kullanıcıya iletmek
 
 **Kritik ilke: alt-ajanların bağlamı yalıtılmıştır.**
-- Alt-ajanlar koordinatörün konuşma geçmişini otomatik olarak devralmaz
+- Alt-ajanlar koordinatörün konuşma geçmişini otomatik olarak **devralmaz**
 - Gerekli tüm bağlam, alt-ajan prompt'una **açıkça aktarılmalıdır**
 - Alt-ajanlar çağrılar arasında bellek paylaşmaz
 - Tüm iletişim koordinatör üzerinden akar (gözlemlenebilirlik ve hata denetimi için)
@@ -1123,8 +1123,11 @@ Message Batches API, istek gruplarını asenkron olarak işlenmek üzere gönder
 |---|---|
 | Tasarruf | Eşzamanlı çağrılara kıyasla **50%** |
 | İşleme penceresi | En fazla **24 saat** (gecikme için SLA garantisi yoktur) |
+| Batch boyut sınırı | Batch başına **100.000** istek veya **256 MB**, hangisine önce ulaşılırsa |
 | Çok turlu araç çağırma | **Desteklenmez** (bir istek = bir yanıt) |
 | Korelasyon | İsteği ve yanıtı ilişkilendirmek için `custom_id` alanı |
+
+Batch boyut sınırını aşan işler birden fazla batch'e bölünmelidir.
 
 ## 7.2 Batch API ile eşzamanlı API ne zaman kullanılmalı?
 

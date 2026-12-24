@@ -11,11 +11,11 @@
         "A": "Reenviar a pergunta original sem alterações",
         "B": "Aguardar uma segunda resposta HTTP sem enviar resultados",
         "C": "Encerrar sempre que houver algum texto",
-        "D": "Ramificar em tool_use e devolver o resultado da ferramenta correspondente"
+        "D": "Ramificar com base em tool_use e devolver o resultado da ferramenta correspondente"
       },
       "explanations": {
         "A": "Isso descarta a ação solicitada.",
-        "B": "O cliente ainda deve a consulta.",
+        "B": "O cliente ainda precisa executar a consulta.",
         "C": "O texto pode acompanhar uma solicitação de ferramenta pendente.",
         "D": "Um stop_reason igual a tool_use significa que Claude aguarda uma ferramenta do cliente: execute-a, anexe a resposta sem alterações como turno do assistente e envie uma mensagem do usuário com um tool_result para cada bloco tool_use, associado pelo tool_use_id."
       }
@@ -37,7 +37,7 @@
       }
     },
     "ccar-f-003": {
-      "scenario": "Você executa buscas no servidor para um arquivo marítimo. A API retorna pause_turn sem um contêiner, e o seu loop descarta o estado parcial da busca.",
+      "scenario": "Você executa buscas do lado do servidor para um acervo marítimo. A API retorna pause_turn sem um contêiner, e o seu loop descarta o estado parcial da busca.",
       "question": "Qual requisição dá continuidade a esse turno?",
       "options": {
         "A": "Reenviar os blocos do assistente sem alterações e com as mesmas ferramentas",
@@ -49,15 +49,15 @@
         "A": "Em pause_turn, o loop de ferramentas do servidor atingiu seu limite de iterações (10 por padrão). Adicione o conteúdo da resposta sem alterações como mensagem do assistente, incluindo os blocos server_tool_use não resolvidos, e reenvie com as mesmas ferramentas, sem mensagem do usuário depois dela.",
         "B": "Isso descarta o estado da ferramenta do servidor.",
         "C": "O trabalho pendente pertence ao servidor.",
-        "D": "A continuação documentada exige que não haja mensagem do usuário no meio."
+        "D": "A continuação documentada não admite uma mensagem do usuário intermediária."
       }
     },
     "ccar-f-004": {
-      "scenario": "Você projeta uma auditoria de compilador. Três análises independentes de alvos geram traces extensos, mas o coordenador precisa apenas das incompatibilidades e dos locais das provas.",
+      "scenario": "Você projeta uma auditoria de compilador. Três análises independentes de alvos geram traces extensos, mas o coordenador precisa apenas das incompatibilidades e dos locais que as comprovam.",
       "question": "Qual arquitetura limita o contexto do coordenador?",
       "options": {
         "A": "Fazer fork depois de carregar todos os traces",
-        "B": "Reproduzir todos os traces no coordenador",
+        "B": "Reenviar todos os traces ao coordenador",
         "C": "Pedir resumos a workers isolados",
         "D": "Designar três workers para reler o mesmo alvo"
       },
@@ -69,7 +69,7 @@
       }
     },
     "ccar-f-005": {
-      "scenario": "Você orquestra um orçamento de restauração. Um worker de materiais precisa das dimensões exatas produzidas por um worker de vistoria, mas o início em paralelo leva a quantidades estimadas no chute.",
+      "scenario": "Você orquestra um orçamento de restauração. Um worker de materiais precisa das dimensões exatas produzidas por um worker de vistoria, mas o início em paralelo leva a quantidades baseadas em palpites.",
       "question": "Qual mudança preserva a dependência?",
       "options": {
         "A": "Enviar a vistoria antes da estimativa",
@@ -78,7 +78,7 @@
         "D": "Tirar a média de várias estimativas especulativas"
       },
       "explanations": {
-        "A": "A orientação da Anthropic sobre chamadas paralelas diz que chamadas cujos parâmetros dependem de resultados anteriores devem rodar em sequência, nunca em paralelo com valores chutados ou provisórios, então a vistoria precisa terminar antes de a estimativa começar.",
+        "A": "A orientação da Anthropic sobre chamadas paralelas diz que chamadas cujos parâmetros dependem de resultados anteriores devem rodar em sequência, nunca em paralelo com valores presumidos ou provisórios, então a vistoria precisa terminar antes de a estimativa começar.",
         "B": "Um título não fornece dimensões.",
         "C": "Todos os workers continuam sem a vistoria.",
         "D": "Concordância não substitui medição."
@@ -86,7 +86,7 @@
     },
     "ccar-f-006": {
       "scenario": "Você cria um agente com o SDK para auditorias de acessibilidade. Um worker novo testa o tema errado porque o tema escolhido e a fixture existem apenas nas mensagens do pai.",
-      "question": "Qual mudança fornece o contexto que falta da forma mais restrita?",
+      "question": "Qual mudança fornece o contexto que falta da forma mais pontual?",
       "options": {
         "A": "Repetir a mesma delegação vaga",
         "B": "Incluir o tema e o caminho da fixture no prompt de delegação",
@@ -97,7 +97,7 @@
         "A": "Os fatos que diferenciam o caso continuam ausentes.",
         "B": "Um subagente que não é fork começa do zero, sem o histórico da conversa do pai; a string de prompt da ferramenta Agent é o único conteúdo passado pelo pai, então caminhos de arquivo e decisões como o tema escolhido devem ir nesse prompt.",
         "C": "O worker não tem a conversa do pai.",
-        "D": "Acesso não identifica a fixture escolhida."
+        "D": "Ter acesso não identifica a fixture escolhida."
       }
     },
     "ccar-f-007": {
@@ -123,10 +123,10 @@
         "A": "Verificar o estado do registro em PreToolUse e negar chamadas não aprovadas",
         "B": "Revisar o subtipo do resultado final",
         "C": "Incluir a regra apenas no prompt do agente",
-        "D": "Verificar em PostToolUse e registrar as violações"
+        "D": "Verificar em PostToolUse e registrar as violações em log"
       },
       "explanations": {
-        "A": "PreToolUse dispara antes de a ferramenta rodar, e um callback que retorna permissionDecision \"deny\" interrompe a chamada, então a verificação no registro bloqueia a publicação não aprovada antes de qualquer efeito colateral; onFailure \"block\" também bloqueia se a verificação travar.",
+        "A": "PreToolUse dispara antes de a ferramenta rodar, e um callback que retorna permissionDecision \"deny\" interrompe a chamada, então a verificação no registro bloqueia a publicação não aprovada antes de qualquer efeito colateral; onFailure \"block\" também bloqueia se a própria verificação falhar com erro.",
         "B": "O status de conclusão não autoriza uma ação anterior.",
         "C": "Seguir instruções não garante uma verificação obrigatória no registro.",
         "D": "A publicação já aconteceu."
@@ -134,7 +134,7 @@
     },
     "ccar-f-009": {
       "scenario": "Você integra um assistente de design do SDK a um console com operadores. Uma solicitação de ferramenta pendente exige uma decisão humana, mas o console apenas registra as solicitações e as aceita automaticamente.",
-      "question": "Qual mudança torna a transferência efetiva?",
+      "question": "Qual mudança torna o repasse ao operador eficaz?",
       "options": {
         "A": "Encaminhar o callback ao operador",
         "B": "Notificar o operador após a execução",
@@ -159,7 +159,7 @@
       },
       "explanations": {
         "A": "Registrar em log não substitui os argumentos.",
-        "B": "Adiar descarta a entrada reescrita.",
+        "B": "Usar defer descarta a entrada reescrita.",
         "C": "A gravação atual já usou seus argumentos.",
         "D": "O SDK ignora updatedInput a menos que ele esteja dentro de hookSpecificOutput (com hookEventName); combiná-lo com permissionDecision \"ask\" mostra a entrada reescrita ao usuário para aprovação, enquanto \"defer\" a descartaria."
       }
@@ -168,9 +168,9 @@
       "scenario": "Você implementa hooks de auditoria do SDK para uma ferramenta. Um matcher de PreToolUse que contém o nome do arquivo-alvo nunca dispara, embora a ferramenta Write receba esse caminho.",
       "question": "Qual mudança corrige a seleção do evento?",
       "options": {
-        "A": "Corresponder à extensão do arquivo",
-        "B": "Corresponder a Write e inspecionar o caminho no callback",
-        "C": "Corresponder ao identificador da sessão",
+        "A": "Usar a extensão do arquivo como matcher",
+        "B": "Usar Write como matcher e inspecionar o caminho no callback",
+        "C": "Usar o identificador da sessão como matcher",
         "D": "Usar o nome de arquivo absoluto completo como matcher"
       },
       "explanations": {
@@ -181,19 +181,19 @@
       }
     },
     "ccar-f-012": {
-      "scenario": "Você arquiteta um pipeline de conversão de legendas. Cada fase tem um contrato de entrada fixo e os editores precisam inspecionar a transcrição antes da tradução, mas uma execução única pula a inspeção.",
+      "scenario": "Você projeta a arquitetura de um pipeline de conversão de legendas. Cada fase tem um contrato de entrada fixo e os editores precisam inspecionar a transcrição antes da tradução, mas uma execução única pula a inspeção.",
       "question": "Qual decomposição permite a inspeção obrigatória?",
       "options": {
         "A": "Adicionar um segundo tradutor após a conclusão",
         "B": "Pedir as duas fases em uma única resposta",
         "C": "Traduzir palpites independentes antes da transcrição",
-        "D": "Separar transcrição e tradução em chamadas intercaladas por aprovação"
+        "D": "Separar transcrição e tradução em chamadas com uma aprovação entre elas"
       },
       "explanations": {
         "A": "Nenhum ponto de verificação antes da tradução é criado.",
         "B": "A inspeção não consegue interromper a saída combinada.",
         "C": "A tradução depende de um texto validado.",
-        "D": "A Anthropic recomenda o encadeamento de prompts explícito, com chamadas de API sequenciais e separadas, quando você precisa inspecionar saídas intermediárias ou impor uma estrutura de pipeline; cada etapa é uma chamada própria, então você pode revisar a transcrição antes de a tradução rodar."
+        "D": "A Anthropic recomenda o encadeamento explícito de prompts, com chamadas de API sequenciais e separadas, quando você precisa inspecionar saídas intermediárias ou impor uma estrutura de pipeline; cada etapa é uma chamada própria, então você pode revisar a transcrição antes de a tradução rodar."
       }
     },
     "ccar-f-013": {
@@ -224,23 +224,23 @@
       "explanations": {
         "A": "A recência continua definindo a seleção.",
         "B": "Um título não restaura o histórico.",
-        "C": "continue escolhe a sessão mais recente no diretório atual, enquanto resume recebe um ID de sessão específico, o que a documentação diz ser necessário quando há várias sessões ou quando você precisa de uma que não seja a mais recente.",
+        "C": "A opção continue escolhe a sessão mais recente no diretório atual, enquanto resume recebe um ID de sessão específico, o que a documentação diz ser necessário quando há várias sessões ou quando você precisa de uma que não seja a mais recente.",
         "D": "Vários históricos compartilham esse diretório."
       }
     },
     "ccar-f-015": {
-      "scenario": "Você compara duas estratégias de migração em um assistente do SDK. Ambas precisam da discussão aprovada como contexto, mas nenhum dos testes pode acrescentar mensagens à conversa de base.",
+      "scenario": "Você compara duas estratégias de migração em um assistente do SDK. Ambas precisam da discussão aprovada como contexto, mas nenhum dos experimentos pode acrescentar mensagens à conversa de base.",
       "question": "Qual abordagem preserva a conversa de base?",
       "options": {
         "A": "Iniciar duas sessões vazias",
-        "B": "Fazer fork de cada teste a partir do ID da base",
-        "C": "Continuar o teste mais recente para o segundo",
-        "D": "Retomar a base nos dois testes"
+        "B": "Fazer fork de cada experimento a partir do ID da base",
+        "C": "Continuar o experimento mais recente para o segundo",
+        "D": "Retomar a base nos dois experimentos"
       },
       "explanations": {
         "A": "Elas não têm a discussão aprovada.",
         "B": "O fork (resume com fork_session / forkSession) cria uma nova sessão com ID próprio, que começa de uma cópia do histórico original; o ID e o histórico da base ficam inalterados, gerando ramificações independentes.",
-        "C": "O segundo herda as escolhas do primeiro teste.",
+        "C": "O segundo herda as escolhas do primeiro experimento.",
         "D": "Ambos acrescentam mensagens à conversa original."
       }
     },
@@ -341,7 +341,7 @@
       }
     },
     "ccar-f-022": {
-      "scenario": "Você monta uma requisição à Messages API com uma configuração que aceita ferramentas forçadas. Várias ferramentas devem continuar registradas, mas este turno exige especificamente measure_canvas.",
+      "scenario": "Você monta uma requisição à Messages API em uma configuração que permite forçar ferramentas. Várias ferramentas devem continuar registradas, mas este turno exige especificamente measure_canvas.",
       "question": "Qual tool_choice atende ao requisito?",
       "options": {
         "A": "Deixar a seleção em type auto",
@@ -373,7 +373,7 @@
       }
     },
     "ccar-f-024": {
-      "scenario": "Você mantém uma configuração MCP compartilhada do Claude Code. Cada estação de trabalho tem uma URL de servidor diferente, disponível em uma variável de ambiente, e URLs fixas vivem quebrando a configuração dos colegas.",
+      "scenario": "Você mantém uma configuração MCP compartilhada do Claude Code. Cada estação de trabalho tem uma URL de servidor diferente, disponível em uma variável de ambiente, e URLs fixas continuam quebrando a configuração dos colegas.",
       "question": "Qual mudança preserva um único arquivo compartilhado?",
       "options": {
         "A": "Colocar o nome da variável apenas em um prompt de ferramenta",
@@ -385,7 +385,7 @@
         "A": "A conexão é configurada fora desse prompt.",
         "B": "Cada edição quebra a configuração anterior.",
         "C": "Texto descritivo não substitui a URL de conexão.",
-        "D": "O Claude Code expande variáveis de ambiente no .mcp.json, inclusive no url de um servidor, usando ${VAR} ou ${VAR:-default}, então um único arquivo versionado pode resolver para a URL do servidor de cada estação."
+        "D": "O Claude Code expande variáveis de ambiente no .mcp.json, inclusive no campo url de um servidor, usando ${VAR} ou ${VAR:-default}, então um único arquivo versionado pode resolver para a URL do servidor de cada estação."
       }
     },
     "ccar-f-025": {
@@ -424,8 +424,8 @@
       "scenario": "Você supervisiona um patch do Claude Code. O Edit rejeita um old_string repetido, e apenas a ocorrência dentro do handler de preview pode mudar.",
       "question": "Qual ajuste preserva as outras ocorrências?",
       "options": {
-        "A": "Encurtar a correspondência para o trecho compartilhado",
-        "B": "Corresponder a um fragmento único do handler",
+        "A": "Encurtar o trecho buscado até o token compartilhado",
+        "B": "Usar um fragmento exclusivo do handler",
         "C": "Definir replace_all como true",
         "D": "Tentar de novo mudando apenas o new_string"
       },
@@ -441,7 +441,7 @@
       "question": "Qual caminho você deve usar?",
       "options": {
         "A": "Usar o diretório do arquivo que importa",
-        "B": "Usar a home do usuário como base implícita",
+        "B": "Usar o diretório home do usuário como base implícita",
         "C": "Resolvê-lo a partir do diretório de inicialização",
         "D": "Aumentar o número de importações aninhadas"
       },
@@ -501,7 +501,7 @@
       }
     },
     "ccar-f-032": {
-      "scenario": "Você mantém uma regra de banco de dados em .claude/rules. O YAML dela lista as migrações em files, mas as orientações também carregam em trabalhos não relacionados.",
+      "scenario": "Você mantém uma regra de banco de dados em .claude/rules. O YAML dela lista as migrações em files, mas as orientações também são carregadas em trabalhos não relacionados.",
       "question": "Qual edição torna a regra condicional?",
       "options": {
         "A": "Adicionar os globs apenas ao corpo da regra",
@@ -549,7 +549,7 @@
       }
     },
     "ccar-f-035": {
-      "scenario": "Você configura o Claude Code para um repositório cujas sessões de terminal devem começar pela investigação. Os desenvolvedores vivem esquecendo de mudar manualmente para o modo de planejamento.",
+      "scenario": "Você configura o Claude Code para um repositório cujas sessões de terminal devem começar pela investigação. Os desenvolvedores sempre se esquecem de mudar manualmente para o modo de planejamento.",
       "question": "Qual mudança no projeto define o modo inicial pretendido?",
       "options": {
         "A": "Adicionar um lembrete no README do projeto",
@@ -565,7 +565,7 @@
       }
     },
     "ccar-f-036": {
-      "scenario": "Você supervisiona o Claude Code corrigindo um bug de horário de verão. Ele insiste que a mudança parece correta, mas o mesmo caso de fronteira continua falhando na sua máquina.",
+      "scenario": "Você supervisiona o Claude Code corrigindo um bug de horário de verão. Ele insiste que a mudança parece correta, mas o mesmo caso-limite continua falhando na sua máquina.",
       "question": "Qual feedback você deve dar primeiro?",
       "options": {
         "A": "Um pedido de explicação mais confiante",
@@ -585,8 +585,8 @@
       "question": "Qual comportamento do hook devolve a falha e bloqueia a conclusão?",
       "options": {
         "A": "Mover a verificação apenas para o início da sessão",
-        "B": "Imprimir um aviso e sair com 0",
-        "C": "Enviar o diagnóstico para o stderr e sair com 2 em caso de falha",
+        "B": "Imprimir um aviso e sair com código 0",
+        "C": "Enviar o diagnóstico para o stderr e sair com código 2 em caso de falha",
         "D": "Gravar o resultado do compilador apenas em um arquivo de log privado"
       },
       "explanations": {
@@ -613,7 +613,7 @@
       }
     },
     "ccar-f-039": {
-      "scenario": "Você analisa o stream-json do Claude Code em um job de build. Uma notificação após um resultado faz o parser tratar a última linha como o resultado da revisão.",
+      "scenario": "Você faz o parsing do stream-json do Claude Code em um job de build. Uma notificação após um resultado faz o parser tratar a última linha como o resultado da revisão.",
       "question": "Qual mudança no parser corrige essa suposição?",
       "options": {
         "A": "Selecionar as mensagens de resultado pelo tipo",
@@ -737,7 +737,7 @@
         "A": "A documentação de saídas estruturadas observa que uma resposta interrompida em max_tokens pode estar incompleta e não seguir o schema; a correção documentada é tentar de novo com um valor maior de max_tokens para obter a saída completa.",
         "B": "Um reparo sintático pode perder conteúdo obrigatório.",
         "C": "Isso fabrica dados.",
-        "D": "Isso agrava a restrição que está limitando."
+        "D": "Isso agrava justamente a restrição que causou o corte."
       }
     },
     "ccar-f-047": {
@@ -751,7 +751,7 @@
       },
       "explanations": {
         "A": "O tamanho não supre a evidência de fonte que falta.",
-        "B": "Isso incentiva a preencher a lacuna.",
+        "B": "Isso incentiva preencher a lacuna.",
         "C": "A orientação da Anthropic sobre alucinações: faça Claude citar um trecho de apoio para cada afirmação e retirar qualquer afirmação que não consiga sustentar, e permita explicitamente que ele diga que não sabe, dando à nova tentativa um caminho para se abster.",
         "D": "Consistência não comprova autoria."
       }
@@ -789,7 +789,7 @@
       }
     },
     "ccar-f-050": {
-      "scenario": "Você projeta uma revisão independente de uma migração de dados gerada. Os revisores vivem repetindo o raciocínio do autor, e a política exige uma avaliação nova, com acesso apenas ao diff e à especificação.",
+      "scenario": "Você projeta uma revisão independente de uma migração de dados gerada. Os revisores continuam repetindo o raciocínio do autor, e a política exige uma avaliação do zero, com acesso apenas ao diff e à especificação.",
       "question": "Qual configuração fornece o contexto de revisão pretendido?",
       "options": {
         "A": "Pedir ao autor que reformule sua justificativa",
@@ -805,7 +805,7 @@
       }
     },
     "ccar-f-051": {
-      "scenario": "Você revisa um recurso de busca com base em critérios de aceitação. Uma única passada ampla mistura achados sem respaldo com correções propostas, e os mantenedores precisam aprovar os achados antes das revisões.",
+      "scenario": "Você revisa um recurso de busca com base em critérios de aceitação. Uma única passada ampla mistura achados sem respaldo com correções propostas, e os mantenedores precisam aprovar os achados antes das correções.",
       "question": "Qual design fornece o ponto de aprovação que falta?",
       "options": {
         "A": "Pedir que dois revisores editem ao mesmo tempo",
@@ -815,7 +815,7 @@
       },
       "explanations": {
         "A": "Revisores extras não criam o ponto de aprovação.",
-        "B": "A Anthropic recomenda o encadeamento de prompts explícito quando você precisa inspecionar saídas intermediárias: cada etapa é uma chamada de API separada, então você pode revisar os achados e ramificar antes de a etapa de correção rodar.",
+        "B": "A Anthropic recomenda o encadeamento explícito de prompts quando você precisa inspecionar saídas intermediárias: cada etapa é uma chamada de API separada, então você pode revisar os achados e ramificar antes de a etapa de correção rodar.",
         "C": "As edições vêm antes da aprovação.",
         "D": "A aprovação continua vindo depois das mudanças."
       }
@@ -854,7 +854,7 @@
     },
     "ccar-f-054": {
       "scenario": "Você cria um diálogo de esclarecimento personalizado com o SDK. Quando um usuário informa um destino fora da lista, o agente recebe apenas a palavra literal Other.",
-      "question": "Qual mapeamento de resposta corrige a transferência?",
+      "question": "Qual mapeamento de resposta corrige o repasse?",
       "options": {
         "A": "Escolher a opção predefinida mais próxima",
         "B": "Enviar o texto personalizado",
@@ -933,7 +933,7 @@
       }
     },
     "ccar-f-059": {
-      "scenario": "Você combina relatos históricos de vários arquivos. A linha do tempo final traz um ano de abertura contestado sem indicar qual documento o sustenta.",
+      "scenario": "Você combina relatos históricos de vários acervos. A linha do tempo final traz um ano de abertura contestado sem indicar qual documento o sustenta.",
       "question": "Qual requisito de saída torna essa afirmação auditável?",
       "options": {
         "A": "Escolher a narrativa mais detalhada",

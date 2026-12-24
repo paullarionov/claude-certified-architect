@@ -1128,8 +1128,11 @@ Message Batches API आपको asynchronous processing के लिए reques
 |---|---|
 | बचत | Synchronous calls की तुलना में **50%** |
 | Processing window | **24 घंटे** तक (कोई latency SLA गारंटी नहीं) |
+| Batch size limit | प्रति batch **100,000** requests या **256 MB**, जो भी पहले पहुँच जाए |
 | Multi-turn tool calling | **Supported नहीं** (एक request = एक response) |
 | Correlation | Request और response को जोड़ने के लिए `custom_id` field |
+
+जो jobs batch size limit से बड़े हों, उन्हें कई batches में बाँटना ज़रूरी है।
 
 ## 7.2 Batch API बनाम Synchronous API कब उपयोग करें
 

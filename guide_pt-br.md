@@ -252,7 +252,7 @@ Cada ferramenta é definida usando um esquema JSON (JSON schema):
    - Casos de borda e restrições
    - Quando usar esta ferramenta em relação a alternativas semelhantes
 
-3. **Evite** descrições idênticas ou sobrepostas entre ferramentas. Se `analyze_content` e `analyze_document` possuem descrições quase idênticas, o modelo irá confundificá-las.
+3. **Evite** descrições idênticas ou sobrepostas entre ferramentas. Se `analyze_content` e `analyze_document` possuem descrições quase idênticas, o modelo irá confundi-las.
 
 4. **Ferramentas nativas (*built-in*) vs ferramentas MCP:** os agentes podem preferir ferramentas nativas (Read, Grep) em vez de ferramentas MCP com funcionalidade similar. Para evitar isso, fortaleça as descrições das ferramentas MCP — destaque vantagens concretas, dados únicos ou contexto que as ferramentas nativas não conseguem fornecer.
 
@@ -1128,8 +1128,11 @@ A API de Message Batches permite enviar lotes de requisições para processament
 |---|---|
 | Economia | **50%** em relação às chamadas síncronas |
 | Janela de processamento | Até **24 horas** (sem garantia de SLA de latência) |
+| Limite de tamanho do lote | **100.000** requisições ou **256 MB** por lote, o que for atingido primeiro |
 | Chamadas de ferramentas multi-turnos | **Não suportado** (uma requisição = uma resposta) |
 | Correlação | Campo `custom_id` para vincular requisição e resposta |
+
+Trabalhos maiores que o limite de tamanho do lote precisam ser divididos em vários lotes.
 
 ## 7.2 Quando usar a Batch API vs API Síncrona
 
@@ -1323,7 +1326,7 @@ Para sistemas de extração de dados:
    - Alta confiança + precisão estável -> processamento automatizado
    - Baixa confiança ou fontes ambíguas -> revisão humana
 
-**Aostragem aleatória estratificada (*Stratified random sampling*):**
+**Amostragem aleatória estratificada (*Stratified random sampling*):**
 - Mesmo para extrações de alta confiança, audite regularmente uma amostra
 - Uma precisão agregada de 97% pode esconder 40% de erros em um tipo específico de documento
 - Analise a precisão por tipo de documento e por campo, não apenas no geral
@@ -1523,7 +1526,7 @@ Ruim: "O mercado de música por IA é estimado em US$ 3,2 bi." (Sem fonte, sem a
 Bom:
 {
   "claim": "O mercado de música por IA é estimado em US$ 3,2 bi.",
-  "source_url": "https://exemplo.com/relatorio",
+  "source_url": "https://example.com/report",
   "source_name": "Global AI Music Report 2024",
   "publication_date": "2024-06-15",
   "confidence": 0.9
@@ -2150,6 +2153,26 @@ Os seguintes tópicos correlatos **NÃO** serão cobrados no exame:
 - Benchmarks de desempenho ou métricas de comparação de modelos
 - Detalhes de implementação de cache de prompt (além de saber que ele existe)
 - Contagem detalhada de tokens ou algoritmos de tokenização
+
+---
+
+# Recomendações de Preparação
+
+1. **Construa um agente com o Claude Agent SDK** — implemente um loop agêntico completo com chamadas de ferramentas, tratamento de erros e gerenciamento de sessão. Pratique subagentes e a passagem explícita de contexto.
+
+2. **Configure o Claude Code para um projeto real** — use a hierarquia de CLAUDE.md, regras específicas por caminho em `.claude/rules/`, skills com `context: fork` e `allowed-tools`, e integração com servidores MCP.
+
+3. **Projete e teste ferramentas MCP** — escreva descrições que diferenciem ferramentas semelhantes, retorne erros estruturados com categorias e flags de retentativa, e teste com solicitações ambíguas de usuários.
+
+4. **Construa um pipeline de extração de dados** — use `tool_use` com esquemas JSON, loops de validação/retentativa, campos opcionais/anuláveis e processamento em lote via Message Batches API.
+
+5. **Pratique engenharia de prompt** — adicione exemplos few-shot para cenários ambíguos, critérios de revisão explícitos e arquiteturas de múltiplas passagens para revisões de código grandes.
+
+6. **Estude padrões de gerenciamento de contexto** — extraia fatos de saídas verbosas, use arquivos de rascunho (*scratchpad*) e delegue a exploração a subagentes para lidar com os limites de contexto.
+
+7. **Entenda escalação e human-in-the-loop** — quando escalar (lacunas na política, pedido explícito do usuário, incapacidade de avançar) e fluxos de roteamento baseados em confiança.
+
+8. **Faça um simulado** antes do exame real. Ele usa os mesmos cenários e formato.
 
 ---
 

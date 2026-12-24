@@ -262,9 +262,9 @@ Context window text (tokens) کی کل مقدار ہے جسے model ایک وق�
 
 | Value | Behavior | کب استعمال کریں |
 |---|---|---|
-| `{ "type": "auto" }` | Model خود طے کرتا ہے کہ tool call کرنا ہے یا text میں جواب دینا ہے | زیادہ تر حالات میں default |
-| `{ "type": "any" }` | Model کو لازماً کوئی tool call کرنا ہوگی | جب آپ کو guaranteed structured output چاہیے |
-| `{ "type": "tool", "name": "extract_metadata" }` | Model کو لازماً ایک مخصوص tool call کرنی ہوگی | جب آپ کو forced first step / execution order چاہیے |
+| `{"type": "auto"}` | Model خود طے کرتا ہے کہ tool call کرنا ہے یا text میں جواب دینا ہے | زیادہ تر حالات میں default |
+| `{"type": "any"}` | Model کو **لازماً** کوئی tool call کرنا ہوگی | جب آپ کو guaranteed structured output چاہیے |
+| `{"type": "tool", "name": "extract_metadata"}` | Model کو **لازماً** ایک مخصوص tool call کرنی ہوگی | جب آپ کو forced first step / execution order چاہیے |
 
 **اہم منظرنامے:**
 - `tool_choice: "any"` + multiple extraction tools → model بہترین tool منتخب کرتا ہے، مگر پھر بھی structured output ملتا ہے
@@ -278,7 +278,7 @@ Context window text (tokens) کی کل مقدار ہے جسے model ایک وق�
 JSON schemas کے ساتھ `tool_use` استعمال کرنا Claude سے structured output حاصل کرنے کا **سب سے قابلِ اعتماد** طریقہ ہے۔ Tool پر `strict: true` کے ساتھ (یا `output_config.format` کے ذریعے JSON outputs کے ساتھ) یہ:
 - Syntax کے اعتبار سے درست JSON کی ضمانت دیتا ہے (braces غائب نہیں ہوتے، trailing commas نہیں ہوتے)
 - مطلوبہ structure نافذ کرتا ہے (required fields موجود ہوتے ہیں)
-- Semantic correctness کی ضمانت نہیں دیتا (values پھر بھی غلط ہو سکتی ہیں)
+- Semantic correctness کی ضمانت **نہیں** دیتا (values پھر بھی غلط ہو سکتی ہیں)
 
 **Schema design — بنیادی اصول:**
 
@@ -392,7 +392,7 @@ Multi-agent architecture عموماً hub-and-spoke topology میں بنائی �
 - نتائج user تک پہنچانا
 
 **اہم اصول: subagents کا context الگ ہوتا ہے۔**
-- Subagents خود بخود coordinator کی conversation history inherit نہیں کرتے
+- Subagents خود بخود coordinator کی conversation history inherit **نہیں** کرتے
 - تمام ضروری context subagent prompt میں **واضح طور پر** دینا ہوتا ہے
 - Subagents calls کے درمیان memory share نہیں کرتے
 - تمام communication coordinator کے ذریعے گزرتی ہے (observability اور error control کے لیے)
@@ -662,7 +662,7 @@ Database mock نہ کریں — test database استعمال کریں۔
 ```
 
 **یہ کیسے کام کرتا ہے:**
-- کوئی rule صرف اس وقت load ہوتا ہے جب Claude ایسا file پڑھے، لکھے یا edit کرے جو `paths` pattern سے match کرتا ہو
+- کوئی rule **صرف** اس وقت load ہوتا ہے جب Claude ایسا file پڑھے، لکھے یا edit کرے جو `paths` pattern سے match کرتا ہو
 - اس سے context اور tokens بچتے ہیں — غیر متعلقہ rules load نہیں ہوتے
 - Glob patterns آپ کو file type کے لحاظ سے conventions apply کرنے دیتے ہیں، چاہے files codebase میں کہیں بھی ہوں (tests کے لیے بہت مفید)
 
@@ -1126,8 +1126,11 @@ Message Batches API آپ کو asynchronous processing کے لیے requests کے 
 |---|---|
 | Savings | synchronous calls کے مقابلے میں **50%** |
 | Processing window | زیادہ سے زیادہ **24 hours** (latency SLA guarantee نہیں) |
+| Batch size limit | فی batch **100,000** requests یا **256 MB**، جو بھی پہلے پہنچ جائے |
 | Multi-turn tool calling | **Supported نہیں** (ایک request = ایک response) |
 | Correlation | request اور response کو جوڑنے کے لیے `custom_id` field |
+
+جو jobs batch size limit سے بڑی ہوں انہیں کئی batches میں تقسیم کرنا ضروری ہے۔
 
 ## 7.2 Batch API بمقابلہ Synchronous API کب استعمال کریں
 
@@ -1737,7 +1740,7 @@ Good: "Source A (2023) says 10%, source B (2024) says 15%. Likely ایک سال 
 ## 2.3 Agents میں Tools Allocation اور `tool_choice` Configure کرنا
 
 ### Key knowledge:
-- بہت زیادہ tools (مثلاً 18 کے بجائے 4–5) tool selection reliability کم کرتی ہے
+- فی agent بہت زیادہ tools (مثلاً 4–5 کے بجائے 18) tool selection reliability **کم** کرتے ہیں
 - Specialization سے باہر tools رکھنے والے agents انہیں غلط استعمال کرتے ہیں
 - Scoped tool access: صرف role-relevant tools + محدود cross-role utilities
 - `tool_choice`: `"auto"`, `"any"`, اور forced tool selection (`{"type": "tool", "name": "..."}`)
@@ -1797,7 +1800,7 @@ Good: "Source A (2023) says 10%, source B (2024) says 15%. Likely ایک سال 
 
 ### Key knowledge:
 - `.claude/commands/` میں **Project commands** (VCS کے ذریعے shared) بمقابلہ `~/.claude/commands/` میں **user commands**
-- `.claude/skills/` میں SKILL.md frontmatter: `context: fork`، `allowed-tools`، `argument-hint`
+- `.claude/skills/` میں skills، `SKILL.md` frontmatter کے ساتھ: `context: fork`، `allowed-tools`، `argument-hint`
 - `context: fork` skill کو isolated subagent context میں چلاتا ہے تاکہ main session pollute نہ ہو
 - Personal skill variants `~/.claude/skills/` میں مختلف ناموں سے رہ سکتے ہیں
 
@@ -1811,7 +1814,7 @@ Good: "Source A (2023) says 10%, source B (2024) says 15%. Likely ایک سال 
 
 ### Key knowledge:
 - `.claude/rules/` files میں YAML frontmatter `paths` شامل ہو سکتا ہے تاکہ glob patterns کے مطابق rules activate ہوں
-- Path-scoped rules صرف matching files edit کرتے وقت load ہوتے ہیں، context اور tokens بچتے ہیں
+- Path-scoped rules **صرف** matching files edit کرتے وقت load ہوتے ہیں، context اور tokens بچتے ہیں
 - Glob-based path rules directory-level CLAUDE.md سے بہتر ہو سکتے ہیں جب conventions کئی directories میں apply ہوں (مثلاً tests)
 
 ### Key skills:
@@ -2049,19 +2052,61 @@ Good: "Source A (2023) says 10%, source B (2024) says 15%. Likely ایک سال 
 
 ## Exercise 1: Multi-tool Agent with Escalation Logic
 
-Goal: tool integration، structured errors، اور escalation کے ساتھ agent loop بنائیں۔
+**مقصد:** tool integration، structured error handling اور escalation کے ساتھ ایک agent loop design کریں۔
+
+**مراحل:**
+1. تفصیلی descriptions کے ساتھ 3–4 MCP tools define کریں (tool selection test کرنے کے لیے دو ملتے جلتے tools شامل کریں)
+2. ایک agent loop implement کریں جو `stop_reason` (`"tool_use"` / `"end_turn"`) check کرے
+3. Structured error responses شامل کریں: `errorCategory`، `isRetryable`، description
+4. ایک interceptor hook implement کریں جو threshold سے اوپر کی operations کو block کرے اور انہیں escalation کی طرف route کرے
+5. Multi-aspect requests کے ساتھ test کریں
+
+**Domains:** 1 (Agent architecture)، 2 (Tools اور MCP)، 5 (Context اور reliability)
+
+---
 
 ## Exercise 2: Configuring Claude Code for Team Development
 
-Goal: CLAUDE.md، custom commands، path-specific rules، اور MCP servers configure کریں۔
+**مقصد:** CLAUDE.md، custom commands، path-specific rules اور MCP servers configure کریں۔
+
+**مراحل:**
+1. Universal standards کے ساتھ project-level CLAUDE.md بنائیں
+2. مختلف code areas کے لیے YAML frontmatter کے ساتھ `.claude/rules/` files بنائیں (`paths: ["src/api/**/*"]`، `paths: ["**/*.test.*"]`)
+3. `.claude/skills/` میں `context: fork` اور `allowed-tools` کے ساتھ ایک project skill بنائیں
+4. `.mcp.json` میں environment variables کے ساتھ ایک MCP server configure کریں + `~/.claude.json` میں personal override
+5. مختلف complexity کے tasks پر planning mode بمقابلہ direct execution test کریں
+
+**Domains:** 3 (Claude Code configuration)، 2 (Tools اور MCP)
+
+---
 
 ## Exercise 3: Structured Data Extraction Pipeline
 
-Goal: JSON schema، validation/retry loops، اور Message Batches API کے ساتھ extraction pipeline بنائیں۔
+**مقصد:** JSON schemas، structured output کے لیے `tool_use`، validation/retry loops، batch processing۔
+
+**مراحل:**
+1. JSON schema کے ساتھ ایک extraction tool define کریں (required/optional fields، "other" والے enums، nullable fields)
+2. Validation loop بنائیں: error پر document، غلط extraction اور مخصوص validation error کے ساتھ retry کریں
+3. مختلف structures والے documents کے لیے few-shot examples شامل کریں
+4. Message Batches API کے ذریعے batch processing استعمال کریں: 100 documents، failures کو `custom_id` کے ذریعے handle کریں
+5. Humans کی طرف routing: field-level confidence scores، document-type analysis
+
+**Domains:** 4 (Prompt engineering)، 5 (Context اور reliability)
+
+---
 
 ## Exercise 4: Designing and Debugging a Multi-agent Research Pipeline
 
-Goal: subagent orchestration، explicit context passing، error propagation، اور source tracking implement کریں۔
+**مقصد:** subagent orchestration، context passing، error propagation، source tracking کے ساتھ synthesis۔
+
+**مراحل:**
+1. 2+ subagents کے ساتھ ایک coordinator (`allowedTools` میں `"Agent"` شامل ہو، جسے exam guide میں `"Task"` کہا گیا ہے؛ context prompts میں explicitly pass کیا جاتا ہے)
+2. ایک ہی response میں متعدد `Task` calls کے ذریعے subagents کو parallel چلائیں
+3. Subagents سے structured output لازمی کریں: claim، quote، source URL، publication date
+4. Subagent timeout simulate کریں: coordinator کو structured error context واپس کریں اور partial results کے ساتھ جاری رکھیں
+5. Conflicting data کے ساتھ test کریں: دونوں values کو attribution کے ساتھ محفوظ رکھیں؛ confirmed اور disputed findings کو الگ کریں
+
+**Domains:** 1 (Agent architecture)، 2 (Tools اور MCP)، 5 (Context اور reliability)
 
 ---
 
@@ -2069,53 +2114,63 @@ Goal: subagent orchestration، explicit context passing، error propagation، ا
 
 | Technology | Key aspects |
 |---|---|
-| **Claude Agent SDK** | agent loops, `stop_reason`, hooks, `Task` (اب Agent tool), `allowedTools` |
-| **MCP** | servers, tools, resources, `isError`, `.mcp.json` |
-| **Claude Code** | CLAUDE.md, `.claude/rules/`, `.claude/commands/`, `.claude/skills/`, planning mode, permission rules, settings میں hooks, `REVIEW.md` |
-| **Claude Code CLI** | `-p`, `--output-format json`, `--json-schema`, `--max-turns`, `--max-budget-usd`, `--system-prompt`, `--append-system-prompt`, `--fork-session` |
-| **Claude API** | `tool_use`, `tool_choice` ("auto"/"any"/forced/"none"), `stop_reason`, `max_tokens` |
-| **Message Batches API** | 50% savings, 24-hour window, `custom_id` |
-| **JSON Schema** | required/optional, nullable, enum values |
-| **Few-shot prompting** | ambiguous scenarios کے لیے examples |
-| **Prompt chaining** | sequential decomposition |
-| **Context window** | token budget, lost-in-the-middle, sliding windows, tool definitions کا size |
-| **Confidence calibration** | field-level scoring, stratified sampling |
+| **Claude Agent SDK** | AgentDefinition، agent loops، `stop_reason`، hooks (PostToolUse)، Task (اب Agent tool) کے ذریعے subagents spawn کرنا، `allowedTools` |
+| **Model Context Protocol (MCP)** | MCP servers، tools، resources، `isError`، tool descriptions، `.mcp.json`، environment variables |
+| **Claude Code** | CLAUDE.md hierarchy، glob patterns کے ساتھ `.claude/rules/`، `.claude/commands/`، SKILL.md کے ساتھ `.claude/skills/`، planning mode، `/compact`، `--resume`، `fork_session`، permission rules، settings میں hooks، `REVIEW.md` |
+| **Claude Code CLI** | non-interactive mode کے لیے `-p` / `--print`، `--output-format json`، `--json-schema`، `--max-turns`، `--max-budget-usd`، `--system-prompt`، `--append-system-prompt`، `--fork-session` |
+| **Claude API** | JSON schemas کے ساتھ `tool_use`، `tool_choice` ("auto"/"any"/forced/"none")، `stop_reason`، `max_tokens`، system prompts |
+| **Message Batches API** | 50% savings، زیادہ سے زیادہ 24-hour window، `custom_id`، multi-turn tool calling نہیں |
+| **JSON Schema** | Required بمقابلہ optional، nullable fields، enum types، "other" + detail، strict mode |
+| **Pydantic** | Schema validation، semantic errors، validation/retry loops |
+| **Built-in tools** | Read، Write، Edit، Bash، Grep، Glob — مقصد اور selection criteria |
+| **Few-shot prompting** | Ambiguous situations کے لیے targeted examples، نئے patterns پر generalization |
+| **Prompt chaining** | Focused passes میں sequential decomposition |
+| **Context window** | Token budgets، progressive summarization، "lost in the middle"، scratchpad files، sliding windows، tool definitions کا size |
+| **Session management** | Resume، `fork_session`، named sessions، context isolation |
+| **Confidence calibration** | Field-level scoring، labeled sets پر calibration، stratified sampling |
 
 ---
 
 # Out-of-Scope Topics
 
-یہ موضوعات امتحان میں شامل نہیں ہیں:
+درج ذیل متعلقہ موضوعات امتحان میں **شامل نہیں** ہوں گے:
 
-- Claude models کی fine-tuning
-- Authentication، billing، یا account management
-- مخصوص programming languages کی تفصیلی implementation
-- MCP servers کی hosting/infrastructure
-- Claude کی internal architecture یا model weights
-- Constitutional AI، RLHF، یا safety training
-- Embeddings یا vector databases کی implementation details
-- Computer use / browser automation
-- Vision / image analysis
-- Streaming API یا SSE
-- Rate limiting اور detailed API cost calculations
-- OAuth اور API key rotation details
-- Cloud-provider-specific configs
-- Performance benchmarks
-- Prompt caching implementation details
-- Token counting algorithms
+- Claude models کی fine-tuning یا custom models کی training
+- Claude API authentication، billing، یا account management
+- مخصوص programming languages یا frameworks میں تفصیلی implementation (tool/schema configuration کے لیے درکار حد سے آگے)
+- MCP servers کی deployment یا hosting (infrastructure، networking، container orchestration)
+- Claude کی internal architecture، training process، یا model weights
+- Constitutional AI، RLHF، یا safety training methodologies
+- Embedding models یا vector database کی implementation details
+- Computer use (browser automation، desktop interaction)
+- Image analysis capabilities (Vision)
+- Streaming API یا server-sent events
+- Rate limiting، quotas، یا تفصیلی API cost calculations
+- OAuth، API key rotation، یا authentication protocol details
+- Cloud-provider-specific configurations (AWS، GCP، Azure)
+- Performance benchmarks یا model comparison metrics
+- Prompt caching کی implementation details (صرف یہ جاننے سے آگے کہ یہ موجود ہے)
+- Token counting algorithms یا tokenization کی تفصیلات
 
 ---
 
 # Preparation Recommendations
 
-1. Claude Agent SDK کے ساتھ ایک agent بنائیں
-2. Claude Code کو real project پر configure کریں
-3. MCP tools design اور test کریں
-4. Data extraction pipeline بنائیں
-5. Prompt engineering practice کریں
-6. Context management patterns سیکھیں
-7. Escalation اور human-in-the-loop workflows سمجھیں
-8. Practice exam حل کریں
+1. **Claude Agent SDK کے ساتھ ایک agent بنائیں** — tool calling، error handling اور session management کے ساتھ مکمل agent loop implement کریں۔ Subagents اور explicit context passing کی مشق کریں۔
+
+2. **Claude Code کو ایک real project کے لیے configure کریں** — CLAUDE.md hierarchy، `.claude/rules/` میں path-specific rules، `context: fork` اور `allowed-tools` والے skills، اور MCP server integration استعمال کریں۔
+
+3. **MCP tools design اور test کریں** — ایسی descriptions لکھیں جو ملتے جلتے tools میں فرق واضح کریں، categories اور retry flags کے ساتھ structured errors واپس کریں، اور ambiguous user requests پر test کریں۔
+
+4. **Data extraction pipeline بنائیں** — JSON schemas کے ساتھ `tool_use`، validation/retry loops، optional/nullable fields، اور Message Batches API کے ذریعے batch processing استعمال کریں۔
+
+5. **Prompt engineering کی مشق کریں** — ambiguous scenarios کے لیے few-shot examples، explicit review criteria، اور بڑے code reviews کے لیے multi-pass architectures شامل کریں۔
+
+6. **Context management patterns کا مطالعہ کریں** — verbose outputs سے facts نکالیں، scratchpad files استعمال کریں، اور context limits سنبھالنے کے لیے discovery کو subagents کے سپرد کریں۔
+
+7. **Escalation اور human-in-the-loop کو سمجھیں** — کب escalate کرنا ہے (policy gaps، user کی explicit درخواست، پیش رفت نہ کر پانا) اور confidence-based routing workflows۔
+
+8. **اصل امتحان سے پہلے ایک practice exam دیں۔** اس میں وہی scenarios اور format استعمال ہوتے ہیں۔
 
 ---
 

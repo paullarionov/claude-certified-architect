@@ -275,10 +275,10 @@ context window는 모델이 한 번에 볼 수 있는 전체 입력 크기입니
 
 ## 2.4 structured output을 위한 JSON schema
 
-Claude에서 structured output을 안정적으로 받으려면 JSON schema와 `tool_use`를 함께 쓰는 방식이 가장 신뢰할 만합니다. tool에 `strict: true`를 지정하면(또는 `output_config.format`으로 JSON output을 사용하면) 이 방식은 다음을 보장하거나 제한합니다.
-- JSON 문법 오류를 크게 줄임(누락된 중괄호, trailing comma 등)
-- 필수 필드와 구조를 강제함
-- 단, 값의 의미적 정확성까지 보장하지는 않음
+JSON schema와 함께 `tool_use`를 사용하는 것이 Claude에서 structured output을 얻는 **가장 신뢰할 수 있는** 방법입니다. tool에 `strict: true`를 지정하면(또는 `output_config.format`으로 JSON output을 사용하면) 이 방식은 다음과 같습니다.
+- 문법적으로 유효한 JSON을 보장함(누락된 중괄호나 trailing comma가 없음)
+- 필요한 구조를 강제함(필수 필드가 반드시 포함됨)
+- 의미적 정확성은 **보장하지 않음**(값은 여전히 틀릴 수 있음)
 
 **schema 설계 — 핵심 원칙:**
 
@@ -479,8 +479,6 @@ options = ClaudeAgentOptions(hooks={"PreToolUse": [
 | 예 | 500달러 초과 환불 차단 | "escalation 전에 해결을 시도하라" |
 
 **규칙:** 실패가 금융, 법률, 안전상 결과를 초래한다면 prompt가 아니라 hook을 사용하세요.
-
----
 
 # 4장: Model Context Protocol(MCP)
 
@@ -1128,8 +1126,11 @@ Message Batches API를 사용하면 여러 요청을 batch로 제출해 비동�
 |---|---|
 | 비용 절감 | 동기 호출 대비 **50%** |
 | 처리 window | 최대 **24시간**(지연 시간 SLA 보장 없음) |
+| batch 크기 한도 | batch당 요청 **100,000**개 또는 **256 MB** 중 먼저 도달하는 쪽 |
 | 멀티턴 tool 호출 | **지원하지 않음**(요청 1개 = 응답 1개) |
 | 상관관계 | 요청과 응답을 연결하는 `custom_id` 필드 |
+
+batch 크기 한도를 넘는 작업은 여러 batch로 나누어야 합니다.
 
 ## 7.2 Batch API와 동기 API 사용 기준
 

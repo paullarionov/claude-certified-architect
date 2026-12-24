@@ -22,7 +22,7 @@
     },
     "ccar-f-002": {
       "scenario": "Mantienes un trabajo de indexación con el Agent SDK. Los workers informan éxito cuando termina el flujo de mensajes, incluso si el subtipo final es error_max_turns.",
-      "question": "¿Qué comprobación de finalización debería sustituirla?",
+      "question": "¿Qué comprobación de finalización debería usarse en su lugar?",
       "options": {
         "A": "Tratar la existencia de un ID de sesión como éxito",
         "B": "Leer el subtipo del resultado y aceptar solo success",
@@ -53,19 +53,19 @@
       }
     },
     "ccar-f-004": {
-      "scenario": "Diseñas una auditoría de compiladores. Tres análisis independientes de plataformas destino generan trazas extensas, pero el coordinador solo necesita las incompatibilidades y dónde están las pruebas.",
+      "scenario": "Diseñas una auditoría de compiladores. Tres análisis independientes de plataformas de destino generan trazas extensas, pero el coordinador solo necesita las incompatibilidades y dónde están las pruebas.",
       "question": "¿Qué arquitectura limita el contexto del coordinador?",
       "options": {
         "A": "Bifurcar después de cargar todas las trazas",
         "B": "Reproducir cada traza en el coordinador",
         "C": "Pedir resúmenes a workers aislados",
-        "D": "Asignar tres workers a releer el mismo destino"
+        "D": "Asignar tres workers a releer la misma plataforma de destino"
       },
       "explanations": {
         "A": "El coste inicial de contexto ya se ha pagado.",
         "B": "El contexto principal sigue absorbiendo todas las pruebas.",
         "C": "Cada subagente se ejecuta en su propia conversación; sus llamadas a herramientas y resultados intermedios se quedan dentro y solo su mensaje final vuelve al padre, así que el coordinador recibe resúmenes concisos en lugar de trazas completas.",
-        "D": "Eso duplica el trabajo y deja sin cubrir los demás destinos."
+        "D": "Eso duplica el trabajo y deja sin cubrir las demás plataformas."
       }
     },
     "ccar-f-005": {
@@ -95,7 +95,7 @@
       },
       "explanations": {
         "A": "Los datos que marcan la diferencia siguen ausentes.",
-        "B": "Un subagente que no es fork empieza de cero, sin el historial de conversación del padre; la cadena prompt de la herramienta Agent es el único contenido que pasa del padre, así que las rutas de archivo y decisiones como el tema elegido deben ir en ese prompt.",
+        "B": "Un subagente que no es una bifurcación empieza de cero, sin el historial de conversación del padre; el texto del parámetro prompt de la herramienta Agent es lo único que pasa del padre, así que las rutas de archivo y decisiones como el tema elegido deben ir en ese prompt.",
         "C": "El worker no tiene la conversación del padre.",
         "D": "El acceso no identifica el fixture elegido."
       }
@@ -123,10 +123,10 @@
         "A": "Consultar el registro en PreToolUse y denegar las llamadas no aprobadas",
         "B": "Revisar el subtipo del resultado final",
         "C": "Incluir la regla solo en el prompt del agente",
-        "D": "Comprobar en PostToolUse y registrar las infracciones"
+        "D": "Comprobar en PostToolUse y anotar las infracciones en el log"
       },
       "explanations": {
-        "A": "PreToolUse se dispara antes de que se ejecute la herramienta, y un callback que devuelve permissionDecision \"deny\" detiene la llamada, así que la consulta al registro bloquea la publicación no aprobada antes de cualquier efecto secundario; onFailure \"block\" también bloquea si la comprobación falla.",
+        "A": "PreToolUse se dispara antes de que se ejecute la herramienta, y un callback que devuelve permissionDecision \"deny\" detiene la llamada, así que la consulta al registro bloquea la publicación no aprobada antes de cualquier efecto secundario; onFailure \"block\" también bloquea si la propia comprobación termina con un error.",
         "B": "El estado de finalización no puede autorizar una acción anterior.",
         "C": "Seguir instrucciones no aporta una verificación obligatoria del registro.",
         "D": "La publicación ya se ha producido."
@@ -158,7 +158,7 @@
         "D": "Anidar updatedInput en hookSpecificOutput y usar ask"
       },
       "explanations": {
-        "A": "Registrar algo no sustituye los argumentos.",
+        "A": "Anotarlo en un log no sustituye a los argumentos.",
         "B": "Diferir descarta la entrada reescrita.",
         "C": "La escritura actual ya ha usado sus argumentos.",
         "D": "El SDK ignora updatedInput salvo que esté dentro de hookSpecificOutput (con hookEventName); combinarlo con permissionDecision \"ask\" muestra la entrada reescrita al usuario para que la apruebe, mientras que \"defer\" la descartaría."
@@ -168,14 +168,14 @@
       "scenario": "Implementas hooks de auditoría del SDK para una herramienta. Un matcher de PreToolUse que contiene el nombre del archivo objetivo nunca se dispara, aunque la herramienta Write recibe esa ruta.",
       "question": "¿Qué cambio corrige la selección de eventos?",
       "options": {
-        "A": "Hacer coincidir la extensión del archivo",
-        "B": "Hacer coincidir Write y revisar la ruta en el callback",
-        "C": "Hacer coincidir el identificador de sesión",
+        "A": "Usar la extensión del archivo como matcher",
+        "B": "Usar Write como matcher y revisar la ruta en el callback",
+        "C": "Usar el identificador de sesión como matcher",
         "D": "Usar el nombre de archivo absoluto completo como matcher"
       },
       "explanations": {
         "A": "Una extensión sigue describiendo un argumento.",
-        "B": "En los hooks de herramientas, el matcher se compara con el nombre de la herramienta (Write, Bash, mcp__server__action), no con los argumentos. Haz coincidir Write y lee tool_input de los datos de entrada de PreToolUse para comprobar la ruta del archivo.",
+        "B": "En los hooks de herramientas, el matcher se compara con el nombre de la herramienta (Write, Bash, mcp__server__action), no con los argumentos. Usa Write como matcher y lee tool_input de los datos de entrada de PreToolUse para comprobar la ruta del archivo.",
         "C": "El ID de sesión no es el valor con el que se compara el evento.",
         "D": "Más detalle en la ruta sigue sin coincidir con el nombre de la herramienta."
       }
@@ -201,7 +201,7 @@
       "question": "¿Qué cambio elimina el trabajo innecesario?",
       "options": {
         "A": "Asignar un worker por carácter",
-        "B": "Lanzar planes competidores para la edición",
+        "B": "Lanzar planes en competencia para la edición",
         "C": "Añadir un coordinador para el descubrimiento",
         "D": "Usar un solo agente para la edición"
       },
@@ -222,7 +222,7 @@
         "D": "Volver a pasar el directorio compartido"
       },
       "explanations": {
-        "A": "La recencia sigue determinando la selección.",
+        "A": "La selección sigue dependiendo de cuál es la más reciente.",
         "B": "Un título no restaura el historial.",
         "C": "continue elige la sesión más reciente del directorio actual, mientras que resume recibe un ID de sesión concreto, algo que la documentación considera necesario cuando hay varias sesiones o necesitas una que no es la más reciente.",
         "D": "Varios historiales comparten ese directorio."
@@ -271,7 +271,7 @@
       },
       "explanations": {
         "A": "El formato de salida no define la escala de la entrada.",
-        "B": "La presencia no distingue entre unidades en conflicto.",
+        "B": "Que el argumento esté presente no distingue entre unidades en conflicto.",
         "C": "Una etiqueta de versión deja las unidades sin aclarar.",
         "D": "Anthropic considera las descripciones detalladas el factor más importante, con diferencia, en el rendimiento de las herramientas, incluido qué significa cada parámetro y cómo afecta al comportamiento; indicar que la opacidad es un porcentaje y cuál es su rango elimina la ambigüedad que un tipo numérico no puede resolver."
       }
@@ -287,7 +287,7 @@
       },
       "explanations": {
         "A": "La misma ambigüedad estructural persiste.",
-        "B": "La prosa de salida no demuestra el anidamiento de la entrada.",
+        "B": "La prosa de salida no muestra el anidamiento de la entrada.",
         "C": "Omiten precisamente la estructura que falla.",
         "D": "El campo opcional input_examples contiene entradas de ejemplo válidas según el esquema y se recomienda para herramientas complejas con objetos anidados o parámetros sensibles al formato, así que los ejemplos con traslados bajo el tramo correcto le muestran la estructura a Claude."
       }
@@ -297,7 +297,7 @@
       "question": "¿Qué respuesta permite la corrección?",
       "options": {
         "A": "Cerrar el transporte",
-        "B": "Informar de una reserva correcta sin número de sala",
+        "B": "Notificar una reserva realizada sin número de sala",
         "C": "Devolver isError true con un horario sugerido",
         "D": "Enviar un error JSON-RPC de método no reconocido"
       },
@@ -309,7 +309,7 @@
       }
     },
     "ccar-f-020": {
-      "scenario": "Mantienes un gateway MCP. Un cliente envía tools/call para una herramienta no registrada y la monitorización lo registra como una invocación correcta.",
+      "scenario": "Mantienes un gateway MCP. Un cliente envía tools/call para una herramienta no registrada y la monitorización lo registra como una invocación exitosa.",
       "question": "¿Qué respuesta clasifica correctamente este fallo?",
       "options": {
         "A": "Devolver un resultado de herramienta normal con una lista vacía",
@@ -321,7 +321,7 @@
         "A": "Eso da a entender que la operación se reconoció.",
         "B": "La especificación MCP clasifica una herramienta desconocida como error de protocolo, que se devuelve como un error JSON-RPC estándar, a diferencia de los errores de ejecución de herramienta (fallos de API, de validación o de lógica de negocio), que van en un resultado con isError: true.",
         "C": "No hay ninguna implementación que ejecutar.",
-        "D": "Un sobre de éxito oculta el fallo de despacho."
+        "D": "Envolverlo como éxito oculta el fallo al despachar la llamada."
       }
     },
     "ccar-f-021": {
@@ -341,7 +341,7 @@
       }
     },
     "ccar-f-022": {
-      "scenario": "Construyes una solicitud de Messages en una configuración que admite forzar herramientas. Varias herramientas deben seguir registradas, pero este turno requiere concretamente measure_canvas.",
+      "scenario": "Construyes una solicitud a la Messages API en una configuración que admite forzar herramientas. Varias herramientas deben seguir registradas, pero este turno requiere concretamente measure_canvas.",
       "question": "¿Qué tool_choice cumple el requisito?",
       "options": {
         "A": "Dejar la selección en type auto",
@@ -363,7 +363,7 @@
         "A": "Usar el ámbito de usuario en tu máquina",
         "B": "Documentar solo la salida de la herramienta en CLAUDE.md",
         "C": "Recrear la entrada local con un nombre más corto",
-        "D": "Usar el ámbito de proyecto y hacer commit del .mcp.json raíz"
+        "D": "Usar el ámbito de proyecto y hacer commit del .mcp.json de la raíz"
       },
       "explanations": {
         "A": "Eso te acompaña en todos tus proyectos.",
@@ -385,7 +385,7 @@
         "A": "La conexión se configura fuera de ese prompt.",
         "B": "Cada edición rompe la configuración anterior.",
         "C": "La prosa no sustituye a la URL de conexión.",
-        "D": "Claude Code expande las variables de entorno en .mcp.json, también en el url de un servidor, con ${VAR} o ${VAR:-default}, así que un único archivo con commit puede resolverse en la URL del servidor de cada estación."
+        "D": "Claude Code expande las variables de entorno en .mcp.json, también en el campo url de un servidor, con ${VAR} o ${VAR:-default}, así que un único archivo versionado puede resolverse en la URL del servidor de cada estación."
       }
     },
     "ccar-f-025": {
@@ -405,12 +405,12 @@
       }
     },
     "ccar-f-026": {
-      "scenario": "Mantienes un repositorio con Glob y Grep habilitados. Una migración debe encontrar todos los archivos que terminan en .fixture aunque estén vacíos, y una búsqueda por contenido se dejó varios.",
+      "scenario": "Mantienes un repositorio con Glob y Grep habilitados. Una migración debe encontrar todos los archivos que terminan en .fixture aunque estén vacíos, y una búsqueda por contenido pasó por alto varios.",
       "question": "¿Qué operación encuentra los candidatos directamente?",
       "options": {
-        "A": "Grep de líneas no vacías",
-        "B": "Grep del texto fixture",
-        "C": "Glob con un patrón recursivo de nombres de archivo",
+        "A": "Usar Grep para buscar líneas no vacías",
+        "B": "Usar Grep para buscar el texto fixture",
+        "C": "Usar Glob con un patrón recursivo de nombres de archivo",
         "D": "Leer una muestra de archivos conocidos"
       },
       "explanations": {
@@ -442,13 +442,13 @@
       "options": {
         "A": "Usar el directorio del archivo que importa",
         "B": "Usar el directorio personal del usuario como base implícita",
-        "C": "Resolverla desde el directorio de inicio",
+        "C": "Resolverla desde el directorio de lanzamiento",
         "D": "Aumentar el número de importaciones anidadas"
       },
       "explanations": {
         "A": "Las @imports de CLAUDE.md aceptan rutas relativas y absolutas, y las relativas se resuelven respecto al archivo que contiene la importación, no al directorio de trabajo, así que hay que reescribir la ruta desde la ubicación del archivo movido.",
         "B": "La importación es relativa al archivo.",
-        "C": "La ubicación de la shell no define esta base.",
+        "C": "El directorio actual de la shell no define esta base.",
         "D": "La profundidad no corrige una ubicación equivocada."
       }
     },
@@ -464,15 +464,15 @@
       "explanations": {
         "A": "~/.claude/CLAUDE.md contiene las instrucciones de usuario: preferencias personales que se cargan en todos tus proyectos y solo se comparten contigo, a diferencia del CLAUDE.md del proyecto (compartido mediante control de versiones) o CLAUDE.local.md (solo el proyecto actual).",
         "B": "Eso cubre solo una parte de tu trabajo.",
-        "C": "Eso supera el público previsto.",
+        "C": "Eso llega a más gente de la prevista.",
         "D": "Tus compañeros recibirían una preferencia personal."
       }
     },
     "ccar-f-030": {
-      "scenario": "Mantienes una habilidad de Claude Code que anuncia un despliegue. Los operadores quieren invocarla a mano, pero Claude a veces la carga por su cuenta.",
+      "scenario": "Mantienes una skill de Claude Code que anuncia un despliegue. Los operadores quieren invocarla a mano, pero Claude a veces la carga por su cuenta.",
       "question": "¿Qué cambio en el frontmatter mantiene solo el uso directo?",
       "options": {
-        "A": "Eliminar la habilidad por completo",
+        "A": "Eliminar la skill por completo",
         "B": "Hacer la descripción más específica",
         "C": "Poner user-invocable en false",
         "D": "Poner disable-model-invocation en true"
@@ -480,13 +480,13 @@
       "explanations": {
         "A": "Los operadores pierden el comando que necesitan.",
         "B": "Una mejor coincidencia sigue permitiendo la invocación automática.",
-        "C": "Eso oculta en cambio la invocación por parte del usuario.",
-        "D": "Con disable-model-invocation: true en el frontmatter de la habilidad, Claude no puede invocarla por su cuenta, pero tú puedes seguir ejecutando /skill-name; la documentación lo recomienda para flujos con efectos secundarios como /deploy."
+        "C": "Eso, en cambio, oculta la invocación por parte del usuario.",
+        "D": "Con disable-model-invocation: true en el frontmatter de la skill, Claude no puede invocarla por su cuenta, pero tú puedes seguir ejecutando /skill-name; la documentación lo recomienda para flujos con efectos secundarios como /deploy."
       }
     },
     "ccar-f-031": {
-      "scenario": "Implementas una habilidad de Claude Code que compara dos tags. Su campo de destino se expande a ambos argumentos porque usa $ARGUMENTS.",
-      "question": "¿Qué marcador selecciona solo el segundo argumento?",
+      "scenario": "Implementas una skill de Claude Code que compara dos tags. Su campo de destino se expande a ambos argumentos porque usa $ARGUMENTS.",
+      "question": "¿Qué marcador de posición selecciona solo el segundo argumento?",
       "options": {
         "A": "$ARGUMENTS[1]",
         "B": "$ARGUMENTS",
@@ -518,7 +518,7 @@
     },
     "ccar-f-033": {
       "scenario": "Auditas una regla de Claude Code con ámbito de ruta para archivos de traducción. Una prueba inicia una sesión nueva sin abrir ninguna traducción y concluye que la regla no existe.",
-      "question": "¿Qué prueba ejercita directamente el disparador?",
+      "question": "¿Qué prueba comprueba directamente el disparador?",
       "options": {
         "A": "Reiniciar una y otra vez sin tocar ningún archivo que coincida",
         "B": "Leer el manifiesto de un paquete no relacionado",
@@ -568,13 +568,13 @@
       "scenario": "Supervisas a Claude Code mientras corrige un error del horario de verano. Repite que el cambio parece correcto, pero el mismo caso límite sigue fallando en tu máquina.",
       "question": "¿Qué información deberías darle primero?",
       "options": {
-        "A": "Una petición de una explicación más segura",
+        "A": "Una petición para que se explique con más seguridad",
         "B": "Una prueba fallida reproducible con la marca de tiempo esperada y el comando de ejecución",
         "C": "Una instrucción general de tener en cuenta las zonas horarias",
-        "D": "Una petición de reescribir más archivos"
+        "D": "Una petición para que reescriba más archivos"
       },
       "explanations": {
-        "A": "La seguridad no aporta ningún resultado de prueba.",
+        "A": "Sonar seguro no aporta ningún resultado de prueba.",
         "B": "La guía de buenas prácticas dice que hay que dar a Claude una comprobación que devuelva éxito o fallo, como un archivo de pruebas; así Claude hace el cambio, ejecuta la comprobación, lee cualquier fallo y lo corrige, en lugar de detenerse cuando el trabajo solo parece terminado.",
         "C": "Eso deja sin especificar el fallo concreto.",
         "D": "Ampliar el alcance no da ninguna señal de aceptación."
@@ -582,7 +582,7 @@
     },
     "ccar-f-037": {
       "scenario": "Mantienes un flujo de Claude Code que debe volver a comprobar los tipos antes de terminar. Un hook Stop de shell imprime los errores del compilador en stdout y termina con éxito, así que el trabajo acaba igualmente.",
-      "question": "¿Qué comportamiento del hook devuelve el fallo y bloquea la finalización?",
+      "question": "¿Qué comportamiento del hook devuelve el fallo a Claude y bloquea la finalización?",
       "options": {
         "A": "Mover la comprobación solo al inicio de la sesión",
         "B": "Imprimir una advertencia y salir con 0",
@@ -591,7 +591,7 @@
       },
       "explanations": {
         "A": "Las ediciones posteriores escapan a la validación.",
-        "B": "Una salida correcta no bloquea la finalización.",
+        "B": "Salir con éxito no bloquea la finalización.",
         "C": "En un hook Stop, el código de salida 2 es lo que bloquea la detención, y lo que el comando escribe en stderr se devuelve a Claude como motivo por el que no puede terminar, así que la salida del compilador debe redirigirse a stderr.",
         "D": "Claude no recibe ningún motivo de bloqueo."
       }
@@ -640,28 +640,28 @@
       "explanations": {
         "A": "La longitud no filtra los hallazgos irrelevantes.",
         "B": "Eso amplía la revisión más allá del protocolo.",
-        "C": "La guía de buenas prácticas recomienda revisar contra tu especificación: comprobar cada requisito e informar solo de las carencias que afectan a la corrección, sin tocar el estilo, porque un revisor al que se le pide encontrar problemas siempre encontrará algo.",
+        "C": "La guía de buenas prácticas recomienda revisar contra tu especificación: comprobar cada requisito e informar solo de las carencias que afectan a que el código sea correcto, dejando de lado el estilo, porque un revisor al que se le pide encontrar problemas siempre encontrará algo.",
         "D": "Una cuota fomenta hallazgos marginales."
       }
     },
     "ccar-f-041": {
-      "scenario": "Diseñas un clasificador de anomalías de transporte de mercancías. La política marca los retrasos de estrictamente más de dos días, pero Claude a veces marca los de exactamente dos cuando se le pide informar de retrasos largos.",
+      "scenario": "Diseñas un clasificador de anomalías de transporte de mercancías. La política solo marca los retrasos estrictamente superiores a dos días, pero Claude a veces marca los de exactamente dos cuando se le pide informar de retrasos largos.",
       "question": "¿Qué cambio elimina la ambigüedad?",
       "options": {
         "A": "Exigir una puntuación numérica de gravedad",
         "B": "Especificar dos días o más",
-        "C": "Expresar el umbral estricto e indicar cómo se trata la igualdad",
+        "C": "Expresar el umbral estricto e indicar cómo se trata el caso de igualdad",
         "D": "Pedir más prudencia"
       },
       "explanations": {
         "A": "Una puntuación por sí sola no aporta ninguna regla de inclusión.",
-        "B": "Eso mantiene el falso positivo en la igualdad.",
-        "C": "La guía de Anthropic pide ser específico con las restricciones, porque Claude es como un empleado nuevo capaz que no conoce tus normas; los buenos criterios de éxito son específicos y medibles, así que indica “más de dos días; exactamente dos no se marca”.",
+        "B": "Eso mantiene el falso positivo en el caso de igualdad.",
+        "C": "La guía de Anthropic pide ser específico con las restricciones, porque Claude es como un empleado nuevo muy capaz que no conoce tus normas; los buenos criterios de éxito son específicos y medibles, así que indica “más de dos días; exactamente dos no se marca”.",
         "D": "La prudencia deja el umbral sin definir."
       }
     },
     "ccar-f-042": {
-      "scenario": "Usas ejemplos para entrenar un clasificador de formularios. Todos los ejemplos urgentes llevan un sello azul y Claude trata el sello como decisivo, aunque la prioridad depende del plazo.",
+      "scenario": "Usas ejemplos para enseñar a un clasificador de formularios. Todos los ejemplos urgentes llevan un sello azul y Claude trata el sello como decisivo, aunque la prioridad depende del plazo.",
       "question": "¿Qué revisión rompe mejor la asociación accidental?",
       "options": {
         "A": "Variar los sellos dentro de cada clase",
@@ -687,7 +687,7 @@
       },
       "explanations": {
         "A": "Eso aumenta el material ambiguo.",
-        "B": "Anthropic recomienda envolver los ejemplos en etiquetas <example> (varios dentro de <examples>) para que Claude los distinga de las instrucciones, y poner la entrada variable en su propia etiqueta, como <input>, para reducir malas interpretaciones.",
+        "B": "Anthropic recomienda envolver los ejemplos en etiquetas XML <example> (varios dentro de <examples>) para que Claude los distinga de las instrucciones, y poner la entrada variable en su propia etiqueta, como <input>, para reducir malas interpretaciones.",
         "C": "Elegir un idioma no marca el límite.",
         "D": "La correspondencia esperada queda menos clara."
       }
@@ -705,12 +705,12 @@
         "A": "Un bloque de código no puede imponer la estructura del objeto.",
         "B": "Las salidas JSON, configuradas con output_config.format de tipo json_schema, controlan el formato de la propia respuesta de Claude; enumerar las claves en required hace que el registro final las incluya, a diferencia de los ejemplos en el prompt, que solo orientan la generación.",
         "C": "Los ejemplos orientan la generación sin imponer las claves.",
-        "D": "La validación de entrada de herramientas actúa en otra frontera."
+        "D": "La validación de entrada de herramientas actúa en otro punto."
       }
     },
     "ccar-f-045": {
       "scenario": "Integras una función de asignación. El mensaje final ya sigue un esquema, pero los argumentos enviados a la función a veces incumplen su esquema de entrada.",
-      "question": "¿Qué cambio apunta a la frontera que falla?",
+      "question": "¿Qué cambio actúa justo donde se produce el fallo?",
       "options": {
         "A": "Forzar la selección de la función",
         "B": "Pedir una explicación en prosa antes de la llamada",
@@ -725,7 +725,7 @@
       }
     },
     "ccar-f-046": {
-      "scenario": "Ingieres registros estructurados de un museo. Una respuesta se detiene en max_tokens en mitad del registro y un mecanismo de respaldo rellena en silencio los campos que faltan.",
+      "scenario": "Importas registros estructurados de un museo. Una respuesta se detiene en max_tokens en mitad del registro y un mecanismo de respaldo rellena en silencio los campos que faltan.",
       "question": "¿Qué recuperación protege mejor la integridad?",
       "options": {
         "A": "Reintentar con un presupuesto de salida mayor",
@@ -799,13 +799,13 @@
       },
       "explanations": {
         "A": "Eso reutiliza directamente su razonamiento.",
-        "B": "Un fork arrastra el razonamiento anterior.",
+        "B": "Una bifurcación arrastra el razonamiento anterior.",
         "C": "Copiarla explícitamente reintroduce el contexto no deseado.",
-        "D": "Un subagente que no es fork empieza de cero, sin la conversación ni los resultados de herramientas del padre; solo recibe su propio system prompt y el prompt de la herramienta Agent, así que pasarle solo el diff y la especificación da una evaluación libre del razonamiento del autor."
+        "D": "Un subagente que no es una bifurcación empieza de cero, sin la conversación ni los resultados de herramientas del padre; solo recibe su propio system prompt y el prompt de la herramienta Agent, así que pasarle solo el diff y la especificación da una evaluación libre del razonamiento del autor."
       }
     },
     "ccar-f-051": {
-      "scenario": "Revisas una función de búsqueda frente a criterios de aceptación. Una única pasada amplia mezcla hallazgos sin respaldo con correcciones propuestas, y los mantenedores necesitan aprobar los hallazgos antes de las revisiones.",
+      "scenario": "Revisas una función de búsqueda frente a criterios de aceptación. Una única pasada amplia mezcla hallazgos sin respaldo con correcciones propuestas, y los mantenedores necesitan aprobar los hallazgos antes de los cambios.",
       "question": "¿Qué diseño aporta el punto de control que falta?",
       "options": {
         "A": "Pedir a dos revisores que editen a la vez",
@@ -815,7 +815,7 @@
       },
       "explanations": {
         "A": "Más revisores no crean el punto de control.",
-        "B": "Anthropic recomienda el encadenamiento explícito de prompts cuando necesitas revisar salidas intermedias: cada paso es una llamada a la API independiente, así que puedes revisar los hallazgos y decidir antes de que se ejecute el paso de corrección.",
+        "B": "Anthropic recomienda el encadenamiento explícito de prompts cuando necesitas revisar salidas intermedias: cada paso es una llamada a la API independiente, así que puedes revisar los hallazgos y decidir cómo seguir antes de que se ejecute el paso de corrección.",
         "C": "Las ediciones preceden a la aprobación.",
         "D": "La aprobación sigue llegando después de los cambios."
       }
@@ -885,7 +885,7 @@
       }
     },
     "ccar-f-056": {
-      "scenario": "Investigas flags de compilación poco comunes en un repositorio grande. Los listados de archivos sin procesar de una investigación paralela saturan la conversación de depuración activa.",
+      "scenario": "Investigas flags de compilación poco comunes en un repositorio grande. Los listados de archivos sin procesar de una investigación secundaria saturan la conversación de depuración activa.",
       "question": "¿Qué cambio mantiene enfocada la investigación principal?",
       "options": {
         "A": "Pedir los hallazgos a un escáner aislado",
@@ -911,7 +911,7 @@
       },
       "explanations": {
         "A": "El tamaño no aporta pruebas sobre el enrutamiento.",
-        "B": "Los subagentes nuevos no reciben el historial del padre, solo su cadena de prompt, así que las rutas deben pasarse explícitamente. Anthropic también recomienda persistir el progreso en archivos (notas de progreso, tests.json, git) que las ventanas de contexto posteriores puedan leer en lugar de redescubrirlo.",
+        "B": "Los subagentes nuevos no reciben el historial del padre, solo el texto de su prompt, así que las rutas deben pasarse explícitamente. Anthropic también recomienda persistir el progreso en archivos (notas de progreso, tests.json, git) que las ventanas de contexto posteriores puedan leer en lugar de redescubrirlo.",
         "C": "El coste del descubrimiento se repite.",
         "D": "Los workers nuevos no tienen ese historial."
       }

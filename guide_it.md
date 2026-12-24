@@ -80,7 +80,7 @@ Il sistema estrae informazioni da documenti non strutturati, valida l’output t
 
 ---
 
-## Official Documentazione
+# Documentazione ufficiale
 
 | Risorsa | URL |
 | --- | --- |
@@ -327,7 +327,7 @@ L’uso di `tool_use` con JSON schema è il modo **più affidabile** per ottener
 **Regole di progettazione degli schema:**
 
 1. **Required vs optional**: rendere obbligatori solo i campi sempre disponibili. Campi obbligatori possono spingere il modello a inventare valori quando l’informazione manca.
-2. **Campi nullable**: usare `"type": ["string", "null"]` per informazioni potenzialmente assenti. Il modello può restituire null invece di inventare dati.
+2. **Campi nullable**: usare `"type": ["string", "null"]` per informazioni potenzialmente assenti. Il modello può restituire `null` invece di inventare dati.
 3. **Enum con `"other"`**: includere `"other"` + un campo descrittivo per non perdere informazioni fuori dalle categorie predefinite.
 4. **Enum `"unclear"`**: per casi in cui il modello non può classificare con sicurezza; `"unclear"` è preferibile a una classificazione errata.
 
@@ -344,15 +344,14 @@ L’uso di `tool_use` con JSON schema è il modo **più affidabile** per ottener
 
 ## 3.1 Cos’è un Agentic Loop
 
-L’agentic loop è il pattern centrale per l’esecuzione autonoma di task.
+L’agentic loop è il pattern centrale per l’esecuzione autonoma di task. Il modello non si limita a rispondere: esegue una sequenza di azioni:
 
-```markdown
-Il modello non si limita a rispondere: esegue una sequenza di azioni:
+```
 1. Invia una richiesta a Claude con strumenti disponibili
 2. Riceve una risposta
-3. Controlla `stop_reason`:
-  - "tool_use" -> esegue lo strumento, aggiunge il risultato alla cronologia e torna al punto 1
-  - "end_turn" -> il task è completato, mostra il risultato all’utente
+3. Controlla stop_reason:
+   - "tool_use" -> esegue lo strumento, aggiunge il risultato alla cronologia e torna al punto 1
+   - "end_turn" -> il task è completato, mostra il risultato all’utente
 4. Ripete fino al completamento
 ```
 
@@ -380,7 +379,7 @@ customer_support_agent = AgentDefinition(
 options = ClaudeAgentOptions(agents={"customer_support": customer_support_agent})
 ```
 
-Parametri principali:
+**Parametri principali:**
 
 - `description` — identificazione e descrizione dell’agente
 - `prompt` — prompt di sistema con le istruzioni operative
@@ -390,11 +389,11 @@ Parametri principali:
 
 Un’architettura multi-agente è tipicamente costruita secondo una topologia hub-and-spoke:
 
-```markdown
-     Coordinator
-    /     |      \
-Subagent1 Subagent2 Subagent3
-(search) (analysis) (synthesis)
+```
+         Coordinator
+        /     |      \
+   Subagent1  Subagent2  Subagent3
+    (search)   (analysis)   (synthesis)
 ```
 
 **Il coordinator è responsabile di:**
@@ -427,9 +426,9 @@ options = ClaudeAgentOptions(
 )
 ```
 
-Il passaggio esplicito del contesto è obbligatorio:
+**Il passaggio esplicito del contesto è obbligatorio:**
 
-```markdown
+```
 # Errato: il subagent non ha contesto
 Task: "Analizza il documento"
 
@@ -440,9 +439,9 @@ Risultati di ricerca precedenti: [risultati web]
 Formato di output richiesto: [schema]"
 ```
 
-Esecuzione parallela: un coordinator può invocare più `Task` in una singola risposta — i subagent vengono eseguiti in parallelo:
+**Esecuzione parallela:** un coordinator può invocare più `Task` in una singola risposta — i subagent vengono eseguiti in parallelo:
 
-```markdown
+```
 # Un’unica risposta del coordinator contiene:
 Task 1: "Cerca articoli su X"
 Task 2: "Analizza documento Y"
@@ -469,7 +468,7 @@ options = ClaudeAgentOptions(hooks={"PostToolUse": [
     HookMatcher(matcher="^mcp__", hooks=[normalize_dates])]})
 ```
 
-Hook di intercettazione delle chiamate in uscita: blocca azioni che violano policy:
+**Hook di intercettazione delle chiamate in uscita**: blocca azioni che violano policy:
 
 ```python
 # Esempio: blocco rimborsi sopra 500$
@@ -490,7 +489,7 @@ options = ClaudeAgentOptions(hooks={"PreToolUse": [
 
 | Attributo | Hooks | Istruzioni nel prompt |
 | --- | --- | --- |
-| Garanzia | Deterministica (100%) | Probabilistica (>90%, non garantita) |
+| Garanzia | **Deterministica** (100%) | **Probabilistica** (>90%, non garantita) |
 | Quando usarli | Regole critiche, operazioni finanziarie, compliance | Preferenze generali, raccomandazioni, formattazione |
 | Esempio | Bloccare rimborsi > 500$ | “Prova a risolvere prima di escalation” |
 
@@ -540,12 +539,12 @@ Un server MCP è un processo che implementa il protocollo MCP e fornisce tools e
 
 **Punti chiave:**
 
-- ```.mcp.json``` si trova nella root del progetto ed è gestito tramite versionamento
-- Le variabili d’ambiente ```(${GITHUB_TOKEN})``` vengono usate per i segreti — i token non vengono mai salvati nel repository
+- `.mcp.json` si trova nella root del progetto ed è gestito tramite versionamento
+- Le variabili d’ambiente (`${GITHUB_TOKEN}`) vengono usate per i segreti — i token non vengono mai salvati nel repository
 - Il server Atlassian (Jira, Confluence) non richiede token nel file: ognuno accede con OAuth tramite `/mcp`
 - È disponibile per tutti i contributori del progetto
 
-**Configurazione utente (```~/.claude.json```)** — per server personali o sperimentali:
+**Configurazione utente (`~/.claude.json`)** — per server personali o sperimentali:
 
 - Archiviata nella home directory dell’utente
 - Non condivisa tramite versionamento
@@ -608,22 +607,21 @@ Le Resources sono dati che un agente può richiedere per ottenere contesto senza
 
 CLAUDE.md è il file (o insieme di file) di istruzioni per Claude Code. Esiste una gerarchia su tre livelli:
 
+```
 1. Livello utente: ~/.claude/CLAUDE.md
+   - Si applica solo a quel singolo utente
+   - NON viene condiviso tramite VCS
+   - Preferenze personali e stile di lavoro
 
-- Si applica solo a quel singolo utente
-- NON viene condiviso tramite VCS
-- Preferenze personali e stile di lavoro
+2. Livello progetto: .claude/CLAUDE.md oppure CLAUDE.md nella root
+   - Si applica a tutti i contributori del progetto
+   - Gestito tramite VCS
+   - Standard di codice, standard di testing, decisioni architetturali
 
-1. Livello progetto: .claude/CLAUDE.md oppure CLAUDE.md nella root
-
-- Si applica a tutti i contributori del progetto
-- Gestito tramite VCS
-- Standard di codice, testing, decisioni architetturali
-
-1. Livello directory: CLAUDE.md nelle sottodirectory
-
-- Si applica quando si lavora sui file di quella directory
-- Convenzioni specifiche per quella parte del codebase
+3. Livello directory: CLAUDE.md nelle sottodirectory
+   - Si applica quando si lavora sui file di quella directory
+   - Convenzioni specifiche per quella parte del codebase
+```
 
 **Errore comune:** un nuovo membro del team non riceve le istruzioni di progetto perché sono state inserite in `~/.claude/CLAUDE.md` (livello utente) invece che in `.claude/CLAUDE.md` (livello progetto).
 
@@ -639,9 +637,9 @@ I requisiti di test sono in @./standards/testing-requirements.md
 La panoramica del progetto è in @README.md e le dipendenze in @package.json
 ```
 
-**Regole per ```@path```:**
+**Regole per `@path`:**
 
-- Usare ```@``` immediatamente prima del percorso (senza spazi)
+- Usare `@` immediatamente prima del percorso (senza spazi)
 - Sono supportati percorsi relativi e assoluti
 - I percorsi relativi sono risolti rispetto al file che contiene l’import
 - I file importati possono a loro volta importare altri file, fino a quattro livelli di profondità
@@ -652,12 +650,12 @@ Questo evita duplicazioni e consente a ogni package di includere solo gli standa
 
 `.claude/rules/` è un’alternativa al CLAUDE.md monolitico, usata per organizzare le regole per argomento:
 
-```markdown
+```
 .claude/rules/
-testing.md -- convenzioni di test
-api-conventions.md -- convenzioni API
-deployment.md -- regole di deployment
-react-patterns.md -- pattern React
+  testing.md          -- convenzioni di test
+  api-conventions.md  -- convenzioni API
+  deployment.md       -- regole di deployment
+  react-patterns.md   -- pattern React
 ```
 
 **Caratteristica chiave: YAML frontmatter con `paths` per caricamento condizionale:**
@@ -683,13 +681,13 @@ Non mockare il database—utilizzare un database di test.
 
 **Come funziona:**
 
-- Una regola viene caricata solo quando Claude legge, scrive o modifica un file che corrisponde al pattern ```paths```
+- Una regola viene caricata **solo** quando Claude legge, scrive o modifica un file che corrisponde al pattern `paths`
 - Questo riduce il contesto e il consumo di token: le regole non rilevanti non vengono caricate
-- I ```Glob``` pattern permettono di applicare convenzioni per tipo di file indipendentemente dalla posizione (utile per test distribuiti nel codebase)
+- I glob pattern permettono di applicare convenzioni per tipo di file indipendentemente dalla posizione (utile per test distribuiti nel codebase)
 
-**Quando usare ```.claude/rules/``` con ```paths``` vs CLAUDE.md a livello directory:**
+**Quando usare `.claude/rules/` con `paths` vs CLAUDE.md a livello directory:**
 
-- ```.claude/rules/``` con ```paths``` — quando le convenzioni si applicano a file distribuiti in più directory (test, migrazioni)
+- `.claude/rules/` con `paths` — quando le convenzioni si applicano a file distribuiti in più directory (test, migrazioni)
 - CLAUDE.md a livello directory — quando le regole sono specifiche di una directory e non servono altrove
 
 ## 5.4 Comandi Slash Personalizzati e Skills
@@ -700,18 +698,18 @@ I comandi slash sono template di prompt riutilizzabili invocati tramite `/name`:
 
 **Formato `.claude/commands/` (legacy, ancora supportato):**
 
-```markdown
+```
 .claude/commands/
-review.md -- /review -- code review standard
-test-gen.md -- /test-gen -- generazione test
+  review.md        -- /review -- code review standard
+  test-gen.md      -- /test-gen -- generazione test
 ```
 
 **Formato `.claude/skills/` (attuale):**
 
-```markdown
+```
 .claude/skills/
-review/SKILL.md -- /review -- con configurazione via frontmatter
-test-gen/SKILL.md
+  review/SKILL.md  -- /review -- con configurazione via frontmatter
+  test-gen/SKILL.md
 ```
 
 **Comandi di progetto** (`.claude/commands/` o `.claude/skills/`):
@@ -737,7 +735,7 @@ argument-hint: "Percorso della directory da analizzare"
 
 Analizza la struttura del codice nella directory specificata.
 Fornisci un report su dipendenze e pattern architetturali.
-```  
+```
 
 **Parametri del frontmatter:**
 
@@ -745,7 +743,7 @@ Fornisci un report su dipendenze e pattern architetturali.
 | --- | --- |
 | `context: fork` | Esegue la skill in un subagent isolato. L’output dettagliato non sporca la sessione principale |
 | `allowed-tools` | Limita gli strumenti disponibili (sicurezza—ad esempio la skill non può eliminare file se non autorizzata) |
-| `argument-hint` | Suggerimento che richiede un argomento quando la skill viene invocata senza parametri
+| `argument-hint` | Suggerimento che richiede un argomento quando la skill viene invocata senza parametri |
 
 > **Nota (documentazione attuale):** oggi in Claude Code `allowed-tools` pre-approva gli strumenti elencati (nessuna richiesta di permesso mentre la skill è in esecuzione) e non rimuove gli altri strumenti; per bloccare degli strumenti usare `disallowed-tools` o una regola deny nelle impostazioni (5.11). `argument-hint` è il suggerimento mostrato nell’autocompletamento, ad esempio `[directory]`.
 
@@ -848,7 +846,7 @@ claude -p "Review this PR" --max-turns 5 --max-budget-usd 2 \
 
 **`REVIEW.md`** contiene istruzioni del repository riservate alla code review: cosa segnalare e cosa ignorare. Code Review lo legge dal branch di base, mai dalle modifiche della pull request stessa, quindi una pull request non può riscrivere le proprie regole di review. Le convenzioni generali restano in CLAUDE.md.
 
-**Isolamento del contesto tra sessioni:** La stessa sessione di Claude che ha generato il codice è spesso meno efficace nel revisarlo (il modello conserva il proprio contesto di ragionamento ed è meno incline a criticare le proprie decisioni). Per la review usare un’istanza indipendente.
+**Isolamento del contesto tra sessioni:** La stessa sessione di Claude che ha generato il codice è spesso meno efficace nel revisionarlo (il modello conserva il proprio contesto di ragionamento ed è meno incline a criticare le proprie decisioni). Per la review usare un’istanza indipendente.
 
 **Prevenzione dei commenti duplicati:** Quando si riesegue la review dopo nuovi commit, includere i risultati precedenti nel contesto e istruire Claude a segnalare solo problemi nuovi o non risolti.
 
@@ -864,15 +862,15 @@ claude --resume investigation-auth-bug
 - Utile per indagini lunghe distribuite su più sessioni
 - Rischio: se i file sono cambiati rispetto alla sessione precedente, i risultati degli strumenti possono essere obsoleti
 
-`fork_session` crea un ramo indipendente a partire da un contesto condiviso:
+**`fork_session`** crea un ramo indipendente a partire da un contesto condiviso:
 
-```markdown
+```
 Analisi codebase
          |
-   fork_session
+    fork_session
     /           \
-Approccio A:    Approccio B:
-Redux           Context API
+Approccio A:     Approccio B:
+Redux            Context API
 ```
 
 - Entrambi i fork ereditano il contesto fino al punto di diramazione
@@ -950,7 +948,7 @@ Il few-shot prompting consiste nell’inserire 2–4 esempi input/output all’i
 
 1. **Esempi per scenari ambigui:**
 
-```markdown
+```
 Richiesta: "Il mio ordine è rotto"
 Azione: chiamare get_customer -> lookup_order -> verificare stato
 Motivazione: “rotto” può indicare un prodotto danneggiato; servono dettagli sull’ordine
@@ -960,21 +958,21 @@ Azione: chiamare immediatamente escalate_to_human
 Motivazione: il cliente richiede esplicitamente un umano. Non tentare risoluzione autonoma
 ```
 
-1. **Esempi per formattazione dell’output:**
+2. **Esempi per formattazione dell’output:**
 
-```markdown
+```
 Esempio di finding:
 {
-"location": "src/auth/login.ts:42",
-"issue": "SQL injection nel parametro username",
-"severity": "critical",
-"suggested_fix": "Usare query parametrizzata"
+  "location": "src/auth/login.ts:42",
+  "issue": "SQL injection nel parametro username",
+  "severity": "critical",
+  "suggested_fix": "Usare query parametrizzata"
 }
 ```
 
-1. **Esempi per distinguere codice accettabile vs problematico:**
+3. **Esempi per distinguere codice accettabile vs problematico:**
 
-```markdown
+```
 // Accettabile (non segnalare):
 const items = data.filter(x => x.active);
 
@@ -982,9 +980,9 @@ const items = data.filter(x => x.active);
 const items = data.filter(x => x.active == true); // usare strict equality ===
 ```
 
-1. **Esempi per estrazione da formati documentali diversi:**
+4. **Esempi per estrazione da formati documentali diversi:**
 
-```markdown
+```
 Documento con citazioni inline:
 "Come mostrato nello studio (Smith, 2023), il tasso è del 42%."
 -> {"value": "42%", "source": "Smith, 2023", "type": "inline_citation"}
@@ -994,9 +992,9 @@ Documento con bibliografia:
 -> {"value": "42%", "source": "reference_1", "type": "bibliography"}
 ```
 
-1. **Esempi per misurazioni informali:**
+5. **Esempi per misurazioni informali:**
 
-```markdown
+```
 Testo: "circa due manciate di riso"
 -> {"amount": "~100g", "original_text": "due manciate", "precision": "approximate"}
 
@@ -1009,12 +1007,11 @@ Il few-shot è particolarmente efficace per estrarre unità di misura informali 
 **Regole di normalizzazione nei prompt:**
 Quando si usano JSON schema rigorosi per output strutturati, è utile aggiungere regole di normalizzazione nel prompt:
 
-```markdown
+```
 Normalizzazione:
-
-Date: sempre ISO 8601 (YYYY-MM-DD); "ieri" -> convertire in data assoluta
-Valute: importo numerico + codice valuta; "cinque euro" -> {"amount": 5, "currency": "EUR"}
-Percentuali: frazione decimale; "metà" -> 0.5
+- Date: sempre ISO 8601 (YYYY-MM-DD); "ieri" -> calcolare una data assoluta
+- Valute: importo numerico + codice valuta; "cinque euro" -> {"amount": 5, "currency": "EUR"}
+- Percentuali: frazione decimale; "metà" -> 0.5
 ```
 
 Questo riduce gli errori semantici, in cui il JSON è sintatticamente valido ma i valori risultano incoerenti.
@@ -1023,30 +1020,28 @@ Questo riduce gli errori semantici, in cui il JSON è sintatticamente valido ma 
 
 **Sbagliato (vago):**
 
-```markdown
+```
 Controlla la correttezza dei commenti nel codice.
 Sii conservativo — riporta solo problemi ad alta confidenza.
 ```
 
 **Corretto (criteri espliciti):**
 
-```markdown
+```
 Segnala un commento come problematico SOLO se:
-
 1. Il commento descrive un comportamento che CONTRADDICE il comportamento reale del codice
 2. Il commento fa riferimento a una funzione o variabile inesistente
 3. Un commento TODO/FIXME fa riferimento a un bug già risolto nel codice
 
 NON segnalare:
-
-- Commenti solo leggermente obsoleti a livello stilistico
-- Piccole imprecisioni di formulazione
-- Commenti mancanti (categoria separata)
+- Commenti solo obsoleti a livello stilistico
+- Commenti con piccole imprecisioni di formulazione
+- Commenti mancanti (è una categoria separata)
 ```
 
 **Definizione delle severità con esempi:**
 
-```markdown
+```
 CRITICAL: Fallimento runtime per l’utente
   Esempio: NullPointerException durante l’elaborazione di un pagamento
 
@@ -1064,15 +1059,15 @@ LOW: Qualità del codice
 
 Il prompt chaining scompone un task complesso in una sequenza di passaggi focalizzati:
 
-```markdown
+```
 Step 1: Analizzare auth.ts (solo problemi locali)
--> Output: lista di problemi in auth.ts
+       -> Output: lista di problemi in auth.ts
 
 Step 2: Analizzare database.ts (solo problemi locali)
--> Output: lista di problemi in database.ts
+       -> Output: lista di problemi in database.ts
 
 Step 3: Passaggio di integrazione (dipendenze cross-file)
--> Output: problemi a livello di modulo e interfacce tra componenti
+       -> Output: problemi ai confini tra moduli
 ```
 
 **Perché è importante:**
@@ -1090,13 +1085,12 @@ Step 3: Passaggio di integrazione (dipendenze cross-file)
 
 Prima di implementare una soluzione, Claude pone domande di chiarimento:
 
-```markdown
+```
 Claude: "Prima di implementare il caching per l’API, alcune domande:
-
-Quale strategia di invalidazione preferisci—TTL o event-based?
-È accettabile avere dati stantii quando la cache non è disponibile?
-Il caching deve essere per utente o globale?
-Qual è il volume di dati atteso da memorizzare?"
+1. Quale strategia di invalidazione della cache preferisci—TTL o event-based?
+2. È accettabile avere dati stantii quando la cache non è disponibile?
+3. Il caching deve essere per utente o globale?
+4. Qual è il volume di dati atteso da memorizzare in cache?"
 ```
 
 **Quando è utile:**
@@ -1109,14 +1103,13 @@ Qual è il volume di dati atteso da memorizzare?"
 
 Quando i dati estratti falliscono la validazione:
 
-```markdown
+```
 Step 1: Estrazione dati dal documento
 Step 2: Validazione (Pydantic, JSON Schema, regole di business)
 Step 3: Se c’è un errore—retry con contesto:
-
-Documento originale
-Estrazione precedente (errata)
-Errore specifico: "Field 'total' = 150, ma sum(line_items) = 145. Ricontrollare i valori."
+  - Il documento originale
+  - L’estrazione precedente (errata)
+  - L’errore specifico: "Field 'total' = 150, ma sum(line_items) = 145. Ricontrollare i valori."
 ```
 
 **Quando il retry è efficace:**
@@ -1170,8 +1163,11 @@ La Message Batches API consente di inviare batch di richieste per elaborazione a
 |---|---|
 | Risparmio | **50%** rispetto alle chiamate sincrone |
 | Finestra di elaborazione | Fino a **24 ore** (nessuna garanzia di latenza) |
+| Limite di dimensione del batch | **100.000** richieste o **256 MB** per batch, a seconda di quale soglia si raggiunge prima |
 | Multi-turn tool calling | **Non supportato** (una richiesta = una risposta) |
 | Correlazione | Campo `custom_id` per collegare richiesta e risposta |
+
+I job più grandi del limite di dimensione del batch vanno suddivisi in più batch.
 
 ## 7.2 Quando usare Batch API vs API sincrona
 
@@ -1194,7 +1190,7 @@ La Message Batches API consente di inviare batch di richieste per elaborazione a
     "messages": [{"role": "user", "content": "Estrai i dati da: ..."}]
   }
 }
-```  
+```
 
 `custom_id` consente di:
 
@@ -1226,7 +1222,7 @@ Se è necessario ottenere un risultato entro 30 ore e la Batch API può impiegar
 
 Ogni step è definito in anticipo:
 
-```markdown
+```
 Documento -> Estrazione metadata -> Estrazione dati -> Validazione -> Enrichment -> Output finale
 ```
 
@@ -1240,13 +1236,13 @@ Documento -> Estrazione metadata -> Estrazione dati -> Validazione -> Enrichment
 
 I sotto-task vengono generati in base ai risultati intermedi:
 
-```markdown
-"Aggiungere test a un codebase legacy"
--> Prima: mappare la struttura (Glob, Grep)
--> Trovati: 3 moduli senza test, 2 con copertura parziale
--> Priorità: iniziare dal modulo pagamenti (alto rischio)
--> Durante il lavoro: scoperta dipendenza da API esterna
--> Adattamento: aggiungere mock per l’API prima di scrivere i test
+```
+1. "Aggiungere test a un codebase legacy"
+2. -> Prima: mappare la struttura (Glob, Grep)
+3. -> Trovati: 3 moduli senza test, 2 con copertura parziale
+4. -> Priorità: iniziare dal modulo pagamenti (alto rischio)
+5. -> Durante il lavoro: scoperta una dipendenza da un’API esterna
+6. -> Adattamento: aggiungere un mock per l’API esterna prima di scrivere i test
 ```
 
 **Quando usarla:**
@@ -1259,13 +1255,13 @@ I sotto-task vengono generati in base ai risultati intermedi:
 
 Per pull request con 10+ file:
 
-```markdown
+```
 Pass 1 (per file): Analisi auth.ts -> problemi locali
 Pass 1 (per file): Analisi database.ts -> problemi locali
 Pass 1 (per file): Analisi routes.ts -> problemi locali
 ...
-Pass 2 (integrazione): analisi relazioni tra file
--> problemi cross-file: tipi incoerenti, dipendenze circolari
+Pass 2 (integrazione): analisi delle relazioni tra file
+  -> Problemi cross-file: tipi incoerenti, dipendenze circolari
 ```
 
 **Perché un singolo pass su 14 file è problematico:**
@@ -1302,7 +1298,7 @@ Pass 2 (integrazione): analisi relazioni tra file
 
 **Escalation immediata:**
 
-```markdown
+```
 Cliente: "Voglio parlare con un manager"
 Agente: [chiama immediatamente escalate_to_human]
 NON: "Posso aiutarti con il tuo problema..."
@@ -1310,7 +1306,7 @@ NON: "Posso aiutarti con il tuo problema..."
 
 **Escalation dopo tentativo di risoluzione:**
 
-```markdown
+```
 Cliente: "Il frigorifero si è rotto due giorni dopo l’acquisto"
 Agente: [verifica ordine, propone sostituzione in garanzia]
 Se il cliente non è soddisfatto -> escalation
@@ -1318,19 +1314,19 @@ Se il cliente non è soddisfatto -> escalation
 
 **Escalation sfumata (acknowledge → soluzione → escalation su insistenza):**
 
-```markdown
-Cliente: "Sono molto insoddisfatto della qualità!"
-Agente: [riconosce il problema] "Capisco la tua frustrazione."
-[propone soluzione] "Posso offrire sostituzione o rimborso."
+```
+Cliente: "È inaccettabile, sono molto insoddisfatto della qualità!"
+Agente: [riconosce la frustrazione] "Capisco la tua frustrazione."
+       [propone una soluzione] "Posso offrire una sostituzione o un rimborso."
 Cliente: "No, voglio parlare con qualcuno!"
-Agente: [insistenza del cliente -> escalation immediata]
+Agente: [il cliente insiste di nuovo -> escalation immediata]
 ```
 
 Principio chiave: riconoscere l’emozione prima, proporre una soluzione concreta, ed effettuare escalation solo se il cliente ribadisce la richiesta di un umano. Non si deve escalare alla prima espressione di insoddisfazione.
 
 **Escalation per gap di policy:**
 
-```markdown
+```
 Cliente: "Il competitor X costa il 30% in meno — applicate uno sconto"
 Policy: copre solo aggiustamenti prezzo sul proprio sito
 Agente: [escalation — la policy non copre il price matching con competitor]
@@ -1414,7 +1410,7 @@ Per sistemi di estrazione dati:
   ],
   "coverage_impact": "Non coperto: impatto AI sulla produzione musicale"
 }
-```  
+```
 
 Questo permette al coordinator di decidere in modo informato:
 
@@ -1447,7 +1443,7 @@ Questo permette al coordinator di decidere in modo informato:
 
 Invece di affidarsi alla cronologia della conversazione (che degrada durante la summarization), è necessario estrarre i fatti chiave in un blocco strutturato:
 
-```markdown
+```
 === FATTI DEL CASO (aggiornati ogni volta che emerge un nuovo fatto) ===
 Customer ID: CUST-12345
 Order ID: ORD-67890
@@ -1456,6 +1452,7 @@ Importo ordine: $89.99
 Problema: Prodotto danneggiato alla consegna
 Richiesta cliente: Rimborso completo
 Stato: In attesa di approvazione manager
+===
 ```
 
 Questo blocco deve essere incluso in ogni prompt, indipendentemente dalla compressione della history.
@@ -1475,7 +1472,7 @@ async def trim_order_fields(input_data, tool_use_id, context):
 
 options = ClaudeAgentOptions(hooks={"PostToolUse": [
     HookMatcher(matcher="mcp__orders__lookup_order", hooks=[trim_order_fields])]})
-```  
+```
 
 Questo riduce il consumo di contesto e il rumore informativo.
 
@@ -1483,7 +1480,7 @@ Questo riduce il consumo di contesto e il rumore informativo.
 
 Posizionare le informazioni critiche tenendo conto del fenomeno “lost-in-the-middle”:
 
-```markdown
+```
 [RISULTATI CHIAVE — in alto]
 Trovate 3 vulnerabilità critiche...
 
@@ -1501,25 +1498,25 @@ Priorità: correggere le vulnerabilità in auth.ts prima del merge.
 
 In indagini lunghe, l’agente può scrivere i risultati chiave in un file scratchpad:
 
-```markdown
-investigation-scratchpad.md
-Risultati chiave
-PaymentProcessor in src/payments/processor.ts eredita da BaseProcessor
-refund() è chiamata da 3 punti: OrderController, AdminPanel, CronJob
-L’API esterna PaymentGateway ha un rate limit di 100 req/min
-Migration #47 ha introdotto refund_reason (NOT NULL) — 2024-12-01
+```
+# investigation-scratchpad.md
+## Risultati chiave
+- PaymentProcessor in src/payments/processor.ts eredita da BaseProcessor
+- refund() è chiamata da 3 punti: OrderController, AdminPanel, CronJob
+- L’API esterna PaymentGateway ha un rate limit di 100 req/min
+- Migration #47 ha introdotto refund_reason (NOT NULL) — 2024-12-01
 ```
 
 Quando il contesto si degrada (o in una nuova sessione), l’agente può consultare lo scratchpad invece di rieseguire l’intero processo di discovery.
 
 ## 11.5 Delegazione a subagent per protezione del contesto
 
-```markdown
+```
 Main agent: "Analizza le dipendenze del modulo payments"
--> Subagent (Explore): legge 15 file, traccia import
--> Output: "Payments dipende da AuthService, OrderModel e dall’API esterna PaymentGateway"
+  -> Subagent (Explore): legge 15 file, traccia gli import
+  -> Restituisce: "Payments dipende da AuthService, OrderModel e dall’API esterna PaymentGateway"
 
-Il main agent mantiene una sola riga nel contesto invece di 15 file.
+Main agent: mantiene una sola riga nel contesto invece di 15 file
 ```
 
 **Separazione dei livelli di contesto:**
@@ -1535,7 +1532,8 @@ Nei sistemi multi-agent, ogni subagent opera con un budget di contesto limitato:
 
 Ogni agente esporta il proprio stato in una posizione definita:
 
-```json
+```jsonc
+// agent-state/web-search-agent.json
 {
   "status": "completed",
   "queries_executed": ["AI music 2024", "AI music composition"],
@@ -1544,17 +1542,18 @@ Ogni agente esporta il proprio stato in una posizione definita:
   "coverage": ["music composition", "music production"],
   "gaps": ["music distribution", "music licensing"]
 }
-```  
+```
 
 Il coordinator carica un manifest in fase di ripresa:
 
-```json
+```jsonc
+// agent-state/manifest.json
 {
   "web-search": "completed",
   "doc-analysis": "in_progress",
   "synthesis": "not_started"
 }
-```  
+```
 
 ---
 
@@ -1564,16 +1563,16 @@ Il coordinator carica un manifest in fase di ripresa:
 
 Quando si sintetizzano risultati provenienti da fonti multiple, il legame tra “affermazione → fonte” può andare perso:
 
-```markdown
-Sbagliato: "Il mercato della musica AI è stimato a 3,2 miliardi di dollari." (Nessuna fonte, nessun anno)
+```
+Sbagliato: "Il mercato della musica AI è stimato a 3,2 miliardi di dollari." (Nessuna fonte, nessun anno.)
 
 Corretto:
 {
-"claim": "Il mercato della musica AI è stimato a 3,2 miliardi di dollari.",
-"source_url": "https://example.com/report",
-"source_name": "Global AI Music Report 2024",
-"publication_date": "2024-06-15",
-"confidence": 0.9
+  "claim": "Il mercato della musica AI è stimato a 3,2 miliardi di dollari.",
+  "source_url": "https://example.com/report",
+  "source_name": "Global AI Music Report 2024",
+  "publication_date": "2024-06-15",
+  "confidence": 0.9
 }
 ```
 
@@ -1609,9 +1608,8 @@ Non scegliere arbitrariamente un singolo valore. Conservare entrambe le misurazi
 
 Senza le date, differenze temporali possono essere interpretate erroneamente come contraddizioni:
 
-```markdown
+```
 Sbagliato: "La fonte A dice 10%, la fonte B dice 15%. Contraddizione."
-
 Corretto: "La fonte A (2023) indica 10%, la fonte B (2024) indica 15%. Probabile crescita del +5% in un anno."
 ```
 
@@ -1643,7 +1641,7 @@ Non forzare tutto in un unico formato:
 
 Non leggere tutti i file insieme. Costruire la comprensione in modo progressivo:
 
-```markdown
+```
 1. Grep: trovare i punti di ingresso (definizioni di funzione, export)
 2. Read: leggere i file individuati
 3. Grep: trovare gli utilizzi (import, chiamate)
@@ -2273,7 +2271,7 @@ I seguenti argomenti correlati **NON** saranno presenti all'esame:
 
 2. **Configura Claude Code per un progetto reale** — utilizza la gerarchia di CLAUDE.md, regole specifiche per percorso in `.claude/rules/`, skill con `context: fork` e `allowed-tools`, e integrazione di server MCP.
 
-3. **Progetta e testa strumenti MCP** — scrivi descrizioni che distinguano chiaramente strumenti simili, restituiscano errori strutturati con categorie e flag di retry e testali con richieste utente ambigue.
+3. **Progetta e testa strumenti MCP** — scrivi descrizioni che distinguano chiaramente strumenti simili, restituisci errori strutturati con categorie e flag di retry e testa gli strumenti con richieste utente ambigue.
 
 4. **Costruisci una pipeline di estrazione dati** — utilizza `tool_use` con schemi JSON, cicli di validazione/retry, campi opzionali/nullable e l'elaborazione batch tramite la Message Batches API.
 
@@ -2281,7 +2279,7 @@ I seguenti argomenti correlati **NON** saranno presenti all'esame:
 
 6. **Studia i pattern di gestione del contesto** — estrai i fatti importanti da output verbosi, utilizza file scratchpad e delega l'attività esplorativa ai sottoagenti per gestire i limiti di contesto.
 
-7. **Comprendi escalation e supervisione umana (*human-in-the-loop*)** — quando effettuare un'escalation (lacune nelle policy, richiesta esplicita di un operatore umano, impossibilità di progredire) e come progettare flussi di instradamento basati sulla confidenza.
+7. **Comprendi escalation e supervisione umana (*human-in-the-loop*)** — quando effettuare un'escalation (lacune nelle policy, richiesta esplicita dell’utente, impossibilità di progredire) e come progettare flussi di instradamento basati sulla confidenza.
 
 8. **Sostieni un esame di prova** prima di affrontare quello reale. Utilizza gli stessi scenari e lo stesso formato dell'esame ufficiale.
 

@@ -134,10 +134,10 @@ Claude API funciona en el principio "solicitud-respuesta". Cada solicitud a Clau
 ```
 
 **Campos clave:**
-- `model` -- selección del modelo (claude-opus-5-6, claude-sonnet-5-6, claude-haiku-5-5)
+- `model` -- selección del modelo (`claude-opus-5-6`, `claude-sonnet-5-6`, `claude-haiku-5-5`)
 - `max_tokens` -- número máximo de tokens en la respuesta
 - `system` -- prompt del sistema (establece el comportamiento del modelo)
-- `messages` -- historial de conversación (es obligatorio pasar el historial completo para mantener la coherencia)
+- `messages` -- historial de conversación (**es obligatorio pasar el historial completo** para mantener la coherencia)
 - `tools` -- definiciones de herramientas disponibles
 - `tool_choice` -- estrategia de selección de herramientas
 
@@ -315,14 +315,14 @@ Usar `tool_use` con esquemas JSON es la forma **más confiable** de obtener sali
 **Reglas de diseño de esquemas:**
 1. **Required vs Optional:** marca campos como required solo si la información siempre está disponible. Los campos obligatorios fuerzan al modelo a inventar valores si no están en la fuente.
 2. **Campos nullables:** usa `"type": ["string", "null"]` para información que puede no estar presente. El modelo devolverá `null` en lugar de inventar.
-3. **Enum con "other":** para categorización, agrega `"other"` + detail string para no perder datos fuera de categorías predefinidas.
-4. **Enum "unclear":** para casos donde el modelo no puede determinar la categoría con precisión -- un "unclear" honesto es mejor que una categoría errónea.
+3. **Enum con `"other"`:** para categorización, agrega `"other"` + detail string para no perder datos fuera de categorías predefinidas.
+4. **Enum `"unclear"`:** para casos donde el modelo no puede determinar la categoría con precisión -- un `"unclear"` honesto es mejor que una categoría errónea.
 
 ## 2.5 Distinción entre errores sintácticos y semánticos
 
 | Tipo de error | Ejemplo | Solución |
 |---|---|---|
-| **Sintáctico** | JSON inválido, tipo de campo incorrecto | tool_use con esquema JSON (lo elimina completamente) |
+| **Sintáctico** | JSON inválido, tipo de campo incorrecto | `tool_use` con esquema JSON (lo elimina completamente) |
 | **Semántico** | Los totales de las filas no coinciden, valor en campo incorrecto, fabricación | Validaciones, reintento con retroalimentación, auto-corrección |
 
 ---
@@ -348,7 +348,7 @@ El ciclo de agente es el patrón principal para ejecutar tareas de forma autóno
 
 **Antipatrones (qué evitar):**
 - Analizar el texto del asistente para determinar finalización ("Tarea completada" en el texto de respuesta)
-- Establecer un límite arbitrario de iteraciones (max_iterations=5) como mecanismo de parada principal
+- Establecer un límite arbitrario de iteraciones (por ejemplo, `max_iterations=5`) como mecanismo de parada principal
 - Verificar el contenido de texto de la respuesta como indicador de finalización
 
 **Enfoque correcto:** la única señal confiable de finalización es `stop_reason == "end_turn"`.
@@ -1094,8 +1094,11 @@ La API de Message Batches permite enviar lotes de solicitudes para procesamiento
 |---|---|
 | Ahorro | **50%** del costo de llamadas sincrónicas |
 | Ventana de procesamiento | Hasta **24 horas** (sin garantías SLA de latencia) |
+| Límite de tamaño del lote | **100,000** solicitudes o **256 MB** por lote, lo que se alcance primero |
 | Multi-turn tool calling | **No soportado** (una solicitud = una respuesta) |
 | Correlación | Campo `custom_id` para vincular solicitud y respuesta |
+
+Los trabajos que superan el límite de tamaño del lote deben dividirse en varios lotes.
 
 ## 7.2 Cuándo usar Batch API vs API sincrónica
 
@@ -1315,7 +1318,7 @@ Para sistemas de extracción de datos:
 {
   "status": "partial_failure",
   "failure_type": "timeout",
-  "attempted_query": "Impacto de AI en industria musical",
+  "attempted_query": "Impacto de AI en industria musical 2024",
   "partial_results": [
     {"title": "AI Music Generation Report", "url": "...", "relevance": 0.8}
   ],
@@ -1330,7 +1333,7 @@ Para sistemas de extracción de datos:
 El coordinador obtiene toda la información para decidir:
 - ¿Reintentar con solicitud modificada?
 - ¿Usar resultados parciales?
-- ¿Invitar otro subagente?
+- ¿Delegar en otro subagente?
 - ¿Continuar sin esta sección y anotar brecha?
 
 ## 10.4 Anotaciones de cobertura en síntesis final
@@ -1691,7 +1694,7 @@ Cuando Edit falla por texto no único:
 
 ### Habilidades clave:
 - Devolver metadatos estructurados: `errorCategory` (transient/validation/permission), `isRetryable`, descripción
-- `retriable: false` para violaciones de reglas de negocio con explicaciones comprensibles para usuario
+- `retryable: false` para violaciones de reglas de negocio con explicaciones comprensibles para usuario
 - Recuperación local en subagentes para fallos transitorios, propagación solo de errores no resolubles
 - Distinguir fallos de acceso (necesita reintento) de resultados válidos vacíos (sin coincidencias)
 
@@ -2008,65 +2011,63 @@ Cuando Edit falla por texto no único:
 
 # Ejercicios prácticos
 
-## Ejercicio 1: Revisión de agentes y selección de herramientas
+## Ejercicio 1: Agente con varias herramientas y lógica de escalada
 
-**Objetivo:** Agentive loops, `stop_reason`, selección de herramientas basada en descripción.
+**Objetivo:** Diseñar un ciclo de agente con integración de herramientas, manejo estructurado de errores y escalada.
 
-**Escenario:** Agente de soporte al cliente que maneja retornos y disputas de facturas usando herramientas: `get_customer`, `lookup_order`, `process_refund`, `escalate_to_human`.
+**Pasos:**
+1. Define 3–4 herramientas MCP con descripciones detalladas (incluye dos herramientas parecidas para probar la selección de herramientas)
+2. Implementa un ciclo de agente que verifique `stop_reason` (`"tool_use"` / `"end_turn"`)
+3. Añade respuestas de error estructuradas: `errorCategory`, `isRetryable`, descripción
+4. Implementa un hook interceptor que bloquee las operaciones por encima de un umbral y las dirija a la escalada
+5. Prueba con solicitudes de varios aspectos
 
-**Tareas:**
-1. Implementar ciclo agente básico: detectar `stop_reason`, ejecutar herramientas, añadir resultados
-2. Problema: modelo elige `escalate_to_human` inmediatamente en lugar de `get_customer` primero. Mejorar descripciones de herramientas.
-3. Simular fallo de herramienta (timeout en `lookup_order`), manejar gracefully
-4. Probar con escenarios: cliente solicita devolución vs cliente pide hablar con gerente
-
-**Dominios:** 1 (Arquitectura de agentes), 2 (Diseño de herramientas)
+**Dominios:** 1 (Arquitectura de agentes), 2 (Herramientas y MCP), 5 (Contexto y confiabilidad)
 
 ---
 
-## Ejercicio 2: Configuración de proyecto para Claude Code
+## Ejercicio 2: Configuración de Claude Code para el desarrollo en equipo
 
-**Objetivo:** CLAUDE.md, reglas con `paths`, skills, MCP.
+**Objetivo:** Configurar CLAUDE.md, comandos personalizados, reglas por ruta y servidores MCP.
 
-**Tareas:**
-1. Crear jerarquía CLAUDE.md: convenciones del proyecto que se aplican a todos
-2. `.claude/rules/` con rules específicas: uno para API files, uno para tests (con glob patterns)
-3. Crear skill `/review` que use `context: fork` para análisis de código
-4. Configurar MCP en `.mcp.json` con variables de entorno para GitHub y Jira
-5. Validar que diferentes usuarios del proyecto obtienen la misma configuración pero pueda tener personalizaciones en `~/.claude/`
+**Pasos:**
+1. Crea un CLAUDE.md a nivel de proyecto con estándares universales
+2. Crea archivos en `.claude/rules/` con frontmatter YAML para distintas áreas del código (`paths: ["src/api/**/*"]`, `paths: ["**/*.test.*"]`)
+3. Crea un skill de proyecto en `.claude/skills/` con `context: fork` y `allowed-tools`
+4. Configura un servidor MCP en `.mcp.json` con variables de entorno + una configuración personal en `~/.claude.json`
+5. Prueba el modo de planificación frente a la ejecución directa en tareas de distinta complejidad
 
-**Dominios:** 3 (Configuración Claude Code), 2 (Integración MCP)
+**Dominios:** 3 (Configuración de Claude Code), 2 (Herramientas y MCP)
 
 ---
 
 ## Ejercicio 3: Pipeline de extracción estructurada de datos
 
-**Objetivo:** JSON-schemas, tool_use para salida estructurada, ciclos validación/reintento, Message Batches.
+**Objetivo:** Esquemas JSON, `tool_use` para salida estructurada, ciclos de validación/reintento, procesamiento por lotes.
 
-**Tareas:**
-1. Definir herramienta de extracción con JSON-schema (required/optional, enums con "other", nullable)
-2. Implementar ciclo validación: upon error -- reintentar con documento, extracción errónea, error específico
-3. Escribir ejemplos few-shot para documentos con diferentes estructuras
-4. Procesamiento batch: 100 documentos, manejo de fallos por `custom_id`
-5. Routing a humano: confidence scores por campo, análisis por tipo de documento
+**Pasos:**
+1. Define una herramienta de extracción con un esquema JSON (campos required/optional, enums con `"other"`, campos nullable)
+2. Construye un ciclo de validación: ante un error, reintenta con el documento, la extracción incorrecta y el error de validación concreto
+3. Añade ejemplos few-shot para documentos con estructuras diferentes
+4. Usa procesamiento por lotes mediante la Message Batches API: 100 documentos, manejo de fallos mediante `custom_id`
+5. Deriva a humanos: puntuaciones de confianza por campo, análisis por tipo de documento
 
 **Dominios:** 4 (Ingeniería de prompts), 5 (Contexto y confiabilidad)
 
 ---
 
-## Ejercicio 4: Pipeline multiagente con síntesis
+## Ejercicio 4: Diseño y depuración de un pipeline de investigación multiagente
 
-**Objetivo:** Orquestación de agentes, propagación de errores, provenance, síntesis.
+**Objetivo:** Orquestación de subagentes, paso de contexto, propagación de errores, síntesis con seguimiento de fuentes.
 
-**Tareas:**
-1. Coordinador con 2+ subagentes (`allowedTools` incluye `"Agent"`, llamado `"Task"` en la guía de examen): búsqueda web, análisis de documentos
-2. Contexto explícito en prompts de subagentes
-3. Salida estructurada de subagentes: claim, source URL, fecha, confianza
-4. Simular timeout: coordinador recibe partial results, continúa
-5. Conflicto de datos: dos fuentes con valores diferentes -- preservar ambos con atribución
-6. Síntesis final con anotaciones de cobertura (secciones COMPLETAMENTE CUBIERTAS vs PARCIALMENTE)
+**Pasos:**
+1. Un coordinador con 2+ subagentes (`allowedTools` incluye `"Agent"`, llamado `"Task"` en la guía de examen; el contexto se pasa explícitamente en los prompts)
+2. Ejecuta subagentes en paralelo mediante varias llamadas a `Task` en una sola respuesta
+3. Exige salida estructurada de los subagentes: afirmación, cita, URL de la fuente, fecha de publicación
+4. Simula un timeout de un subagente: devuelve al coordinador un contexto de error estructurado y continúa con resultados parciales
+5. Prueba con datos en conflicto: conserva ambos valores con atribución; separa los hallazgos confirmados de los discutidos
 
-**Dominios:** 1 (Arquitectura de agentes), 2 (Herramientas MCP), 5 (Contexto y confiabilidad)
+**Dominios:** 1 (Arquitectura de agentes), 2 (Herramientas y MCP), 5 (Contexto y confiabilidad)
 
 ---
 
@@ -2074,53 +2075,63 @@ Cuando Edit falla por texto no único:
 
 | Tecnología | Aspectos clave |
 |---|---|
-| **Claude Agent SDK** | AgentDefinition, ciclos agentes, `stop_reason`, hooks (PostToolUse), generación de subagentes mediante Task (ahora la herramienta Agent), `allowedTools` |
+| **Claude Agent SDK** | AgentDefinition, ciclos de agente, `stop_reason`, hooks (PostToolUse), generación de subagentes mediante Task (ahora la herramienta Agent), `allowedTools` |
 | **Model Context Protocol (MCP)** | Servidores MCP, herramientas, recursos, `isError`, descripciones de herramientas, `.mcp.json`, variables de entorno |
 | **Claude Code** | Jerarquía CLAUDE.md, `.claude/rules/` con glob-patterns, `.claude/commands/`, `.claude/skills/` con SKILL.md, modo planificación, `/compact`, `--resume`, `fork_session`, reglas de permisos, hooks en la configuración, `REVIEW.md` |
 | **Claude Code CLI** | `-p` / `--print` para modo no interactivo, `--output-format json`, `--json-schema`, `--max-turns`, `--max-budget-usd`, `--system-prompt`, `--append-system-prompt`, `--fork-session` |
-| **Claude API** | `tool_use` con JSON-schemas, `tool_choice` ("auto"/"any"/fuerza/"none"), `stop_reason`, `max_tokens`, prompts del sistema |
-| **Message Batches API** | Ahorro del 50%, ventana hasta 24 horas, `custom_id`, sin tool calling multi-turn |
+| **Claude API** | `tool_use` con JSON-schemas, `tool_choice` ("auto"/"any"/forzado/"none"), `stop_reason`, `max_tokens`, prompts del sistema |
+| **Message Batches API** | Ahorro del 50%, ventana de hasta 24 horas, `custom_id`, sin tool calling multi-turn |
 | **JSON Schema** | Required vs optional, campos nullable, tipos enum, `"other"` + detail, modo estricto |
-| **Pydantic** | Validación de estructura, validadores personalizados, auto-generación de schema, ciclos validación/reintento |
-| **Few-shot prompting** | 2-4 ejemplos, casos ambiguos, formatos de salida, criterios de severidad |
-| **Provenance** | Conservar afirmación -> fuente, manejar conflictos, incluir fechas |
-| **Escalada** | Desencadenantes confiables, transmisiones estructuradas, confidence scores por campo |
-| **Manejo de errores** | Categorías de errores, errores estructurados, partial failures, anotaciones de cobertura |
+| **Pydantic** | Validación de esquemas, errores semánticos, ciclos de validación/reintento |
+| **Herramientas integradas** | Read, Write, Edit, Bash, Grep, Glob: propósito y criterios de selección |
+| **Few-shot prompting** | Ejemplos dirigidos para situaciones ambiguas, generalización a patrones nuevos |
+| **Prompt chaining** | Descomposición secuencial en pasadas enfocadas |
+| **Ventana de contexto** | Presupuestos de tokens, resumen progresivo, "lost in the middle", archivos scratchpad, ventanas deslizantes, tamaño de las definiciones de herramientas |
+| **Gestión de sesiones** | Resume, `fork_session`, sesiones con nombre, aislamiento de contexto |
+| **Calibración de confianza** | Puntuación por campo, calibración con conjuntos etiquetados, muestreo estratificado |
 
 ---
 
 # Temas fuera del alcance
 
-Los siguientes temas **NO** aparecerán en el examen:
+Los siguientes temas adyacentes **NO** aparecerán en el examen:
 
-- Fine-tuning o entrenamiento de modelos personalizados
-- Autenticación, facturación o gestión de cuenta
-- Despliegue de servidores MCP
-- Arquitectura interna de Claude
-- Constitutional AI o RLHF
-- Streaming API o rate limiting
-- Configuraciones de nube específicas
+- Fine-tuning de modelos Claude o entrenamiento de modelos personalizados
+- Autenticación, facturación o gestión de cuenta de la Claude API
+- Implementación detallada en lenguajes de programación o frameworks específicos (más allá de lo necesario para configurar herramientas y esquemas)
+- Despliegue o alojamiento de servidores MCP (infraestructura, redes, orquestación de contenedores)
+- Arquitectura interna de Claude, proceso de entrenamiento o pesos del modelo
+- Constitutional AI, RLHF o metodologías de entrenamiento de seguridad
+- Modelos de embeddings o detalles de implementación de bases de datos vectoriales
+- Computer use (automatización del navegador, interacción con el escritorio)
+- Capacidades de análisis de imágenes (Vision)
+- Streaming API o server-sent events
+- Rate limiting, cuotas o cálculos detallados de costos de la API
+- OAuth, rotación de claves de API o detalles de protocolos de autenticación
+- Configuraciones específicas de proveedores de nube (AWS, GCP, Azure)
+- Benchmarks de rendimiento o métricas de comparación de modelos
+- Detalles de implementación del prompt caching (más allá de saber que existe)
+- Algoritmos de conteo de tokens o detalles de la tokenización
 
 ---
 
 # Recomendaciones para preparación
 
-1. **Crea un agente con Claude Agent SDK** -- ciclo completo con llamadas herramientas y manejo errores
-2. **Configura Claude Code para proyecto real** -- CLAUDE.md jerárquico con rules path-specific
-3. **Diseña herramientas MCP** -- descripciones claras, errores estructurados
-4. **Construye pipeline extracción datos** -- JSON-schemas, validación/reintento, batch processing
-5. **Practica ingeniería prompts** -- few-shot ejemplos, criterios explícitos
-6. **Estudia gestión contexto** -- scratchpad files, delegación subagentes
-7. **Entiende escalada y human-in-the-loop** -- criterios, procesos
-8. **Haz examen de prueba** antes del real
+1. **Crea un agente con Claude Agent SDK** -- implementa un ciclo de agente completo con llamadas a herramientas, manejo de errores y gestión de sesiones. Practica con subagentes y con el paso explícito de contexto.
 
----
+2. **Configura Claude Code para un proyecto real** -- usa la jerarquía de CLAUDE.md, reglas por ruta en `.claude/rules/`, skills con `context: fork` y `allowed-tools`, e integración de servidores MCP.
 
-**Fin de la Guía de Estudio**
+3. **Diseña y prueba herramientas MCP** -- escribe descripciones que diferencien herramientas parecidas, devuelve errores estructurados con categorías y flags de reintento, y prueba con solicitudes ambiguas de usuarios.
 
-Esta guía proporciona una base sólida para el examen Claude Certified Architect -- Foundations. Revisa los dominios, practica con los ejercicios y asegúrate de entender los antipatrones además de los patrones correctos.
+4. **Construye un pipeline de extracción de datos** -- usa `tool_use` con esquemas JSON, ciclos de validación/reintento, campos optional/nullable y procesamiento por lotes mediante la Message Batches API.
 
-¡Buena suerte en tu examen!
+5. **Practica la ingeniería de prompts** -- añade ejemplos few-shot para escenarios ambiguos, criterios de revisión explícitos y arquitecturas de varias pasadas para revisiones de código grandes.
+
+6. **Estudia los patrones de gestión de contexto** -- extrae hechos de salidas verbosas, usa archivos scratchpad y delega la exploración en subagentes para manejar los límites de contexto.
+
+7. **Entiende la escalada y human-in-the-loop** -- cuándo escalar (vacíos en la política, solicitud explícita del usuario, imposibilidad de avanzar) y flujos de derivación basados en la confianza.
+
+8. **Haz un examen de práctica** antes del real. Usa los mismos escenarios y formato.
 
 ---
 
