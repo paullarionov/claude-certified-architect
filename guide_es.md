@@ -3,7 +3,7 @@
 ## Guía de estudio (basada en la guía oficial del examen)
 
 <!-- claude-guides-cta -->
-> **Practica en línea:** preguntas de práctica gratuitas y exámenes cronometrados para las cinco certificaciones de Claude en [claude-guides.com](https://claude-guides.com/es/) · [test práctico de 60 preguntas](https://claude-guides.com/practice/?lang=es#/ccar-f-practical)
+> **Practica en línea:** preguntas de práctica gratuitas y exámenes cronometrados para las cinco certificaciones de Claude en [claude-guides.com](https://claude-guides.com/es/?utm_source=github&utm_medium=study_guide&utm_campaign=guide_es)
 
 ---
 
@@ -36,7 +36,7 @@ El candidato ideal es un **arquitecto de soluciones (solution architect)** que d
 | Tipo de preguntas | Opción múltiple (1 correcta de 4) |
 | Puntuación | Escala 100-1000, puntuación de aprobación **720** |
 | Penalización por adivinanza | No (¡responde todas las preguntas!) |
-| Escenarios | 4 de 8 posibles (seleccionados al azar) |
+| Escenarios | 4 de 6 posibles (seleccionados al azar) |
 
 ---
 
@@ -72,12 +72,6 @@ Integración de Claude Code en pipelines CI/CD para revisión automática de có
 ### Escenario 6: Extracción de datos estructurados
 El sistema extrae información de documentos no estructurados, valida el resultado usando esquemas JSON y mantiene alta precisión. Debe manejar correctamente casos límite.
 
-### Escenario 7: Patrones de arquitectura de IA conversacional
-Diseñas sistemas conversacionales de múltiples turnos que cubren gestión de ventana de contexto, persistencia de instrucciones a lo largo de los turnos, estrategias de memoria, diseño de herramientas para ejecución segura y manejo de entradas de usuario ambiguas o contradictorias.
-
-### Escenario 8: Herramientas de IA agéntica *(contenido faltante — ¡ayúdanos a completarlo!)*
-Este escenario ha sido reportado por candidatos del examen pero aún no está cubierto en esta guía.
-
 ---
 
 # Documentación oficial
@@ -85,16 +79,16 @@ Este escenario ha sido reportado por candidatos del examen pero aún no está cu
 | Recurso | URL |
 |---|---|
 | **Claude API -- Messages** | https://platform.claude.com/docs/en/api/messages |
-| **Claude API -- Tool Use** | https://platform.claude.com/docs/en/build-with-claude/tool-use |
-| **Claude API -- Message Batches** | https://platform.claude.com/docs/en/build-with-claude/message-batches |
-| **Claude Agent SDK -- Descripción general** | https://platform.claude.com/docs/en/agent-sdk/overview |
-| **Claude Agent SDK -- Hooks** | https://platform.claude.com/docs/en/agent-sdk/hooks |
-| **Claude Agent SDK -- Subagentes** | https://platform.claude.com/docs/en/agent-sdk/subagents |
-| **Claude Agent SDK -- Sesiones** | https://platform.claude.com/docs/en/agent-sdk/sessions |
+| **Claude API -- Tool Use** | https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview |
+| **Claude API -- Message Batches** | https://platform.claude.com/docs/en/build-with-claude/batch-processing |
+| **Claude Agent SDK -- Descripción general** | https://code.claude.com/docs/en/agent-sdk/overview |
+| **Claude Agent SDK -- Hooks** | https://code.claude.com/docs/en/agent-sdk/hooks |
+| **Claude Agent SDK -- Subagentes** | https://code.claude.com/docs/en/agent-sdk/subagents |
+| **Claude Agent SDK -- Sesiones** | https://code.claude.com/docs/en/agent-sdk/sessions |
 | **Model Context Protocol (MCP)** | https://modelcontextprotocol.io/ |
-| **MCP -- Herramientas** | https://modelcontextprotocol.io/docs/concepts/tools |
-| **MCP -- Recursos** | https://modelcontextprotocol.io/docs/concepts/resources |
-| **MCP -- Servidores** | https://modelcontextprotocol.io/docs/concepts/servers |
+| **MCP -- Herramientas** | https://modelcontextprotocol.io/specification/2026-07-28/server/tools |
+| **MCP -- Recursos** | https://modelcontextprotocol.io/specification/2026-07-28/server/resources |
+| **MCP -- Servidores** | https://modelcontextprotocol.io/docs/learn/server-concepts |
 | **Claude Code -- Documentación** | https://code.claude.com/docs/en/overview |
 | **Claude Code -- CLAUDE.md y memoria** | https://code.claude.com/docs/en/memory |
 | **Claude Code -- Skills (incluyendo comandos slash)** | https://code.claude.com/docs/en/skills |
@@ -140,7 +134,7 @@ Claude API funciona en el principio "solicitud-respuesta". Cada solicitud a Clau
 ```
 
 **Campos clave:**
-- `model` -- selección del modelo (claude-opus-4-6, claude-sonnet-4-6, claude-haiku-4-5)
+- `model` -- selección del modelo (claude-opus-5-6, claude-sonnet-5-6, claude-haiku-5-5)
 - `max_tokens` -- número máximo de tokens en la respuesta
 - `system` -- prompt del sistema (establece el comportamiento del modelo)
 - `messages` -- historial de conversación (es obligatorio pasar el historial completo para mantener la coherencia)
@@ -187,6 +181,9 @@ La respuesta de Claude API contiene un campo `stop_reason` que determina por qu�
 | `"tool_use"` | El modelo quiere llamar una herramienta | Ejecutar la herramienta, devolver el resultado |
 | `"max_tokens"` | Se alcanzó el límite de tokens | La respuesta está truncada, puede ser necesario aumentar el límite |
 | `"stop_sequence"` | Se encontró una secuencia de parada | Procesar según la lógica |
+| `"pause_turn"` | Una herramienta de servidor de larga duración pausó el turno | Devolver la respuesta tal cual para que Claude continúe |
+| `"refusal"` | Los clasificadores de seguridad rechazaron la solicitud | No reintentar la misma entrada; revisar `stop_details` |
+| `"model_context_window_exceeded"` | La ventana de contexto se llenó | Recortar o resumir el contexto y luego continuar |
 
 Para los sistemas de agentes, los más importantes son `"tool_use"` y `"end_turn"` -- controlan el ciclo del agente.
 
@@ -220,7 +217,7 @@ La ventana de contexto es el volumen total de texto (en tokens) que el modelo pu
 
 # Capítulo 2: Herramientas (Tools) y tool_use
 
-> Documentación: [Tool Use](https://platform.claude.com/docs/en/build-with-claude/tool-use)
+> Documentación: [Tool Use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview)
 
 ## 2.1 ¿Qué es tool_use?
 
@@ -272,10 +269,13 @@ Cada herramienta se define mediante un esquema JSON:
 **Escenarios importantes:**
 - `tool_choice: "any"` + varias herramientas de extracción -- el modelo selecciona la apropiada, pero garantiza devolver datos estructurados
 - Selección forzada -- cuando necesitas asegurar un primer paso específico (por ejemplo, primero `extract_metadata`, luego enriquecimiento)
+- `{"type": "none"}` -- las herramientas siguen definidas, pero el modelo responde con texto
+
+> **Nota (documentación actual):** el examen evalúa `auto`, `any` y la selección forzada tal como se describe arriba. En los modelos más nuevos (Claude Opus 5.6/5.5, Sonnet 5.6/5.5, Fable 5.2/5.1) la API rechaza `any` y `tool` forzado con un error 400; ahí la salida estructurada garantizada se obtiene con herramientas `strict: true` o con `output_config.format`.
 
 ## 2.4 Esquemas JSON para salida estructurada
 
-Usar `tool_use` con esquemas JSON es la forma **más confiable** de obtener salida estructurada de Claude. Esto:
+Usar `tool_use` con esquemas JSON es la forma **más confiable** de obtener salida estructurada de Claude. Con `strict: true` en la herramienta (o con JSON outputs mediante `output_config.format`), esto:
 - Garantiza la corrección sintáctica del JSON (sin llaves sin cerrar, comas adicionales)
 - Asegura conformidad con la estructura (campos requeridos presentes)
 - **NO garantiza** corrección semántica (los valores pueden ser incorrectos)
@@ -300,14 +300,14 @@ Usar `tool_use` con esquemas JSON es la forma **más confiable** de obtener sali
     },
     "confidence": {
       "type": "number",
-      "minimum": 0,
-      "maximum": 1
+      "description": "0 to 1"
     },
     "optional_field": {
       "type": ["string", "null"],
       "description": "Null si la información no se encuentra en la fuente"
     }
   },
+  "additionalProperties": false,
   "required": ["category", "severity"]
 }
 ```
@@ -329,7 +329,7 @@ Usar `tool_use` con esquemas JSON es la forma **más confiable** de obtener sali
 
 # Capítulo 3: Claude Agent SDK -- construcción de sistemas de agentes
 
-> Documentación: [Agent SDK](https://platform.claude.com/docs/en/agent-sdk/overview) | [Hooks](https://platform.claude.com/docs/en/agent-sdk/hooks) | [Subagents](https://platform.claude.com/docs/en/agent-sdk/subagents) | [Sessions](https://platform.claude.com/docs/en/agent-sdk/sessions)
+> Documentación: [Agent SDK](https://code.claude.com/docs/en/agent-sdk/overview) | [Hooks](https://code.claude.com/docs/en/agent-sdk/hooks) | [Subagents](https://code.claude.com/docs/en/agent-sdk/subagents) | [Sessions](https://code.claude.com/docs/en/agent-sdk/sessions)
 
 ## 3.1 ¿Qué es el ciclo de agente (Agentic Loop)?
 
@@ -358,20 +358,19 @@ El ciclo de agente es el patrón principal para ejecutar tareas de forma autóno
 `AgentDefinition` es el objeto de configuración del agente en Claude Agent SDK:
 
 ```python
-agent = AgentDefinition(
-    name="customer_support",
+customer_support_agent = AgentDefinition(
     description="Procesa solicitudes de clientes sobre devoluciones y problemas de pedidos",
-    system_prompt="Eres un agente de soporte al cliente...",
-    allowed_tools=["get_customer", "lookup_order", "process_refund", "escalate_to_human"],
-    # Para el coordinador:
-    # allowed_tools=["Task", "get_customer", ...]
+    prompt="Eres un agente de soporte al cliente...",
+    tools=["mcp__support__get_customer", "mcp__support__lookup_order",
+           "mcp__support__process_refund", "mcp__support__escalate_to_human"],
 )
+options = ClaudeAgentOptions(agents={"customer_support": customer_support_agent})
 ```
 
 **Parámetros clave:**
-- `name` / `description` -- identificación y descripción del agente
-- `system_prompt` -- prompt del sistema con instrucciones
-- `allowed_tools` -- lista de herramientas permitidas (principio de privilegios mínimos)
+- `description` -- identificación y descripción del agente
+- `prompt` -- prompt del sistema con instrucciones
+- `tools` -- lista de herramientas permitidas (principio de privilegios mínimos)
 
 ## 3.3 Hub-and-spoke: coordinador y subagentes
 
@@ -402,10 +401,13 @@ La arquitectura multiagente se construye con el principio "hub-and-spoke" (topol
 
 Los subagentes se generan a través de la herramienta `Task`:
 
+> **Nota (documentación actual):** Claude Code v2.1.63 renombró la herramienta a `Agent`, y el Agent SDK también usa `Agent`. La guía de examen todavía la llama `Task`, así que espera ese nombre en el examen.
+
 ```python
-# allowed_tools del coordinador debe incluir "Task"
-coordinator_agent = AgentDefinition(
-    allowed_tools=["Task", "get_customer"]
+# allowed_tools del coordinador debe incluir "Agent" ("Task" in the exam guide and before Claude Code v2.1.63)
+options = ClaudeAgentOptions(
+    allowed_tools=["Agent", "mcp__support__get_customer"],
+    agents={"customer_support": customer_support_agent},
 )
 ```
 
@@ -438,20 +440,31 @@ Los hooks son un mecanismo para interceptar y transformar en puntos específicos
 **PostToolUse** -- intercepta el resultado de la herramienta antes de pasarlo al modelo:
 ```python
 # Ejemplo: normalizar formatos de fecha de diferentes herramientas MCP
-@hook("PostToolUse")
-def normalize_dates(tool_result):
+async def normalize_dates(input_data, tool_use_id, context):
     # Convertir timestamp Unix -> ISO 8601
     # Convertir "Mar 5, 2025" -> "2025-03-05"
-    return normalized_result
+    normalized = normalize(input_data["tool_response"])
+    return {"hookSpecificOutput": {"hookEventName": "PostToolUse",
+                                   "updatedToolOutput": normalized}}
+
+options = ClaudeAgentOptions(hooks={"PostToolUse": [
+    HookMatcher(matcher="^mcp__", hooks=[normalize_dates])]})
 ```
 
 **Hook de intercepción de llamadas salientes** -- bloquea acciones que violen política:
 ```python
 # Ejemplo: bloquear reembolsos mayores a $500
-@hook("PreToolUse")
-def enforce_refund_limit(tool_call):
-    if tool_call.name == "process_refund" and tool_call.args.amount > 500:
-        return redirect_to_escalation(tool_call)
+async def enforce_refund_limit(input_data, tool_use_id, context):
+    if input_data["tool_input"].get("amount", 0) > 500:
+        return {"hookSpecificOutput": {
+            "hookEventName": "PreToolUse",
+            "permissionDecision": "deny",
+            "permissionDecisionReason": "Refunds above $500 go to escalate_to_human",
+        }}
+    return {}
+
+options = ClaudeAgentOptions(hooks={"PreToolUse": [
+    HookMatcher(matcher="mcp__support__process_refund", hooks=[enforce_refund_limit])]})
 ```
 
 **Distinción clave: hooks vs instrucciones en prompts**
@@ -466,7 +479,7 @@ def enforce_refund_limit(tool_call):
 
 # Capítulo 4: Model Context Protocol (MCP)
 
-> Documentación: [MCP](https://modelcontextprotocol.io/) | [Tools](https://modelcontextprotocol.io/docs/concepts/tools) | [Resources](https://modelcontextprotocol.io/docs/concepts/resources) | [Servers](https://modelcontextprotocol.io/docs/concepts/servers)
+> Documentación: [MCP](https://modelcontextprotocol.io/) | [Tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) | [Resources](https://modelcontextprotocol.io/specification/2026-07-28/server/resources) | [Servers](https://modelcontextprotocol.io/docs/learn/server-concepts)
 
 ## 4.1 ¿Qué es MCP?
 
@@ -490,18 +503,15 @@ Un servidor MCP es un proceso que implementa el protocolo MCP y proporciona herr
 {
   "mcpServers": {
     "github": {
-      "command": "npx",
-      "args": ["-y", "@modelcontextprotocol/server-github"],
-      "env": {
-        "GITHUB_TOKEN": "${GITHUB_TOKEN}"
+      "type": "http",
+      "url": "https://api.githubcopilot.com/mcp/",
+      "headers": {
+        "Authorization": "Bearer ${GITHUB_TOKEN}"
       }
     },
-    "jira": {
-      "command": "npx",
-      "args": ["-y", "mcp-server-jira"],
-      "env": {
-        "JIRA_TOKEN": "${JIRA_TOKEN}"
-      }
+    "atlassian": {
+      "type": "http",
+      "url": "https://mcp.atlassian.com/v2/mcp"
     }
   }
 }
@@ -510,6 +520,7 @@ Un servidor MCP es un proceso que implementa el protocolo MCP y proporciona herr
 **Aspectos clave:**
 - El archivo `.mcp.json` se almacena en la raíz del proyecto y se gestiona mediante VCS
 - Las variables de entorno (`${GITHUB_TOKEN}`) se usan para secretos -- los tokens no se hacen commit
+- El servidor de Atlassian (Jira, Confluence) no necesita token en el archivo: cada persona inicia sesión con OAuth mediante `/mcp`
 - Disponible para todos los miembros del equipo
 
 **Configuración de usuario (`~/.claude.json`)** -- para servidores personales/experimentales:
@@ -529,7 +540,10 @@ Cuando hay un error en una herramienta MCP, se usa la bandera `isError: true` en
 ```json
 {
   "isError": true,
-  "content": {
+  "content": [
+    {"type": "text", "text": "El servicio no está disponible temporalmente. Tiempo de espera al llamar a la API de pedidos. order_id=12345"}
+  ],
+  "structuredContent": {
     "errorCategory": "transient",
     "isRetryable": true,
     "message": "El servicio no está disponible temporalmente. Tiempo de espera al llamar a la API de pedidos.",
@@ -543,7 +557,7 @@ Cuando hay un error en una herramienta MCP, se usa la bandera `isError: true` en
 ```json
 {
   "isError": true,
-  "content": "Operation failed"
+  "content": [{"type": "text", "text": "Operation failed"}]
 }
 ```
 
@@ -604,7 +618,7 @@ La descripción del proyecto está en @README.md y las dependencias en @package.
 - Usa `@` directamente antes de la ruta del archivo (sin espacio)
 - Se soportan rutas relativas y absolutas
 - Las rutas relativas se resuelven relativas al archivo que las contiene
-- La profundidad máxima de importes anidados es 5 niveles
+- Los archivos importados pueden importar a su vez otros archivos, hasta cuatro niveles de profundidad
 
 Esto evita duplicación y permite que cada paquete incluya solo estándares relevantes.
 
@@ -642,7 +656,7 @@ No simules la base de datos -- usa BD de prueba.
 ```
 
 **Cómo funciona:**
-- La regla se carga **solo** cuando Claude Code edita un archivo que coincide con el patrón `paths`
+- La regla se carga **solo** cuando Claude lee, escribe o edita un archivo que coincide con el patrón `paths`
 - Esto ahorra contexto y tokens -- reglas irrelevantes no se cargan
 - Los patrones glob permiten aplicar convenciones a archivos dispersos en múltiples directorios -- ideal para pruebas dispersas en toda la base de código
 
@@ -701,6 +715,8 @@ Genera un informe sobre dependencias y patrones arquitectónicos.
 | `allowed-tools` | Restringe las herramientas disponibles (seguridad -- la habilidad no puede eliminar archivos a menos que se permita) |
 | `argument-hint` | Sugerencia que solicita un parámetro al llamar sin argumentos |
 
+> **Nota (documentación actual):** en Claude Code hoy `allowed-tools` preaprueba las herramientas listadas (sin solicitud de permiso mientras se ejecuta la habilidad) y no elimina las demás; para bloquear herramientas, usa `disallowed-tools` o una regla deny en la configuración (5.11). `argument-hint` es la sugerencia que se muestra en el autocompletado, p.ej. `[directory]`.
+
 **Cuándo usar habilidad vs CLAUDE.md:**
 - **Habilidad** -- invocación bajo demanda para una tarea específica (revisión, análisis, generación)
 - **CLAUDE.md** -- estándares y convenciones universales siempre cargados
@@ -748,8 +764,9 @@ Genera un informe sobre dependencias y patrones arquitectónicos.
 ## 5.8 Comando /memory
 
 `/memory` es un comando integrado para gestionar memoria entre sesiones:
-- Abre el archivo `CLAUDE.md` para edición, permitiendo guardar notas, preferencias y contexto
-- La información se persiste entre sesiones y se carga automáticamente al iniciar
+- Lista tus archivos `CLAUDE.md`, `CLAUDE.local.md` y otros archivos de memoria en los ámbitos de usuario y de proyecto; selecciona uno para abrirlo en tu editor (si el archivo aún no existe, se crea)
+- También activa o desactiva la memoria automática (auto memory) y abre las notas que Claude guardó allí
+- Lo que guardas en estos archivos se carga automáticamente al inicio de cada sesión
 - Útil para almacenar: convenciones de proyecto, preferencias del usuario, comandos usados frecuentemente, contexto del trabajo actual
 - Alternativa a repetir las mismas instrucciones en cada sesión
 
@@ -765,11 +782,24 @@ claude -p "Analiza esta solicitud de extracción para problemas de seguridad"
 
 **Salida estructurada para CI:**
 ```bash
-claude -p "Revisa este PR" --output-format json --json-schema '{"type":"object",...}'
+claude -p "Revisa este PR" --output-format json \
+  --json-schema '{"type":"object","properties":{"findings":{"type":"array","items":{"type":"string"}}},"required":["findings"]}'
 ```
 - `--output-format json` -- salida en formato JSON
 - `--json-schema` -- validación de salida según esquema
 - El resultado se puede analizar para postear automáticamente comentarios inline en PR
+- El JSON validado está en el campo `structured_output` del resultado
+
+**Límites y prompts para ejecuciones desatendidas:**
+```bash
+claude -p "Review this PR" --max-turns 5 --max-budget-usd 2 \
+  --append-system-prompt "Report only security and correctness issues"
+```
+- `--max-turns` -- limita el número de turnos agénticos (solo en modo print)
+- `--max-budget-usd` -- detiene la ejecución cuando el gasto estimado alcanza el importe indicado (solo en modo print)
+- `--system-prompt` reemplaza todo el system prompt por defecto; `--append-system-prompt` añade texto y conserva las instrucciones integradas de Claude Code, normalmente la opción más segura en CI
+
+**`REVIEW.md`** contiene instrucciones del repositorio solo para la revisión de código: qué señalar y qué omitir. Code Review lo lee desde la rama base, nunca desde los cambios del propio pull request, así que un pull request no puede reescribir sus propias reglas de revisión. Las convenciones generales se quedan en CLAUDE.md.
 
 **Aislamiento de contexto de sesión:**
 La misma sesión de Claude que **generó** código es menos efectiva para **revisarlo** (el modelo retiene el contexto de razonamiento y es menos propenso a cuestionarse a sí mismo). Usa una **instancia independiente** para revisión.
@@ -800,11 +830,52 @@ Redux          Context API
 - Ambas ramas heredan el contexto hasta el punto de bifurcación
 - Luego se desarrollan independientemente
 - Útil para comparar enfoques o probar estrategias
+- `fork_session=True` es la opción del Agent SDK; en la CLI lo mismo se hace con `claude --resume investigation-auth-bug --fork-session`
 
 **Cuándo iniciar una sesión nueva en lugar de reanudar:**
 - Los resultados de herramientas están desactualizados (archivos cambiaron)
 - Ha pasado mucho tiempo y el contexto se degradó
 - Es mejor comenzar con "Aquí hay un resumen breve de lo que descubrimos: ..." que reanudar con datos antiguos
+
+## 5.11 Reglas de permisos y hooks
+
+Dónde va una regla depende de con qué rigor debe cumplirse:
+
+| Qué necesitas | Dónde va | Por qué |
+|---|---|---|
+| Una preferencia ("prefiere pnpm", "mantén las funciones pequeñas") | CLAUDE.md | Una guía que el modelo sigue; nada la impone |
+| Una prohibición ("nunca leas `.env`", "nada de `git push`") | Una regla de permisos en la configuración | Claude Code la comprueba antes de que se ejecute la herramienta |
+| Una acción que debe ejecutarse siempre (formatear tras cada edición) | Un hook | Se ejecuta en cada evento que coincide, decida lo que decida el modelo |
+
+**Las reglas de permisos** están en `.claude/settings.json` (compartido con el equipo), `.claude/settings.local.json` (personal, no se sube al repositorio) o `~/.claude/settings.json` (todos tus proyectos):
+```json
+{
+  "permissions": {
+    "allow": ["Bash(npm run test *)"],
+    "ask": ["Bash(git push *)"],
+    "deny": ["Read(./.env)", "Bash(curl *)"]
+  }
+}
+```
+- Las reglas se evalúan en el orden deny, luego ask, luego allow; gana la primera coincidencia
+- Una regla allow más estrecha no puede abrir una excepción en una regla deny amplia
+- Un hook PreToolUse que responde "allow" no se salta una regla deny que coincide
+
+**Los hooks**, en los mismos archivos de configuración, ejecutan un comando en un evento del ciclo de vida:
+```json
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [{ "type": "command", "command": "./scripts/format-changed.sh" }]
+      }
+    ]
+  }
+}
+```
+- Los eventos son los mismos que los hooks del Agent SDK (3.5): `PreToolUse`, `PostToolUse` y otros, configurados en settings en lugar de en código
+- Un hook de comando `PreToolUse` bloquea una llamada saliendo con código 2 (su stderr llega a Claude) o imprimiendo JSON con `"permissionDecision": "deny"`
 
 ---
 
@@ -1013,7 +1084,7 @@ El modelo extrae **tanto** el valor indicado **como** el calculado -- si diverge
 
 # Capítulo 7: API de Message Batches
 
-> Documentación: [Message Batches](https://platform.claude.com/docs/en/build-with-claude/message-batches)
+> Documentación: [Message Batches](https://platform.claude.com/docs/en/build-with-claude/batch-processing)
 
 ## 7.1 Descripción general
 
@@ -1306,15 +1377,15 @@ Si `lookup_order` devuelve 40+ campos pero solo necesitas 5 para la tarea actual
 
 ```python
 # Hook PostToolUse: mantener solo campos relevantes
-@hook("PostToolUse", tool="lookup_order")
-def trim_order_fields(result):
-    return {
-        "order_id": result["order_id"],
-        "status": result["status"],
-        "total": result["total"],
-        "items": result["items"],
-        "return_eligible": result["return_eligible"]
-    }
+async def trim_order_fields(input_data, tool_use_id, context):
+    result = json.loads(input_data["tool_response"])
+    keep = ("order_id", "status", "total", "items", "return_eligible")
+    trimmed = {k: result[k] for k in keep}
+    return {"hookSpecificOutput": {"hookEventName": "PostToolUse",
+                                   "updatedToolOutput": json.dumps(trimmed)}}
+
+options = ClaudeAgentOptions(hooks={"PostToolUse": [
+    HookMatcher(matcher="mcp__orders__lookup_order", hooks=[trim_order_fields])]})
 ```
 
 Esto ahorra ventana de contexto y reduce ruido.
@@ -1368,13 +1439,13 @@ En sistemas multiagente, cada subagente trabaja con presupuesto de contexto limi
 **Presupuestos de contexto limitados para subagentes:**
 - Pasa al subagente contexto mínimo: tarea específica + datos necesarios
 - Instruye al subagente devolver solo resultado estructurado, no datos crudos
-- Usa `allowedTools` para limitar conjunto de herramientas del subagente -- menos herramientas = menos distracciones y menos gasto de contexto
+- Usa la lista `tools` en el `AgentDefinition` del subagente (o `disallowedTools`) para limitar su conjunto de herramientas -- menos herramientas = menos distracciones y menos gasto de contexto
 
 ## 11.6 Preservación estructurada de estado (para recuperación de crash)
 
 Cada agente exporta su estado a ubicación conocida:
 
-```json
+```jsonc
 // agent-state/web-search-agent.json
 {
   "status": "completed",
@@ -1387,7 +1458,7 @@ Cada agente exporta su estado a ubicación conocida:
 ```
 
 El coordinador carga el manifiesto al reanudar:
-```json
+```jsonc
 // agent-state/manifest.json
 {
   "web-search": "completed",
@@ -1533,7 +1604,7 @@ Cuando Edit falla por texto no único:
 ## 1.3 Configuración de invocación de subagentes, transferencia de contexto y generación
 
 ### Conocimientos clave:
-- Herramienta `Task` para generar subagentes; `allowedTools` debe incluir `"Task"` para coordinador
+- Herramienta `Task` para generar subagentes; `allowedTools` debe incluir `"Task"` para coordinador (`"Agent"` en el Claude Code actual y en el Agent SDK)
 - El contexto del subagente **debe pasarse explícitamente** en el prompt -- los subagentes no heredan contexto padre
 - Configuración `AgentDefinition`: descripciones, prompts del sistema, restricciones de herramientas
 - Gestión de sesiones mediante `fork_session` para explorar enfoques alternativos
@@ -1675,11 +1746,13 @@ Cuando Edit falla por texto no único:
 - Las configuraciones de usuario se aplican solo a este usuario y no se transmiten vía VCS
 - Sintaxis `@path` para referencias a archivos externos (p.ej., `@./standards/coding-style.md`), modularidad de CLAUDE.md
 - Directorio `.claude/rules/` para archivos de reglas temáticas en lugar de CLAUDE.md monolítico
+- Las reglas de permisos en los archivos de configuración (`permissions.allow` / `ask` / `deny`, evaluadas deny -> ask -> allow) y los hooks de Claude Code (`PreToolUse`, `PostToolUse`) imponen lo que CLAUDE.md solo puede pedir
 
 ### Habilidades clave:
 - Diagnosticar problemas de jerarquía (nuevo miembro no obtiene instrucciones -- están en nivel usuario en lugar de proyecto)
 - `@path` (p.ej., `@./standards/testing.md`) para inclusión selectiva de estándares en CLAUDE.md de cada paquete
 - Dividir CLAUDE.md grandes en archivos en `.claude/rules/` (testing.md, api-conventions.md, deployment.md)
+- Elegir entre CLAUDE.md (una preferencia), una regla de permisos (una prohibición) y un hook (una acción que debe ejecutarse siempre)
 
 ## 3.2 Creación y configuración de comandos slash personalizados y habilidades
 
@@ -1742,6 +1815,8 @@ Cuando Edit falla por texto no único:
 - `--output-format json` y `--json-schema` para salida estructurada en CI
 - CLAUDE.md aporta el contexto del proyecto (estándares de pruebas, criterios de revisión) a Claude Code lanzado desde CI
 - **Aislamiento del contexto de sesión**: la misma sesión que generó el código lo revisa peor que una instancia independiente
+- `--max-turns` y `--max-budget-usd` acotan las ejecuciones desatendidas; `--system-prompt` reemplaza el prompt por defecto, `--append-system-prompt` le añade texto
+- `REVIEW.md`: instrucciones del repositorio solo para la revisión de código, leídas desde la rama base
 
 ### Habilidades clave:
 - Ejecutar Claude Code en CI con `-p` para que no se quede esperando entrada interactiva
@@ -1749,6 +1824,8 @@ Cuando Edit falla por texto no único:
 - Incluir los resultados de revisiones anteriores al volver a ejecutar tras nuevos commits (reportar solo problemas nuevos o sin corregir)
 - Documentar en CLAUDE.md los estándares de pruebas y los fixtures disponibles para mejorar la generación de pruebas
 - Incluir los archivos de prueba existentes en el contexto al generar pruebas nuevas, para evitar duplicados y mantener el estilo
+- Limitar las ejecuciones en CI con `--max-turns` y `--max-budget-usd`
+- Poner las reglas exclusivas de revisión en `REVIEW.md` y dejar las convenciones generales en CLAUDE.md
 
 ---
 
@@ -1846,12 +1923,15 @@ Cuando Edit falla por texto no único:
 - Efecto **"lost-in-the-middle"**: los modelos procesan inicio y final confiablemente, pero pueden perder hallazgos del medio
 - Los resultados de herramientas se acumulan en contexto desproporcionalmente a relevancia
 - Importancia transmitir historial completo en solicitudes API subsecuentes
+- Ventanas deslizantes sobre el historial de la conversación y los resultados recuperados: conservar completos los turnos más recientes, resumir o descartar los antiguos
+- Las definiciones de herramientas también ocupan contexto: el nombre, la descripción y el esquema de cada herramienta se envían con cada solicitud
 
 ### Habilidades clave:
 - Extraer hechos transaccionales a bloque permanente "case facts"
 - Recortar salida verbosa de herramientas a campos relevantes
 - Colocar hallazgos clave al inicio de datos agregados
 - Requerir a subagentes incluir metadatos (fechas, fuentes)
+- Dar a un agente solo las herramientas que su tarea necesita, para ahorrar contexto y mejorar la selección de herramientas
 
 ## 5.2 Diseño de patrones de escalada eficaces y resolución de ambigüedades
 
@@ -1926,1350 +2006,6 @@ Cuando Edit falla por texto no único:
 
 ---
 
-# Ejemplos de preguntas de examen
-
-## Pregunta 1 (Escenario: Agente de soporte al cliente)
-
-**Situación:** Los datos muestran que en 12% de casos el agente omite `get_customer` y solo llama `lookup_order` por nombre, resultando en devoluciones erróneas.
-
-**¿Cuál es el cambio más efectivo?**
-
-- A) Agregar precondición programática que bloquee `lookup_order` hasta obtener ID de `get_customer` **[CORRECTO]**
-- B) Mejorar el prompt del sistema
-- C) Agregar ejemplos few-shot
-- D) Implementar clasificador de enrutamiento
-
-**Por qué A:** Lógica comercial crítica requiere garantías determinísticas, que solo enfoques programáticos pueden dar.
-
----
-
-## Pregunta 2 (Escenario: Agente de soporte al cliente)
-
-**Situación:** Agente frecuentemente llama `get_customer` en lugar de `lookup_order` para preguntas sobre pedidos. Las descripciones son mínimas y similares.
-
-**¿Cuál es el primer paso?**
-
-- A) Ejemplos few-shot
-- B) Expandir descripciones de cada herramienta con formatos, ejemplos y límites **[CORRECTO]**
-- C) Capa de enrutamiento
-- D) Combinar herramientas
-
-**Por qué B:** Descripciones son mecanismo principal de selección. Es solución de menor esfuerzo, más efectiva.
-
----
-
-## Pregunta 3 (Escenario: Agente de soporte al cliente)
-
-**Situación:** El agente resuelve solo el 55% de los casos, con un objetivo del 80%. Escala casos simples e intenta resolver por su cuenta excepciones complejas de la política.
-
-**¿Cómo mejoras la calibración?**
-
-- A) Añadir criterios de escalada explícitos con ejemplos few-shot **[CORRECTO]**
-- B) Confianza autoevaluada (1-10) con escalada automática
-- C) Un clasificador aparte entrenado con datos históricos
-- D) Análisis de sentimiento
-
-**Por qué A:** Ataca directamente la causa raíz: los límites de decisión poco claros. B no es fiable (el modelo puede equivocarse con total confianza). C es sobreingeniería. D resuelve otro problema (el estado de ánimo != la complejidad).
-
----
-
-## Pregunta 4 (Escenario: Generación de código con Claude Code)
-
-**Situación:** Necesitas un comando `/review` personalizado para la revisión de código estándar que esté disponible para todo el equipo al clonar el repositorio.
-
-**¿Dónde debes crear el archivo del comando?**
-
-- A) `.claude/commands/` en el repositorio del proyecto **[CORRECTO]**
-- B) `~/.claude/commands/`
-- C) El `CLAUDE.md` raíz
-- D) `.claude/config.json`
-
-**Por qué A:** Los comandos de proyecto guardados en `.claude/commands/` están bajo control de versiones y quedan disponibles automáticamente para todos. B es para comandos personales. C es para instrucciones, no para definir comandos. D no existe.
-
----
-
-## Pregunta 5 (Escenario: Generación de código con Claude Code)
-
-**Situación:** Necesitas reestructurar un monolito en microservicios (decenas de archivos, decisiones sobre los límites de los servicios).
-
-**¿Qué enfoque debes usar?**
-
-- A) Modo de planificación: explorar la base de código, entender las dependencias y diseñar un enfoque **[CORRECTO]**
-- B) Ejecución directa de forma incremental
-- C) Ejecución directa con instrucciones detalladas desde el principio
-- D) Ejecución directa y pasar a planificación cuando se complique
-
-**Por qué A:** El modo de planificación está pensado para cambios grandes, varios enfoques posibles y decisiones arquitectónicas. B arriesga un retrabajo costoso. C supone que ya conoces la estructura. D es reactivo.
-
----
-
-## Pregunta 6 (Escenario: Generación de código con Claude Code)
-
-**Situación:** Una base de código tiene convenciones distintas según el área (React, API, base de datos). Las pruebas están junto al código. Quieres que las convenciones se apliquen automáticamente.
-
-**¿Qué enfoque debes usar?**
-
-- A) Archivos `.claude/rules/` con frontmatter YAML y patrones glob **[CORRECTO]**
-- B) Poner todo en el CLAUDE.md raíz
-- C) Skills en `.claude/skills/`
-- D) Un CLAUDE.md en cada directorio
-
-**Por qué A:** `.claude/rules/` con patrones glob (p.ej., `**/*.test.tsx`) permite aplicar convenciones automáticamente según la ruta del archivo, ideal para pruebas repartidas por toda la base de código. B depende de que el modelo lo deduzca. C es manual, bajo demanda. D funciona mal cuando los archivos relevantes están en muchos directorios.
-
----
-
-## Pregunta 7 (Escenario: Sistema de investigación multiagente)
-
-**Situación:** El sistema investiga "el impacto de la IA en las industrias creativas", pero los informes solo cubren las artes visuales. El coordinador descompuso el tema en: "IA en el arte digital", "IA en el diseño gráfico", "IA en la fotografía".
-
-**¿Cuál es la causa?**
-
-- A) El agente de síntesis no detecta los huecos
-- B) El coordinador descompuso la tarea de forma demasiado estrecha **[CORRECTO]**
-- C) El agente de búsqueda web no busca con suficiente profundidad
-- D) El agente de análisis de documentos filtra las fuentes no visuales
-
-**Por qué B:** Los registros muestran que el coordinador descompuso "industrias creativas" solo en subtemas visuales y dejó fuera por completo la música, la literatura y el cine. Los subagentes hicieron bien su trabajo: el problema está en lo que se les asignó.
-
----
-
-## Pregunta 8 (Escenario: Sistema de investigación multiagente)
-
-**Situación:** Un subagente de búsqueda web agota el tiempo de espera mientras investiga un tema complejo. Tienes que diseñar cómo se devuelve la información del error al coordinador.
-
-**¿Qué enfoque de propagación de errores permite mejor una recuperación inteligente?**
-
-- A) Devolver al coordinador un contexto de error estructurado: tipo de fallo, consulta, resultados parciales y alternativas **[CORRECTO]**
-- B) Implementar reintentos automáticos con backoff exponencial dentro del subagente y luego devolver un estado genérico "búsqueda no disponible"
-- C) Capturar el timeout dentro del subagente y devolver un conjunto de resultados vacío marcado como éxito
-- D) Propagar la excepción de timeout a un manejador de nivel superior que termine todo el flujo de trabajo
-
-**Por qué A:** El contexto de error estructurado da al coordinador lo que necesita para decidir si reintentar con una consulta modificada, probar otro enfoque o continuar con resultados parciales. B oculta el contexto tras un estado genérico. C disfraza el fallo de éxito. D aborta todo el flujo sin necesidad.
-
----
-
-## Pregunta 9 (Escenario: Sistema de investigación multiagente)
-
-**Situación:** El agente de síntesis a menudo necesita verificar afirmaciones concretas al combinar resultados. Ahora, cuando hace falta verificar algo, el agente de síntesis devuelve el control al coordinador, que llama al agente de búsqueda web y vuelve a ejecutar la síntesis con los nuevos resultados. Esto añade 2-3 viajes de ida y vuelta por tarea y aumenta la latencia un 40%. Tu análisis muestra que el 85% de estas comprobaciones son verificaciones simples de datos (fechas, nombres, estadísticas) y el 15% requiere una investigación más profunda.
-
-**¿Cómo reduces la sobrecarga manteniendo la fiabilidad?**
-
-- A) Dar al agente de síntesis una herramienta limitada `verify_fact` para las comprobaciones simples y seguir enviando las verificaciones complejas a través del coordinador **[CORRECTO]**
-- B) Acumular todas las necesidades de verificación en un lote y devolverlas al coordinador al final
-- C) Dar al agente de síntesis acceso completo a todas las herramientas de búsqueda web
-- D) Guardar en caché de forma proactiva contexto adicional alrededor de cada fuente
-
-**Por qué A:** Aplica el principio de mínimo privilegio: el agente de síntesis recibe exactamente lo que necesita para el 85% de los casos habituales (verificaciones simples) y se mantiene la ruta a través del coordinador para las investigaciones complejas. B introduce dependencias que bloquean (los pasos posteriores de la síntesis pueden depender de datos verificados antes). C rompe la separación de responsabilidades. D se basa en una caché especulativa que no puede prever las necesidades de forma fiable.
-
----
-
-## Pregunta 10 (Escenario: Claude Code para CI)
-
-**Situación:** Un pipeline ejecuta `claude "Analyze this pull request for security issues"`, pero se queda colgado esperando entrada interactiva.
-
-**¿Cuál es el enfoque correcto?**
-
-- A) Usar la bandera `-p`: `claude -p "Analyze this pull request for security issues"` **[CORRECTO]**
-- B) Establecer `CLAUDE_HEADLESS=true`
-- C) Redirigir stdin desde `/dev/null`
-- D) Usar `--batch`
-
-**Por qué A:** `-p` (o `--print`) es la forma documentada de ejecutar Claude Code en modo no interactivo. Procesa el prompt, escribe en stdout y termina. Las demás opciones son funciones que no existen o trucos de Unix.
-
----
-
-## Pregunta 11 (Escenario: Claude Code para CI)
-
-**Situación:** El equipo quiere reducir el coste de la API del análisis automatizado. Ahora Claude atiende dos flujos en tiempo real: (1) una verificación previa al merge que bloquea y debe terminar antes de que los desarrolladores puedan fusionar un PR, y (2) un informe de deuda técnica que se genera por la noche para revisarlo por la mañana. Un responsable propone pasar ambos a la Message Batches API para ahorrar un 50%.
-
-**¿Cómo debes evaluar esta propuesta?**
-
-- A) Usar el procesamiento por lotes solo para los informes de deuda técnica y mantener las llamadas en tiempo real para las verificaciones previas al merge **[CORRECTO]**
-- B) Pasar ambos flujos al procesamiento por lotes y consultar periódicamente si han terminado
-- C) Mantener las llamadas en tiempo real para ambos, para evitar problemas de orden en los resultados de los lotes
-- D) Pasar ambos al procesamiento por lotes, con vuelta al tiempo real si un lote tarda demasiado
-
-**Por qué A:** La Message Batches API ahorra un 50%, pero el procesamiento puede tardar hasta 24 horas sin SLA de latencia garantizado. Eso la hace inadecuada para verificaciones previas al merge que bloquean a desarrolladores que esperan, pero ideal para cargas nocturnas por lotes como los informes de deuda técnica.
-
----
-
-## Pregunta 12 (Escenario: Revisión de código de varios archivos)
-
-**Situación:** Un pull request modifica 14 archivos de un módulo de seguimiento de inventario. Una revisión de una sola pasada de todos los archivos da resultados inconsistentes: comentarios detallados en unos archivos y superficiales en otros, bugs evidentes que se pasan por alto y observaciones contradictorias (un patrón se marca como problemático en un archivo pero se aprueba en código idéntico de otro).
-
-**¿Cómo debes reestructurar la revisión?**
-
-- A) Dividirla en pasadas enfocadas: analizar cada archivo por separado en busca de problemas locales y luego hacer una pasada de integración aparte para los flujos de datos entre archivos **[CORRECTO]**
-- B) Exigir a los desarrolladores que dividan los PR grandes en envíos de 3-4 archivos
-- C) Cambiar a un modelo de nivel superior con una ventana de contexto mayor para revisar los 14 archivos de una sola pasada
-- D) Hacer tres pasadas independientes de revisión del PR completo y reportar solo los problemas encontrados en al menos dos
-
-**Por qué A:** Las pasadas enfocadas atacan directamente la causa raíz: la dilución de la atención al procesar muchos archivos a la vez. El análisis por archivo garantiza una profundidad uniforme, y una pasada de integración aparte detecta los problemas entre archivos. B traslada la carga a los desarrolladores sin mejorar el sistema. C parte de un error: un contexto mayor no mejora la calidad de la atención. D suprime bugs reales al exigir consenso entre detecciones inconsistentes.
-
----
-
-# Prueba práctica
-
-> 60 preguntas en 4 escenarios. El formato y la dificultad corresponden al examen real.
-> 
-> También puedes practicar estas preguntas en un archivo HTML con formato de examen: [Test Práctico (ES)](https://claude-guides.com/practice/?lang=es#/ccar-f-practical)
-
-## Escenario: Sistema de investigación multiagente
-
----
-
-## Pregunta 1 (Escenario: Sistema de investigación multiagente)
-
-**Situación:** Un agente de análisis de documentos descubre que dos fuentes creíbles contienen estadísticas directamente contradictorias para una métrica clave: un informe gubernamental indica un crecimiento del 40%, mientras que un análisis del sector indica un 12%. Ambas fuentes parecen creíbles, y la discrepancia podría afectar de forma sustancial las conclusiones de la investigación. ¿Cómo debería manejar esta situación el agente de análisis de documentos de la forma más eficaz?
-
-**¿Qué enfoque es más eficaz?**
-
-- A) Aplicar heurísticas de credibilidad para elegir el número más probablemente correcto, terminar el análisis con ese valor y añadir una nota a pie de página que mencione la discrepancia.
-- B) Incluir ambos números en el resultado del análisis sin marcarlos como contradictorios, dejando que el agente de síntesis decida cuál usar según un contexto más amplio.
-- C) Detener el análisis y escalar de inmediato al coordinador, pidiéndole que decida qué fuente es más autorizada antes de continuar.
-- D) Completar el análisis con ambos números, anotar explícitamente el conflicto con la atribución de cada fuente, y dejar que el coordinador decida cómo reconciliar los datos antes de pasarlos a síntesis. **[CORRECTO]**
-
-**Por qué D:** Este enfoque preserva la separación de responsabilidades: el agente de análisis completa su trabajo principal sin bloquearse, conserva ambos valores contradictorios con una atribución clara, y traspasa correctamente la reconciliación al coordinador, que cuenta con un contexto más amplio.
-
----
-
-## Pregunta 2 (Escenario: Sistema de investigación multiagente)
-
-**Situación:** Los agentes de búsqueda web y de análisis de documentos han completado sus tareas y devuelto los resultados al coordinador. ¿Cuál es el siguiente paso para crear un informe de investigación integrado?
-
-**¿Cuál es el siguiente paso más adecuado?**
-
-- A) Cada agente envía sus resultados directamente al agente de redacción de informes, sin pasar por el coordinador.
-- B) El agente de análisis de documentos solicita los resultados de la búsqueda web y los combina internamente.
-- C) El coordinador pasa ambos conjuntos de resultados al agente de síntesis para una integración unificada. **[CORRECTO]**
-- D) El coordinador concatena las salidas sin procesar de ambos agentes y las devuelve como resultado final.
-
-**Por qué C:** En una arquitectura de coordinador-subagente, el coordinador reenvía ambos conjuntos de resultados al agente de síntesis para una integración centralizada, preservando el control y garantizando una combinación de alta calidad.
-
----
-
-## Pregunta 3 (Escenario: Sistema de investigación multiagente)
-
-**Situación:** Un subagente de análisis de documentos falla con frecuencia al procesar archivos PDF: algunos tienen secciones corruptas que provocan excepciones de parseo, otros están protegidos con contraseña, y en ocasiones la librería de parseo se cuelga con archivos grandes. Actualmente, cualquier excepción termina de inmediato el subagente y devuelve un error al coordinador, que debe decidir si reintenta, omite el archivo o hace fallar toda la tarea. Esto provoca una intervención excesiva del coordinador en el manejo de errores rutinarios. ¿Qué mejora arquitectónica es más eficaz?
-
-**¿Qué mejora es más eficaz?**
-
-- A) Crear un agente dedicado al manejo de errores que supervise todos los fallos mediante una cola compartida y decida las acciones de recuperación, enviando comandos de reinicio directamente a los subagentes.
-- B) Configurar el subagente para que siempre devuelva resultados parciales con estado de éxito, incorporando los detalles del error en los metadatos; el coordinador trata todas las respuestas como exitosas.
-- C) Hacer que el coordinador valide todos los documentos antes de enviarlos al subagente, rechazando aquellos que puedan causar fallos.
-- D) Implementar recuperación local en el subagente para fallos transitorios y escalar al coordinador solo los errores que no pueda resolver, incluyendo los pasos intentados y los resultados parciales. **[CORRECTO]**
-
-**Por qué D:** Maneja los errores en el nivel más bajo capaz de resolverlos. La recuperación local reduce la carga de trabajo del coordinador, a la vez que sigue escalando los problemas realmente irrecuperables con el contexto completo y el progreso parcial.
-
----
-
-## Pregunta 4 (Escenario: Sistema de investigación multiagente)
-
-**Situación:** Después de ejecutar el sistema sobre “el impacto de la IA en las industrias creativas”, se observa que todos los subagentes se completan con éxito: el agente de búsqueda web encuentra artículos relevantes, el agente de análisis de documentos los resume correctamente, y el agente de síntesis produce un texto coherente. Sin embargo, los informes finales cubren únicamente las artes visuales y omiten por completo la música, la literatura y el cine. En los logs del coordinador se observa que descompuso el tema en tres subtareas: “IA en el arte digital”, “IA en el diseño gráfico” e “IA en la fotografía”. ¿Cuál es la causa raíz más probable?
-
-**¿Cuál es la causa raíz más probable?**
-
-- A) El agente de síntesis carece de instrucciones para detectar vacíos de cobertura.
-- B) El agente de análisis de documentos filtra las fuentes no visuales debido a criterios de relevancia demasiado estrictos.
-- C) La descomposición de tareas del coordinador es demasiado limitada y asigna a los subagentes un trabajo que no cubre todas las áreas relevantes. **[CORRECTO]**
-- D) Las consultas del agente de búsqueda web son insuficientes y deberían ampliarse para cubrir más sectores.
-
-**Por qué C:** El coordinador descompuso un tema amplio únicamente en subtareas de arte visual, omitiendo por completo la música, la literatura y el cine. Dado que los subagentes ejecutaron correctamente sus asignaciones, la descomposición limitada es la causa raíz evidente.
-
----
-
-## Pregunta 5 (Escenario: Sistema de investigación multiagente)
-
-**Situación:** El subagente de búsqueda web devuelve resultados solo para 3 de las 5 categorías de fuentes solicitadas (los sitios de la competencia y los informes del sector se obtienen correctamente, pero los archivos de noticias y los feeds de redes sociales sufren timeout). El subagente de análisis de documentos procesa con éxito todos los documentos proporcionados. El subagente de síntesis debe producir un resumen a partir de entradas previas de calidad desigual. ¿Qué estrategia de propagación de errores es más eficaz?
-
-**¿Qué estrategia de propagación de errores es más eficaz?**
-
-- A) Continuar la síntesis usando únicamente las fuentes exitosas y producir un resultado sin mencionar qué datos no estuvieron disponibles.
-- B) El subagente de síntesis devuelve un error al coordinador, lo que provoca un retry completo o el fallo de la tarea debido a datos incompletos.
-- C) El subagente de síntesis le pide al coordinador que reintente con un timeout más largo las fuentes que dieron timeout, antes de comenzar la síntesis.
-- D) Estructurar el resultado de la síntesis con anotaciones de cobertura que indiquen qué conclusiones están bien respaldadas y dónde existen vacíos debido a fuentes no disponibles. **[CORRECTO]**
-
-**Por qué D:** Las anotaciones de cobertura implementan una degradación controlada con transparencia, preservando el valor del trabajo completado y a la vez propagando la incertidumbre para permitir decisiones informadas sobre el nivel de confianza.
-
----
-
-## Pregunta 6 (Escenario: Sistema de investigación multiagente)
-
-**Situación:** El subagente de análisis de documentos encuentra un archivo PDF corrupto que no puede parsear. Al diseñar el manejo de errores del sistema, ¿cuál es la forma más eficaz de manejar este fallo?
-
-**¿Qué enfoque es más eficaz?**
-
-- A) Devolver un error con contexto al agente coordinador, permitiéndole decidir cómo proceder. **[CORRECTO]**
-- B) Omitir en silencio el documento corrupto y continuar procesando los archivos restantes para no interrumpir el workflow.
-- C) Reintentar automáticamente el parseo del documento tres veces con backoff exponencial antes de reportar un fallo.
-- D) Lanzar una excepción que termine todo el workflow de investigación.
-
-**Por qué A:** Devolver un error con contexto al coordinador es el enfoque más eficaz porque le permite tomar una decisión informada (omitir el archivo, probar un método de parseo alternativo o notificar al usuario) manteniendo a la vez visibilidad sobre el fallo.
-
----
-
-## Pregunta 7 (Escenario: Sistema de investigación multiagente)
-
-**Situación:** Los logs de producción muestran un patrón persistente: solicitudes como “analiza el informe trimestral subido” se enrutan al agente de búsqueda web el 45% de las veces en lugar de al agente de análisis de documentos. Al revisar las definiciones de las herramientas, se descubre que el agente de búsqueda web tiene una herramienta `analyze_content` descrita como “analiza contenido y extrae información clave”, mientras que el agente de análisis de documentos tiene una herramienta `analyze_document` descrita como “analiza documentos y extrae información clave”. ¿Cómo debería corregirse el problema de enrutamiento incorrecto?
-
-**¿Cómo debería corregirse el problema de enrutamiento incorrecto?**
-
-- A) Añadir un clasificador previo al enrutamiento que detecte si el usuario se refiere a archivos subidos o a contenido web antes de que el coordinador decida la delegación.
-- B) Renombrar la herramienta de búsqueda web a `extract_web_results` y actualizar su descripción a “procesa y devuelve información obtenida de búsquedas web y URLs”. **[CORRECTO]**
-- C) Añadir ejemplos few-shot al prompt del coordinador que muestren el enrutamiento correcto: “El usuario sube un informe trimestral → agente de análisis de documentos” y “El usuario pregunta sobre una página web → agente de búsqueda web”.
-- D) Ampliar la descripción de la herramienta de análisis de documentos con ejemplos de uso como “Usar para PDFs, documentos de Word y hojas de cálculo subidos”, dejando la herramienta de búsqueda web sin cambios.
-
-**Por qué B:** Renombrar la herramienta de búsqueda web a `extract_web_results` y actualizar su descripción para que haga referencia explícita a la búsqueda web y las URLs elimina directamente la causa raíz al suprimir la superposición semántica entre los nombres y descripciones de ambas herramientas. Esto hace que el propósito de cada herramienta sea inequívoco, permitiendo que el coordinador distinga de forma confiable entre análisis de documentos y búsqueda web.
-
----
-
-## Pregunta 8 (Escenario: Sistema de investigación multiagente)
-
-**Situación:** Un colega propone que el agente de análisis de documentos envíe sus resultados directamente al agente de síntesis, sin pasar por el coordinador. ¿Cuál es la principal ventaja de mantener al coordinador como el eje central de toda la comunicación entre subagentes?
-
-**¿Cuál es la principal ventaja de mantener al coordinador como el eje central?**
-
-- A) El coordinador puede observar todas las interacciones, manejar los errores de forma uniforme y decidir qué información debe recibir cada subagente. **[CORRECTO]**
-- B) El coordinador agrupa múltiples solicitudes a los subagentes, reduciendo el total de llamadas a la API y la latencia general.
-- C) Enrutar a través del coordinador habilita una lógica de retry automático que las llamadas directas entre agentes no pueden soportar.
-- D) Los subagentes usan memoria aislada, y la comunicación directa requeriría una serialización compleja que solo el coordinador puede realizar.
-
-**Por qué A:** El patrón de coordinador proporciona visibilidad centralizada sobre todas las interacciones, un manejo uniforme de errores en todo el sistema y un control granular sobre qué información recibe cada subagente; estas son las principales ventajas de una topología de comunicación en forma de estrella.
-
----
-
-## Pregunta 9 (Escenario: Sistema de investigación multiagente)
-
-**Situación:** El subagente de búsqueda web sufre un timeout mientras investiga un tema complejo. Es necesario diseñar cómo se devuelve al coordinador la información sobre este fallo. ¿Qué enfoque de propagación de errores permite mejor una recuperación inteligente?
-
-**¿Qué enfoque de propagación de errores permite mejor una recuperación inteligente?**
-
-- A) Devolver al coordinador un contexto de error estructurado que incluya el tipo de fallo, la consulta ejecutada, cualquier resultado parcial y posibles enfoques alternativos. **[CORRECTO]**
-- B) Capturar el timeout dentro del subagente y devolver un conjunto de resultados vacío marcado como exitoso.
-- C) Implementar retries automáticos con backoff exponencial dentro del subagente, devolviendo únicamente un estado genérico de “búsqueda no disponible” tras agotar los retries.
-- D) Propagar la excepción de timeout directamente al manejador de nivel superior, terminando todo el workflow de investigación.
-
-**Por qué A:** Devolver un contexto de error estructurado (que incluya el tipo de fallo, la consulta ejecutada, los resultados parciales y los enfoques alternativos) le da al coordinador todo lo necesario para tomar decisiones de recuperación inteligentes (por ejemplo, reintentar con una consulta modificada o continuar con los resultados parciales). Esto preserva el máximo contexto para una toma de decisiones informada a nivel de coordinación.
-
----
-
-## Pregunta 10 (Escenario: Sistema de investigación multiagente)
-
-**Situación:** En el diseño del sistema, se le otorgó al agente de análisis de documentos acceso a una herramienta de propósito general, `fetch_url`, para que pudiera descargar documentos por URL. Los logs de producción muestran que este agente ahora descarga con frecuencia páginas de resultados de motores de búsqueda para realizar búsquedas web improvisadas —un comportamiento que debería enrutarse a través del agente de búsqueda web—, lo que provoca resultados inconsistentes. ¿Qué corrección es más eficaz?
-
-**¿Qué corrección es más eficaz?**
-
-- A) Reemplazar `fetch_url` por una herramienta `load_document` que valide que las URLs apunten a formatos de documento. **[CORRECTO]**
-- B) Eliminar `fetch_url` del agente de análisis de documentos y enrutar toda obtención de URLs a través del coordinador hacia el agente de búsqueda web.
-- C) Implementar un filtro que bloquee las llamadas de `fetch_url` a dominios conocidos de motores de búsqueda, permitiendo el resto de las URLs.
-- D) Añadir instrucciones al prompt del agente de análisis de documentos indicando que `fetch_url` solo debe usarse para descargar URLs de documentos, no para buscar.
-
-**Por qué A:** Reemplazar una herramienta de propósito general por una herramienta específica para documentos que valide las URLs contra formatos de documento corrige la causa raíz al restringir la capacidad a nivel de interfaz. Esto sigue el principio de privilegio mínimo, haciendo que el comportamiento de búsqueda no deseado sea imposible, en lugar de simplemente desalentado.
-
----
-
-## Pregunta 11 (Escenario: Sistema de investigación multiagente)
-
-**Situación:** Mientras investigas un tema amplio, observas que el agente de búsqueda web y el agente de análisis de documentos investigan los mismos subtemas, lo que genera una duplicación considerable en sus resultados. El uso de tokens casi se duplica sin un aumento proporcional en la amplitud o la profundidad de la investigación. ¿Cuál es la forma más eficaz de abordar esto?
-
-**¿Cuál es la forma más eficaz de abordar esto?**
-
-- A) Dejar que ambos agentes terminen en paralelo y que luego el coordinador elimine los resultados duplicados antes de pasarlos al agente de síntesis.
-- B) El coordinador divide explícitamente el espacio de investigación antes de delegar, y asigna a cada agente subtemas o tipos de fuente distintos. **[CORRECTO]**
-- C) Implementar un mecanismo de estado compartido en el que los agentes registren su área de enfoque actual para que otros agentes puedan evitar duplicaciones de forma dinámica durante la ejecución.
-- D) Cambiar a una ejecución secuencial en la que el análisis de documentos se ejecute solo después de que finalice la búsqueda web, usando los resultados de la búsqueda web como contexto para evitar duplicaciones.
-
-**Por qué B:** Que el coordinador divida explícitamente el espacio de investigación antes de delegar es lo más eficaz porque ataca la causa raíz —límites de tarea poco claros— antes de que empiece cualquier trabajo. Esto preserva el paralelismo y, a la vez, evita el esfuerzo duplicado y el desperdicio de tokens.
-
----
-
-## Pregunta 12 (Escenario: Sistema de investigación multiagente)
-
-**Situación:** Durante la investigación, el subagente de búsqueda web consulta tres categorías de fuentes con resultados distintos: las bases de datos académicas devuelven 15 artículos relevantes, los informes de la industria devuelven “0 resultados” y las bases de datos de patentes devuelven “Connection timeout”. Al diseñar la propagación de errores hacia el coordinador, ¿qué enfoque permite tomar las mejores decisiones de recuperación?
-
-**¿Qué enfoque permite tomar las mejores decisiones de recuperación?**
-
-- A) Agregar los resultados en una única métrica de porcentaje de éxito (por ejemplo, “67% de cobertura de fuentes”) con logs detallados disponibles a pedido.
-- B) Reportar tanto el “Connection timeout” como los “0 resultados” como fallos que requieren intervención del coordinador.
-- C) Reintentar internamente los fallos transitorios y reportar solo los errores persistentes.
-- D) Distinguir los fallos de acceso (timeout), que requieren una decisión de retry, de los resultados vacíos válidos (“0 resultados”), que representan consultas exitosas. **[CORRECTO]**
-
-**Por qué D:** Un timeout (fallo de acceso) y “0 resultados” (resultado vacío válido) son resultados semánticamente distintos que requieren respuestas diferentes. Distinguirlos le permite al coordinador reintentar la base de datos de patentes y, a la vez, aceptar los “0 resultados” de los informes de la industria como un hallazgo válido e informativo.
-
----
-
-## Pregunta 13 (Escenario: Sistema de investigación multiagente)
-
-**Situación:** El monitoreo en producción muestra una calidad de síntesis inconsistente. Cuando los resultados agregados suman cerca de 75K tokens, el agente de síntesis cita de forma confiable la información de los primeros 15K tokens (titulares y fragmentos de la búsqueda web) y de los últimos 10K tokens (conclusiones del análisis de documentos), pero suele pasar por alto hallazgos críticos en los 50K tokens intermedios, incluso cuando responden directamente la pregunta de investigación. ¿Cómo deberías reestructurar la entrada agregada?
-
-**¿Cómo deberías reestructurar la entrada agregada?**
-
-- A) Resumir todos los resultados de los subagentes a menos de 20K tokens antes de la agregación, para mantener el contenido dentro del rango de procesamiento confiable del modelo.
-- B) Transmitir los resultados de los subagentes al agente de síntesis de forma incremental, procesando primero por completo los resultados de la búsqueda web y luego agregando los resultados del análisis de documentos.
-- C) Colocar un resumen de hallazgos clave al inicio de la entrada agregada y organizar los resultados detallados con encabezados de sección explícitos para facilitar la navegación. **[CORRECTO]**
-- D) Implementar una rotación que alterne cuál resultado de subagente aparece primero entre tareas de investigación, para garantizar que ambas fuentes reciban la misma posición prioritaria a lo largo del tiempo.
-
-**Por qué C:** Colocar un resumen de hallazgos clave al inicio aprovecha los efectos de primacía para que la información crítica quede en la posición que se procesa de forma más confiable. Agregar encabezados de sección explícitos a lo largo del texto ayuda al modelo a navegar y prestar atención al contenido intermedio, lo que mitiga directamente el fenómeno de “perdido en el medio”.
-
----
-
-## Pregunta 14 (Escenario: Sistema de investigación multiagente)
-
-**Situación:** En pruebas, la salida combinada del agente de búsqueda web (85K tokens, incluido el contenido de las páginas) y del agente de análisis de documentos (70K tokens, incluidas las cadenas de razonamiento) suma 155K tokens, pero el agente de síntesis rinde mejor con entradas de menos de 50K tokens. ¿Cuál es la solución más eficaz?
-
-**¿Cuál es la solución más eficaz?**
-
-- A) Modificar los agentes previos para que devuelvan datos estructurados (hechos clave, citas, scores de relevancia) en lugar de contenido y razonamiento extensos. **[CORRECTO]**
-- B) Agregar un agente intermedio de resumen que condense los hallazgos antes de pasarlos a la síntesis.
-- C) Hacer que el agente de síntesis procese los hallazgos en batches secuenciales, manteniendo el estado entre llamadas.
-- D) Almacenar los hallazgos en una base de datos vectorial y darle al agente de síntesis herramientas de búsqueda para consultarla durante su trabajo.
-
-**Por qué A:** Modificar los agentes previos para que devuelvan datos estructurados ataca la causa raíz al reducir el volumen de tokens desde el origen, preservando a la vez la información esencial. Evita pasar contenido extenso de las páginas y trazas de razonamiento que inflan los tokens sin mejorar el paso de síntesis.
-
----
-
-## Pregunta 15 (Escenario: Sistema de investigación multiagente)
-
-**Situación:** En pruebas, observas que el agente de síntesis a menudo necesita verificar afirmaciones específicas mientras combina resultados. Actualmente, cuando se necesita verificación, el agente de síntesis devuelve el control al coordinador, que llama al agente de búsqueda web y luego vuelve a invocar la síntesis con los resultados. Esto agrega de 2 a 3 loops adicionales por tarea y aumenta la latencia en un 40%. Tu evaluación muestra que el 85% de estas verificaciones son comprobaciones de hechos simples (fechas, nombres, estadísticas) y el 15% requiere una investigación más profunda. ¿Qué enfoque reduce de forma más eficaz la sobrecarga sin comprometer la confiabilidad del sistema?
-
-**¿Qué enfoque es más eficaz?**
-
-- A) Darle al agente de síntesis acceso a todas las herramientas de búsqueda web para que pueda gestionar directamente cualquier necesidad de verificación sin loops con el coordinador.
-- B) Hacer que el agente de síntesis acumule todas las necesidades de verificación y las devuelva como un batch al coordinador al final, que luego las envía todas juntas al agente de búsqueda web.
-- C) Hacer que el agente de búsqueda web guarde en caché de forma proactiva contexto adicional sobre cada fuente durante la investigación inicial, anticipando que la síntesis necesitará verificación.
-- D) Darle al agente de síntesis una herramienta `verify_fact` de alcance limitado para comprobaciones simples, y enrutar las verificaciones complejas a través del coordinador hacia el agente de búsqueda web. **[CORRECTO]**
-
-**Por qué D:** Una herramienta de verificación de hechos de alcance limitado le permite al agente de síntesis gestionar directamente el 85% de las comprobaciones simples, eliminando la mayoría de los loops, mientras preserva la vía de delegación al coordinador para el 15% de verificaciones complejas. Esto aplica el principio de privilegio mínimo y, a la vez, reduce significativamente la latencia.
-
----
-
-## Escenario: Claude Code en integración continua
-
----
-
-## Pregunta 16 (Escenario: Claude Code en integración continua)
-
-**Situación:** El pipeline de CI ejecuta la CLI de Claude Code (en modo `--print`) usando CLAUDE.md para dar contexto del proyecto en la revisión de código, y en general los desarrolladores consideran que las revisiones son sustanciales. Sin embargo, reportan que integrar los hallazgos al workflow es difícil: Claude produce párrafos narrativos que hay que copiar manualmente en los comentarios del PR. El equipo quiere publicar automáticamente cada hallazgo como un comentario en línea independiente en el PR, en el lugar correspondiente del código, lo que requiere datos estructurados con ruta del archivo, número de línea, nivel de severidad y solución sugerida. ¿Qué enfoque es más eficaz?
-
-**¿Qué enfoque es más eficaz?**
-
-- A) Agregar una sección “Formato de salida para revisión” a CLAUDE.md con ejemplos de hallazgos estructurados para que Claude aprenda el formato esperado a partir del contexto del proyecto.
-- B) Usar los flags de la CLI `--output-format json` y `--json-schema` para exigir hallazgos estructurados, y luego parsear la salida para publicar comentarios en línea mediante la API de GitHub. **[CORRECTO]**
-- C) Incluir instrucciones de formato explícitas en el prompt de revisión que exijan que cada hallazgo siga una plantilla parseable como `[FILE:ruta] [LINE:n] [SEVERITY:nivel] ...`.
-- D) Mantener el formato narrativo de revisión, pero agregar un paso de resumen que use Claude para generar un resumen estructurado en JSON de los hallazgos.
-
-**Por qué B:** Usar `--output-format json` junto con `--json-schema` exige una salida estructurada a nivel de la CLI, lo que garantiza un JSON bien formado con los campos requeridos (ruta del archivo, número de línea, severidad, solución sugerida) que se puede parsear de forma confiable y publicar como comentarios en línea del PR mediante la API de GitHub. Esto aprovecha las capacidades integradas de la CLI diseñadas específicamente para la salida estructurada.
-
----
-
-## Pregunta 17 (Escenario: Claude Code en integración continua)
-
-**Situación:** Tu equipo usa Claude Code para generar sugerencias de código, pero notas un patrón: los problemas no evidentes —optimizaciones de rendimiento que rompen casos extremos, limpiezas que cambian el comportamiento de forma inesperada— solo se detectan cuando otro miembro del equipo revisa el PR. El razonamiento de Claude durante la generación muestra que consideró estos casos, pero concluyó que su enfoque era correcto. ¿Qué enfoque aborda directamente la causa raíz de esta limitación de autorrevisión?
-
-**¿Qué enfoque aborda directamente la causa raíz?**
-
-- A) Ejecutar una segunda instancia independiente de Claude Code para revisar los cambios sin acceso al razonamiento del agente generador. **[CORRECTO]**
-- B) Habilitar el razonamiento extendido en la etapa de generación para permitir una deliberación más exhaustiva antes de producir sugerencias.
-- C) Agregar instrucciones explícitas de autorrevisión al prompt de generación pidiéndole a Claude que critique sus propias sugerencias antes de finalizar la salida.
-- D) Incluir archivos de test completos y documentación en el contexto del prompt para que Claude comprenda mejor el comportamiento esperado durante la generación.
-
-**Por qué A:** Una segunda instancia independiente de Claude Code sin acceso al razonamiento del agente generador aborda directamente la causa raíz al evitar el sesgo de confirmación. Esta perspectiva de “ojos frescos” refleja la revisión entre pares humana, en la que otro revisor detecta problemas que el autor original racionalizó.
-
----
-
-## Pregunta 18 (Escenario: Claude Code en integración continua)
-
-**Situación:** Tu componente de revisión de código es iterativo: Claude analiza el archivo modificado y luego puede solicitar archivos relacionados (imports, clases base, tests) mediante llamadas a herramientas para comprender el contexto antes de dar el feedback final. Tu aplicación define una herramienta que le permite a Claude solicitar el contenido de archivos; Claude llama a la herramienta, obtiene los resultados y continúa el análisis. Estás evaluando el procesamiento batch para reducir el costo de la API. ¿Cuál es la principal limitación técnica al considerar el procesamiento batch para este workflow?
-
-**¿Cuál es la principal limitación técnica?**
-
-- A) El procesamiento batch no incluye identificadores de correlación para vincular las salidas con las solicitudes de entrada correspondientes.
-- B) El modelo asíncrono no puede ejecutar herramientas a mitad de una solicitud ni devolver resultados para que Claude continúe el análisis. **[CORRECTO]**
-- C) La Batch API no admite definiciones de herramientas en los parámetros de la solicitud.
-- D) La latencia del procesamiento batch, de hasta 24 horas, es demasiado lenta para el feedback de pull requests, aunque el workflow funcionaría de otro modo.
-
-**Por qué B:** Un modelo asíncrono fire-and-forget de la Batch API no tiene ningún mecanismo para interceptar una llamada a herramienta durante una solicitud, ejecutar la herramienta y devolver los resultados para que Claude continúe el análisis. Esto es fundamentalmente incompatible con los workflows iterativos de uso de herramientas, que requieren múltiples rondas de solicitud y respuesta de herramientas dentro de una misma interacción lógica.
-
----
-
-## Pregunta 19 (Escenario: Claude Code en integración continua)
-
-**Situación:** Tu sistema de CI/CD ejecuta tres análisis basados en Claude: (1) verificaciones de estilo rápidas en cada PR que bloquean el merge hasta que finalizan, (2) auditorías de seguridad integrales semanales de todo el codebase, y (3) generación nocturna de casos de test para los módulos modificados recientemente. La Message Batches API ofrece un ahorro del 50%, pero el procesamiento puede tardar hasta 24 horas. Quieres optimizar el costo de la API manteniendo una experiencia de desarrollo aceptable. ¿Qué combinación asigna correctamente cada tarea a un enfoque de API?
-
-**¿Qué combinación es correcta?**
-
-- A) Usar la Message Batches API para las tres tareas y maximizar el ahorro del 50%, configurando el pipeline para hacer polling de la finalización de los batches.
-- B) Usar llamadas síncronas para las verificaciones de estilo del PR; usar la Message Batches API para las auditorías de seguridad semanales y la generación nocturna de tests. **[CORRECTO]**
-- C) Usar llamadas síncronas para las tres tareas para mantener tiempos de respuesta consistentes, apoyándose en el prompt caching para reducir costos en todas las cargas de trabajo.
-- D) Usar llamadas síncronas para las verificaciones de estilo del PR y la generación nocturna de tests; usar la Message Batches API solo para las auditorías de seguridad semanales.
-
-**Por qué B:** Las verificaciones de estilo del PR bloquean a los desarrolladores y requieren respuestas inmediatas mediante llamadas síncronas, mientras que las auditorías de seguridad semanales y la generación nocturna de tests son tareas programadas con plazos flexibles que pueden tolerar una ventana batch de hasta 24 horas, capturando así el ahorro del 50% en ambos casos.
-
----
-
-## Pregunta 20 (Escenario: Claude Code en integración continua)
-
-**Situación:** Tus revisiones automatizadas detectan problemas reales, pero los desarrolladores reportan que el feedback no es accionable. Los hallazgos incluyen frases como “lógica de enrutamiento de tickets compleja” o “posible puntero nulo” sin especificar exactamente qué cambiar. Cuando agregas instrucciones detalladas como “incluir siempre sugerencias concretas de corrección”, el modelo sigue produciendo salidas inconsistentes: a veces detalladas, a veces vagas. ¿Qué técnica de prompting produce de forma más confiable un feedback consistentemente accionable?
-
-**¿Qué técnica de prompting es la más confiable?**
-
-- A) Refinar aún más las instrucciones con requisitos más explícitos para cada parte del formato de feedback (ubicación, problema, severidad, solución propuesta).
-- B) Ampliar la ventana de contexto para incluir más del codebase circundante, de modo que el modelo tenga suficiente información para proponer soluciones concretas.
-- C) Implementar un enfoque de dos pasadas en el que un prompt identifica los problemas y un segundo genera las soluciones, permitiendo la especialización.
-- D) Agregar de 3 a 4 ejemplos few-shot que muestren el formato exacto requerido: problema identificado, ubicación en el código, sugerencia concreta de corrección. **[CORRECTO]**
-
-**Por qué D:** Los ejemplos few-shot son la técnica más eficaz para lograr un formato de salida consistente cuando las instrucciones por sí solas producen resultados variables. Proporcionar de 3 a 4 ejemplos que muestren la estructura deseada exacta (problema, ubicación, corrección concreta) le da al modelo un patrón concreto para seguir, lo cual es más confiable que instrucciones abstractas.
-
----
-
-## Pregunta 21 (Escenario: Claude Code en integración continua)
-
-**Situación:** Tu pipeline de CI incluye dos modos de revisión de código basados en Claude: un hook previo al merge commit que bloquea el merge del PR hasta que termina, y un “análisis profundo” que se ejecuta durante la noche, hace polling de la finalización del batch y publica sugerencias detalladas en el PR. Quieres reducir el costo de la API usando la Message Batches API, que ofrece un ahorro del 50% pero requiere polling y puede tardar hasta 24 horas. ¿Qué modo debería usar procesamiento batch?
-
-**¿Qué modo debería usar procesamiento batch?**
-
-- A) Solo el hook previo al merge commit.
-- B) Solo el análisis profundo. **[CORRECTO]**
-- C) Ambos modos.
-- D) Ninguno de los dos modos.
-
-**Por qué B:** El análisis profundo es un candidato ideal para el procesamiento batch porque ya se ejecuta durante la noche, tolera el retraso y usa un modelo de polling antes de publicar resultados, lo que coincide con la arquitectura asíncrona y basada en polling de la Message Batches API, capturando además un ahorro del 50%.
-
----
-
-## Pregunta 22 (Escenario: Claude Code en integración continua)
-
-**Situación:** Tu revisión automatizada analiza comentarios y docstrings. El prompt actual le indica a Claude que “verifique que los comentarios sean precisos y estén actualizados”. Los hallazgos suelen marcar patrones aceptables (marcadores TODO, descripciones simples) mientras pasan por alto comentarios que describen un comportamiento que el código ya no implementa. ¿Qué cambio aborda la causa raíz de este análisis inconsistente?
-
-**¿Qué cambio aborda la causa raíz?**
-
-- A) Incluir datos de `git blame` para que Claude pueda identificar comentarios anteriores a cambios recientes en el código.
-- B) Agregar ejemplos few-shot de comentarios engañosos para ayudar al modelo a reconocer patrones similares en el codebase.
-- C) Filtrar los patrones de comentarios TODO, FIXME y descriptivos antes del análisis para reducir el ruido.
-- D) Especificar criterios explícitos: marcar un comentario solo cuando el comportamiento que afirma contradice el comportamiento real del código. **[CORRECTO]**
-
-**Por qué D:** Los criterios explícitos —marcar un comentario solo cuando el comportamiento que afirma contradice el comportamiento real del código— abordan directamente la causa raíz al reemplazar una instrucción vaga por una definición precisa de qué constituye un problema. Esto reduce los falsos positivos en patrones aceptables y las omisiones de comentarios verdaderamente engañosos.
-
----
-
-## Pregunta 23 (Escenario: Claude Code en integración continua)
-
-**Situación:** Tu sistema automatizado de revisión de código muestra calificaciones de severidad inconsistentes: problemas similares, como riesgos de puntero nulo, se califican como “críticos” en algunos PR pero solo como “medios” en otros. Las encuestas a desarrolladores muestran una desconfianza creciente: muchos empiezan a descartar los hallazgos sin leerlos porque “la mitad están mal”. Las categorías con alta tasa de falsos positivos erosionan la confianza en las categorías precisas. ¿Qué enfoque restablece mejor la confianza de los desarrolladores?
-
-**¿Qué enfoque restablece mejor la confianza de los desarrolladores?**
-
-- A) Deshabilitar temporalmente las categorías con alta tasa de falsos positivos (estilo, nomenclatura, documentación) y mantener solo las categorías de alta precisión mientras se mejoran los prompts. **[CORRECTO]**
-- B) Mantener todas las categorías habilitadas, pero mostrar scores de confianza en cada hallazgo para que los desarrolladores decidan qué investigar.
-- C) Mantener todas las categorías habilitadas y agregar ejemplos few-shot para mejorar la precisión de cada categoría en las próximas semanas.
-- D) Aplicar una reducción uniforme de la exigencia en todas las categorías para bajar la tasa general de falsos positivos.
-
-**Por qué A:** Deshabilitar temporalmente las categorías con alta tasa de falsos positivos detiene de inmediato la erosión de la confianza al eliminar los hallazgos ruidosos que hacen que los desarrolladores descarten todo, mientras preserva el valor de las categorías de alta precisión, como seguridad y corrección. Además, genera espacio para mejorar los prompts de las categorías problemáticas antes de volver a habilitarlas.
-
----
-
-## Pregunta 24 (Escenario: Claude Code en integración continua)
-
-**Situación:** Tu revisión automatizada genera sugerencias de casos de test para cada PR. Al revisar un PR que agrega seguimiento de finalización de cursos, Claude sugiere 10 casos de test, pero el feedback de los desarrolladores muestra que 6 duplican escenarios ya cubiertos por la suite de tests existente. ¿Qué cambio reduce con mayor eficacia las sugerencias duplicadas?
-
-**¿Qué cambio es más eficaz?**
-
-- A) Incluir el archivo de tests existente en el contexto para que Claude pueda determinar qué escenarios ya están cubiertos. **[CORRECTO]**
-- B) Reducir la cantidad de sugerencias solicitadas de 10 a 5, asumiendo que Claude prioriza primero los casos más valiosos.
-- C) Agregar instrucciones que indiquen a Claude enfocarse exclusivamente en casos límite y condiciones de error en lugar de en los caminos exitosos.
-- D) Implementar un posprocesamiento que filtre las sugerencias cuyas descripciones coincidan con nombres de tests existentes mediante superposición de palabras clave.
-
-**Por qué A:** Incluir el archivo de tests existente resuelve la causa raíz de la duplicación: Claude solo puede evitar sugerir escenarios ya cubiertos si sabe qué tests ya existen. Esto le da a Claude la información necesaria para proponer tests genuinamente nuevos y valiosos.
-
----
-
-## Pregunta 25 (Escenario: Claude Code en integración continua)
-
-**Situación:** Después de que una revisión automatizada inicial identifica 12 hallazgos, un desarrollador hace push de nuevos commits para resolver los problemas. Al volver a ejecutar la revisión se producen 8 hallazgos, pero los desarrolladores reportan que 5 duplican comentarios anteriores sobre código que ya se corrigió en los nuevos commits. ¿Cuál es la forma más eficaz de eliminar este feedback redundante sin perder exhaustividad?
-
-**¿Cuál es la forma más eficaz de eliminar el feedback redundante?**
-
-- A) Ejecutar la revisión solo cuando se crea el PR y en su estado final previo al merge, omitiendo los commits intermedios.
-- B) Agregar un filtro de posprocesamiento que elimine los hallazgos que coincidan con los anteriores por ruta de archivo y descripción del problema antes de publicar los comentarios.
-- C) Restringir el alcance de la revisión a los archivos modificados en el último push, excluyendo los archivos de commits anteriores.
-- D) Incluir los hallazgos de revisiones anteriores en el contexto e indicarle a Claude que reporte solo problemas nuevos o aún sin resolver. **[CORRECTO]**
-
-**Por qué D:** Incluir los hallazgos de revisiones anteriores en el contexto permite que Claude distinga los problemas nuevos de los que ya se resolvieron en los commits recientes. Esto preserva la exhaustividad de la revisión mientras usa el razonamiento de Claude para evitar feedback redundante sobre código ya corregido.
-
----
-
-## Pregunta 26 (Escenario: Claude Code en integración continua)
-
-**Situación:** El script de tu pipeline ejecuta `claude "Analyze this pull request for security issues"`, pero el job se queda colgado indefinidamente. Los logs muestran que Claude Code está esperando una entrada interactiva. ¿Cuál es el enfoque correcto para ejecutar Claude Code en un pipeline automatizado?
-
-**¿Cuál es el enfoque correcto?**
-
-- A) Agregar un flag `--batch`: `claude --batch "Analyze this pull request for security issues"`.
-- B) Agregar el flag `-p`: `claude -p "Analyze this pull request for security issues"`. **[CORRECTO]**
-- C) Redirigir stdin desde `/dev/null`: `claude "Analyze this pull request for security issues" < /dev/null`.
-- D) Configurar la variable de entorno `CLAUDE_HEADLESS=true` antes de ejecutar el comando.
-
-**Por qué B:** El flag `-p` (o `--print`) es la forma documentada de ejecutar Claude Code de manera no interactiva. Procesa el prompt, imprime el resultado en stdout y termina sin esperar entrada del usuario, lo cual es ideal para pipelines de CI/CD.
-
----
-
-## Pregunta 27 (Escenario: Claude Code en integración continua)
-
-**Situación:** Un PR modifica 14 archivos en un módulo de seguimiento de inventario. Una revisión de una sola pasada que analiza todos los archivos juntos produce resultados inconsistentes: feedback detallado en algunos archivos pero comentarios superficiales en otros, bugs evidentes que se pasan por alto y feedback contradictorio (un patrón se marca en un archivo, pero el mismo código se aprueba en otro archivo del mismo PR). ¿Cómo deberías reestructurar la revisión?
-
-**¿Cómo deberías reestructurar la revisión?**
-
-- A) Ejecutar tres pasadas de revisión completas e independientes sobre todo el PR, y marcar solo los problemas que aparecen en al menos dos de las tres ejecuciones.
-- B) Dividir en pasadas enfocadas: revisar cada archivo individualmente para detectar problemas locales y luego ejecutar una pasada separada orientada a la integración para examinar los flujos de datos entre archivos. **[CORRECTO]**
-- C) Exigir a los desarrolladores que dividan los PR grandes en envíos más pequeños de 3 a 4 archivos antes de ejecutar la revisión automatizada.
-- D) Cambiar a un modelo más grande con una ventana de contexto mayor para que pueda prestar suficiente atención a los 14 archivos en una sola pasada.
-
-**Por qué B:** Las pasadas enfocadas por archivo abordan la causa raíz —la dilución de la atención— al garantizar una profundidad consistente y una detección confiable de problemas locales. Una pasada separada orientada a la integración cubre luego los aspectos entre archivos, como las interacciones de dependencias y flujo de datos.
-
----
-
-## Pregunta 28 (Escenario: Claude Code en integración continua)
-
-**Situación:** Tu revisión automatizada de código genera un promedio de 15 hallazgos por PR, y los desarrolladores reportan una tasa de falsos positivos del 40%. El cuello de botella es el tiempo de investigación: los desarrolladores deben abrir cada hallazgo para leer el razonamiento de Claude antes de decidir si lo corrigen o lo descartan. Tu CLAUDE.md ya contiene reglas exhaustivas sobre patrones aceptables, y los stakeholders rechazaron cualquier enfoque que filtre hallazgos antes de que los desarrolladores los vean. ¿Qué cambio aborda mejor el tiempo de investigación?
-
-**¿Qué cambio aborda mejor el tiempo de investigación?**
-
-- A) Exigir que Claude incluya su razonamiento y una estimación de confianza directamente en cada hallazgo. **[CORRECTO]**
-- B) Agregar un posprocesador que analice los patrones de los hallazgos y suprima automáticamente aquellos que coincidan con firmas históricas de falsos positivos.
-- C) Categorizar los hallazgos como “problemas bloqueantes” frente a “sugerencias”, con distintos requisitos de revisión según el nivel.
-- D) Configurar Claude para que muestre solo los hallazgos de alta confianza, filtrando las señales inciertas antes de que los desarrolladores las vean.
-
-**Por qué A:** Incluir el razonamiento y la confianza directamente en cada hallazgo reduce el tiempo de investigación porque permite a los desarrolladores priorizar rápidamente sin abrir cada hallazgo. Esto cumple con la restricción de “no filtrar” porque todos los hallazgos siguen siendo visibles, a la vez que acelera la toma de decisiones de los desarrolladores.
-
----
-
-## Pregunta 29 (Escenario: Claude Code en integración continua)
-
-**Situación:** El análisis de tu revisión automatizada de código muestra grandes diferencias en las tasas de falsos positivos según la categoría del hallazgo: los hallazgos de seguridad/corrección tienen un 8% de falsos positivos, los de rendimiento un 18%, los de estilo/nomenclatura un 52% y los de documentación un 48%. Las encuestas a desarrolladores muestran una desconfianza creciente: muchos empiezan a descartar los hallazgos sin leerlos porque “la mitad están mal”. Las categorías con alta tasa de falsos positivos erosionan la confianza en las categorías precisas. ¿Qué enfoque restablece mejor la confianza de los desarrolladores?
-
-**¿Qué enfoque restablece mejor la confianza de los desarrolladores?**
-
-- A) Deshabilitar temporalmente las categorías con alta tasa de falsos positivos (estilo, nomenclatura, documentación) y mantener solo las categorías de alta precisión mientras se mejoran los prompts. **[CORRECTO]**
-- B) Mantener todas las categorías habilitadas, pero mostrar scores de confianza en cada hallazgo para que los desarrolladores decidan qué investigar.
-- C) Mantener todas las categorías habilitadas y agregar ejemplos few-shot para mejorar la precisión de cada categoría en las próximas semanas.
-- D) Aplicar una reducción uniforme de la exigencia en todas las categorías para bajar la tasa general de falsos positivos.
-
-**Por qué A:** Deshabilitar temporalmente las categorías con alta tasa de falsos positivos detiene de inmediato la erosión de la confianza al eliminar los hallazgos ruidosos que hacen que los desarrolladores descarten todo, mientras preserva el valor de las categorías de alta precisión, como seguridad y corrección. Además, genera espacio para mejorar los prompts de las categorías problemáticas antes de volver a habilitarlas.
-
----
-
-## Pregunta 30 (Escenario: Claude Code en integración continua)
-
-**Situación:** Tu equipo quiere reducir los costos de API para el análisis automatizado. Actualmente, las llamadas síncronas a Claude cubren dos workflows: (1) una verificación bloqueante previa al merge que debe completarse antes de que los desarrolladores puedan hacer merge, y (2) un informe de deuda técnica generado durante la noche para revisarlo a la mañana siguiente. Tu manager propone migrar ambos a la Message Batches API para ahorrar un 50%. ¿Cómo deberías evaluar esta propuesta?
-
-**¿Cómo deberías evaluar esta propuesta?**
-
-- A) Migrar ambos al procesamiento batch, con fallback a llamadas síncronas si los batches tardan demasiado.
-- B) Migrar ambos workflows al procesamiento batch con polling de estado para verificar la finalización.
-- C) Usar el procesamiento batch solo para los informes de deuda técnica; mantener las llamadas síncronas para las verificaciones previas al merge. **[CORRECTO]**
-- D) Mantener llamadas síncronas para ambos workflows para evitar problemas con el orden de los resultados del batch.
-
-**Por qué C:** El procesamiento de la Message Batches API puede tardar hasta 24 horas sin un SLA de latencia, lo cual es aceptable para los informes de deuda técnica nocturnos, pero inaceptable para las verificaciones bloqueantes previas al merge, donde los desarrolladores esperan. Esto asigna a cada workflow la API adecuada según sus requisitos de latencia.
-
----
-
-## Escenario: Generación de código con Claude Code
-
----
-
-## Pregunta 31 (Escenario: Generación de código con Claude Code)
-
-**Situación:** Le pediste a Claude Code que implementara una función que transforma las respuestas de la API a un formato interno normalizado. Después de dos iteraciones, la estructura de salida todavía no coincide con lo esperado: algunos campos están anidados de forma distinta y los timestamps tienen un formato incorrecto. Describiste los requisitos en prosa, pero Claude los interpreta de manera diferente cada vez.
-
-**¿Qué enfoque es más eficaz para la siguiente iteración?**
-
-- A) Escribir un esquema JSON que describa la estructura de salida esperada y validar contra él la salida de Claude después de cada iteración.
-- B) Proporcionar 2 o 3 ejemplos concretos de entrada-salida que muestren la transformación esperada para respuestas representativas de la API. **[CORRECTO]**
-- C) Reescribir los requisitos con mayor precisión técnica, especificando los mapeos exactos de campos, las reglas de anidamiento y las cadenas de formato de los timestamps.
-- D) Pedirle a Claude que explique su comprensión actual de los requisitos para identificar en qué punto divergen las interpretaciones.
-
-**Por qué B:** Los ejemplos concretos de entrada-salida eliminan la ambigüedad inherente a las descripciones en prosa, al mostrarle a Claude los resultados exactos de la transformación esperada. Esto ataca directamente la causa raíz —la mala interpretación de los requisitos textuales— al proporcionar patrones inequívocos para el anidamiento de campos y el formato de los timestamps.
-
----
-
-## Pregunta 32 (Escenario: Generación de código con Claude Code)
-
-**Situación:** Necesitas agregar Slack como un nuevo canal de notificaciones. El codebase existente tiene patrones claros y establecidos para los canales de email, SMS y push. Sin embargo, la API de Slack ofrece enfoques de integración fundamentalmente distintos: webhooks entrantes (simples, unidireccionales), tokens de bot (permiten confirmación de entrega y control programático) o Slack Apps (eventos bidireccionales, requiere aprobación del workspace). Tu tarea dice “agregar soporte para Slack” sin especificar el método de integración ni exigir funciones avanzadas como el seguimiento de entrega.
-
-**¿Cómo deberías abordar esta tarea?**
-
-- A) Empezar en modo de ejecución directa usando webhooks entrantes para igualar el patrón de notificación unidireccional existente.
-- B) Cambiar a modo de planificación para explorar las opciones de integración y sus implicaciones arquitectónicas, y luego presentar una recomendación antes de implementar. **[CORRECTO]**
-- C) Empezar en modo de ejecución directa creando el andamiaje de una clase de canal de Slack usando los patrones existentes, postergando la decisión sobre el método de integración.
-- D) Empezar en modo de ejecución directa usando un enfoque con token de bot para asegurar que la confirmación de entrega sea posible.
-
-**Por qué B:** La integración con Slack tiene múltiples enfoques válidos con implicaciones arquitectónicas significativamente distintas, y los requisitos son ambiguos. El modo de planificación te permite evaluar los tradeoffs entre webhooks, tokens de bot y Slack Apps, y acordar un enfoque antes de implementar.
-
----
-
-## Pregunta 33 (Escenario: Generación de código con Claude Code)
-
-**Situación:** Tu archivo CLAUDE.md creció hasta superar las 400 líneas, con estándares de codificación, convenciones de testing, un checklist detallado de revisión de PRs, instrucciones de deploy y procedimientos de migración de base de datos. Quieres que Claude siga siempre los estándares de codificación y las convenciones de testing, pero que aplique la guía de revisión de PRs, deploy y migraciones solo cuando esté realizando esas tareas.
-
-**¿Qué enfoque de reestructuración es más eficaz?**
-
-- A) Mover toda la guía a archivos de Skills separados, organizados por tipo de workflow, dejando en CLAUDE.md solo una breve descripción del proyecto.
-- B) Mantener todo en CLAUDE.md pero usar la sintaxis `@import` para organizarlo en archivos separados mantenidos por categoría.
-- C) Dividir CLAUDE.md en archivos bajo `.claude/rules/` con patrones glob ligados a rutas, para que cada regla se cargue solo para los tipos de archivo correspondientes.
-- D) Mantener los estándares universales en CLAUDE.md y crear Skills para la guía específica de cada workflow (revisión de PRs, deploy, migraciones) con palabras clave de activación. **[CORRECTO]**
-
-**Por qué D:** El contenido de CLAUDE.md se carga en cada sesión, lo que garantiza que los estándares de codificación y las convenciones de testing siempre se apliquen, mientras que las Skills se invocan bajo demanda cuando Claude detecta las palabras clave de activación, lo cual es ideal para la guía específica de cada workflow, como la revisión de PRs, el deploy y las migraciones.
-
----
-
-## Pregunta 34 (Escenario: Generación de código con Claude Code)
-
-**Situación:** Te encargaron reestructurar la aplicación monolítica de tu equipo en microservicios. Esto implica cambios en decenas de archivos y requiere decisiones sobre los límites de los servicios y las dependencias entre módulos.
-
-**¿Qué enfoque deberías elegir?**
-
-- A) Cambiar a modo de planificación para explorar el codebase, entender las dependencias y diseñar el enfoque de implementación antes de hacer cambios. **[CORRECTO]**
-- B) Empezar en modo de ejecución directa y cambiar a planificación solo si aparece complejidad inesperada durante la implementación.
-- C) Empezar en modo de ejecución directa y hacer cambios incrementales, dejando que la implementación revele los límites naturales de los servicios.
-- D) Usar ejecución directa con instrucciones detalladas de antemano que especifiquen la estructura de cada servicio.
-
-**Por qué A:** El modo de planificación es la estrategia correcta para una reestructuración arquitectónica compleja como dividir un monolito: permite una exploración segura y decisiones informadas sobre los límites antes de comprometerse con cambios potencialmente costosos en muchos archivos.
-
----
-
-## Pregunta 35 (Escenario: Generación de código con Claude Code)
-
-**Situación:** Tu equipo creó una Skill `/analyze-codebase` que realiza un análisis profundo del código: escaneo de dependencias, conteo de cobertura de tests y métricas de calidad de código. Después de ejecutar el comando, los miembros del equipo reportan que Claude responde con más lentitud en la sesión y pierde el contexto de la tarea original.
-
-**¿Cómo lo solucionas de manera más eficaz sin perder las capacidades completas de análisis?**
-
-- A) Agregar `context: fork` en el frontmatter de la Skill para ejecutar el análisis en un contexto de subagente aislado. **[CORRECTO]**
-- B) Agregar `model: haiku` en el frontmatter para usar un modelo más rápido y económico para el análisis.
-- C) Dividir la Skill en tres Skills más pequeñas, cada una produciendo menos salida.
-- D) Agregar instrucciones a la Skill para comprimir todos los resultados en un resumen breve antes de mostrarlos.
-
-**Por qué A:** `context: fork` ejecuta el análisis en un contexto de subagente aislado, de modo que la salida extensa no contamina la ventana de contexto de la sesión principal y Claude no pierde de vista la tarea original. Esto preserva la capacidad completa de análisis y, a la vez, mantiene ágil la sesión principal.
-
----
-
-## Pregunta 36 (Escenario: Generación de código con Claude Code)
-
-**Situación:** Tu equipo usa una Skill `/commit` en `.claude/skills/commit/SKILL.md`. Un desarrollador quiere personalizarla para su workflow personal (un formato distinto de mensaje de commit, verificaciones adicionales) sin afectar a sus compañeros de equipo.
-
-**¿Qué recomiendas?**
-
-- A) Crear una versión personal bajo `~/.claude/skills/` con un nombre distinto, por ejemplo, `/my-commit`.
-- B) Agregar lógica condicional basada en el nombre de usuario en el frontmatter de la Skill del proyecto.
-- C) Crear una versión personal en `~/.claude/skills/commit/SKILL.md` con el mismo nombre. **[CORRECTO]**
-- D) Configurar `override: true` en el frontmatter de la Skill personal para priorizarla sobre la versión del proyecto.
-
-**Por qué C:** La resolución de Skills depende de la ubicación: el nivel empresa tiene prioridad sobre el personal, y el personal sobre el de proyecto. Por eso una Skill personal en `~/.claude/skills/commit/SKILL.md` opaca la `.claude/skills/commit/SKILL.md` del equipo solo para ese desarrollador: nada cambia en el repositorio, así que los compañeros siguen ejecutando la versión del proyecto y `/commit` se comporta igual para todos los demás. A funciona mecánicamente, pero es la recomendación más débil: el `/commit` del proyecto sigue activo junto a `/my-commit`, y dos Skills con campos `description` casi idénticos vuelven impredecible la selección automática de Skills por parte de Claude, además de romper la memoria muscular y la documentación del equipo que indica ejecutar `/commit`. B falla porque el frontmatter de una Skill no ofrece lógica condicional ni acceso al nombre de usuario, y además implicaría editar el archivo compartido del proyecto, algo que el escenario descarta. D falla porque el campo `override` no existe: la prioridad proviene de la ubicación, no de una declaración.
-
----
-
-## Pregunta 37 (Escenario: Generación de código con Claude Code)
-
-**Situación:** Tu equipo lleva meses usando Claude Code. Recientemente, tres desarrolladores reportan que Claude sigue la indicación “incluir siempre un manejo de errores exhaustivo”, pero un cuarto desarrollador que se acaba de sumar dice que Claude no la sigue. Los cuatro trabajan en el mismo repositorio y tienen el código actualizado.
-
-**¿Cuál es la causa más probable y su solución?**
-
-- A) La indicación está en los archivos `~/.claude/CLAUDE.md` a nivel de usuario de los desarrolladores originales, no en el `.claude/CLAUDE.md` del proyecto. Mover la instrucción al archivo a nivel de proyecto para que todos los miembros del equipo la reciban. **[CORRECTO]**
-- B) El `~/.claude/CLAUDE.md` del nuevo desarrollador contiene instrucciones conflictivas que anulan la configuración del proyecto; debería eliminar la sección conflictiva.
-- C) Claude Code aprende preferencias por usuario con el tiempo; el nuevo desarrollador debe repetir el requisito hasta que Claude lo “recuerde”.
-- D) Claude Code guarda en caché el CLAUDE.md después de la primera lectura; los desarrolladores originales usan versiones en caché. Todos deberían limpiar la caché de Claude Code.
-
-**Por qué A:** Si la indicación se agregó solo en las configuraciones a nivel de usuario de los desarrolladores originales y no en el `.claude/CLAUDE.md` a nivel de proyecto, los nuevos miembros del equipo no la recibirán. Moverla a la configuración a nivel de proyecto garantiza que todos los miembros del equipo, actuales y futuros, la reciban automáticamente.
-
----
-
-## Pregunta 38 (Escenario: Generación de código con Claude Code)
-
-**Situación:** Descubres que incluir 2 o 3 ejemplos completos de implementación de endpoints como contexto mejora significativamente la consistencia al generar nuevos endpoints de la API. Sin embargo, ese contexto solo es útil al crear endpoints nuevos, no al depurar, revisar código u otras tareas en el directorio de la API.
-
-**¿Qué enfoque de configuración es más eficaz?**
-
-- A) Agregar los ejemplos de endpoints y la documentación de patrones al CLAUDE.md del proyecto para que estén siempre disponibles.
-- B) Referenciar manualmente los ejemplos de endpoints en cada solicitud de generación, copiando código dentro del prompt.
-- C) Configurar reglas específicas por ruta en `.claude/rules/api/` que incluyan los ejemplos de endpoints y se activen al trabajar en el directorio de la API.
-- D) Crear una Skill que referencie los ejemplos de endpoints y contenga instrucciones para seguir el patrón, invocada bajo demanda mediante un slash command. **[CORRECTO]**
-
-**Por qué D:** Una Skill invocada bajo demanda carga el contexto de los ejemplos solo al generar nuevos endpoints, no durante tareas no relacionadas como la depuración o la revisión. Esto mantiene limpio el contexto principal y, a la vez, preserva una generación de alta calidad cuando se necesita.
-
----
-
-## Pregunta 39 (Escenario: Generación de código con Claude Code)
-
-**Situación:** Tu equipo creó una Skill `/migration` que genera archivos de migración de base de datos. Recibe el nombre de la migración a través de `$ARGUMENTS`. En producción observas tres problemas: (1) los desarrolladores a menudo ejecutan la Skill sin argumentos, lo que genera archivos con nombres deficientes; (2) la Skill a veces usa detalles del esquema de la base de datos provenientes de conversaciones previas no relacionadas; y (3) un desarrollador ejecutó accidentalmente una limpieza destructiva de tests porque la Skill tenía acceso amplio a herramientas.
-
-**¿Qué enfoque de configuración soluciona los tres problemas?**
-
-- A) Usar parámetros posicionales `$1` y `$2` en lugar de `$ARGUMENTS` para exigir entradas específicas, incluir referencias explícitas a archivos de esquema mediante la sintaxis `@` para controlar el contexto, y agregar una descripción en el frontmatter que advierta sobre operaciones destructivas.
-- B) Agregar `argument-hint` en el frontmatter para solicitar los parámetros requeridos, usar `context: fork` para aislar la ejecución, y restringir `allowed-tools` a operaciones de escritura de archivos. **[CORRECTO]**
-- C) Dividir en las Skills `/migration-create` y `/migration-apply`, agregar instrucciones de validación para solicitar el nombre de la migración si falta, y usar alcances distintos de `allowed-tools` para cada una.
-- D) Agregar instrucciones de validación en el SKILL.md de la Skill para asegurar que `$ARGUMENTS` sea un nombre válido, agregar indicaciones para ignorar el contexto de conversaciones previas, y listar las operaciones prohibidas que hay que evitar.
-
-**Por qué B:** Esto usa tres funciones de configuración separadas para abordar cada problema: `argument-hint` mejora el ingreso de argumentos y reduce los casos de argumentos faltantes, `context: fork` evita la filtración de contexto de conversaciones previas, y `allowed-tools` limita la Skill a operaciones seguras de escritura de archivos, evitando acciones destructivas.
-
----
-
-## Pregunta 40 (Escenario: Generación de código con Claude Code)
-
-**Situación:** Tu codebase tiene zonas con convenciones de codificación distintas: los componentes de React usan estilo funcional con hooks, los handlers de la API usan async/await con un manejo de errores específico, y los modelos de base de datos siguen el patrón repository. Los archivos de test están distribuidos por todo el codebase, junto al código que prueban (por ejemplo, `Button.test.tsx` junto a `Button.tsx`), y quieres que todos los tests sigan las mismas convenciones sin importar su ubicación.
-
-**¿Cuál es la forma con mejor soporte para garantizar que Claude aplique automáticamente las convenciones correctas al generar código?**
-
-- A) Poner todas las convenciones en el CLAUDE.md raíz bajo encabezados para cada área, y confiar en que Claude infiera qué sección aplica.
-- B) Crear Skills en `.claude/skills/` para cada tipo de código, incorporando las convenciones en cada SKILL.md.
-- C) Colocar un archivo CLAUDE.md separado en cada subdirectorio, con las convenciones de esa área.
-- D) Crear archivos de reglas bajo `.claude/rules/` con frontmatter YAML que especifique patrones glob, para aplicar las convenciones de forma condicional según la ruta del archivo. **[CORRECTO]**
-
-**Por qué D:** Los archivos de `.claude/rules/` con frontmatter YAML y patrones glob (por ejemplo, `**/*.test.tsx`, `src/api/**/*.ts`) permiten aplicar convenciones de forma determinística y basada en rutas, sin importar la estructura de directorios. Este es el enfoque con mejor soporte para patrones transversales como archivos de test distribuidos.
-
----
-
-## Pregunta 41 (Escenario: Generación de código con Claude Code)
-
-**Situación:** Quieres crear un slash command personalizado `/review` que ejecute el checklist estándar de revisión de código de tu equipo. Debe estar disponible para cada desarrollador cuando clone o actualice el repositorio.
-
-**¿Dónde deberías crear el archivo del comando?**
-
-- A) En `~/.claude/commands/`, en el directorio home de cada desarrollador.
-- B) En el repositorio del proyecto, bajo `.claude/commands/`. **[CORRECTO]**
-- C) En `.claude/config.json`, como un arreglo de comandos.
-- D) En el CLAUDE.md raíz del proyecto.
-
-**Por qué B:** Colocar los slash commands personalizados bajo `.claude/commands/` dentro del repositorio del proyecto garantiza que queden bajo control de versiones y disponibles automáticamente para cada desarrollador que clone o actualice el repo. Esta es la ubicación prevista para los slash commands personalizados a nivel de proyecto en Claude Code.
-
----
-
-## Pregunta 42 (Escenario: Generación de código con Claude Code)
-
-**Situación:** El CLAUDE.md de tu equipo creció hasta superar las 500 líneas, mezclando convenciones de TypeScript, guías de testing, patrones de API y procedimientos de deploy. A los desarrolladores les cuesta ubicar y actualizar las secciones correctas.
-
-**¿Qué enfoque admite Claude Code para organizar las instrucciones a nivel de proyecto en módulos temáticos enfocados?**
-
-- A) Definir un `.claude/config.yaml` que mapee patrones de archivos a secciones específicas dentro de CLAUDE.md.
-- B) Crear archivos Markdown separados en `.claude/rules/`, cada uno dedicado a un tema (por ejemplo, `testing.md`, `api-conventions.md`). **[CORRECTO]**
-- C) Dividir las instrucciones en archivos README.md dentro de los subdirectorios relevantes, que Claude carga automáticamente como instrucciones.
-- D) Crear múltiples archivos llamados CLAUDE.md en distintos niveles del árbol de directorios, cada uno sobrescribiendo las instrucciones del nivel superior.
-
-**Por qué B:** Claude Code admite un directorio `.claude/rules/` donde puedes crear archivos Markdown separados con guías temáticas (por ejemplo, `testing.md`, `api-conventions.md`), lo que permite a los equipos organizar conjuntos grandes de instrucciones en módulos enfocados y mantenibles.
-
----
-
-## Pregunta 43 (Escenario: Generación de código con Claude Code)
-
-**Situación:** Creas una Skill personalizada `/explore-alternatives` que tu equipo usa para hacer brainstorming y evaluar enfoques de implementación antes de elegir uno. Los desarrolladores reportan que, después de ejecutar la Skill, las respuestas posteriores de Claude quedan influenciadas por la discusión de alternativas —a veces haciendo referencia a enfoques rechazados o conservando contexto de exploración que interfiere con la implementación real.
-
-**¿Cómo deberías configurar esta Skill de la manera más eficaz?**
-
-- A) Usar el prefijo `!` en la Skill para ejecutar la lógica de exploración como un subproceso de bash.
-- B) Agregar `context: fork` en el frontmatter de la Skill. **[CORRECTO]**
-- C) Dividirla en dos Skills —`/explore-start` y `/explore-end`— para marcar los límites en los que se debe descartar el contexto de exploración.
-- D) Crear la Skill en `~/.claude/skills/` en lugar de `.claude/skills/`.
-
-**Por qué B:** `context: fork` ejecuta la Skill en un contexto de subagente aislado, de modo que las discusiones de exploración no contaminen el historial de la conversación principal. Esto evita que los enfoques rechazados y el contexto de brainstorming influyan en el trabajo de implementación posterior.
-
----
-
-## Pregunta 44 (Escenario: Generación de código con Claude Code)
-
-**Situación:** Tu equipo quiere agregar un servidor MCP de GitHub para buscar PRs y verificar el estado de CI desde Claude Code. Cada uno de los seis desarrolladores tiene su propio token de acceso personal de GitHub. Quieres tooling consistente en todo el equipo sin commitear credenciales al control de versiones.
-
-**¿Qué enfoque de configuración es más eficaz?**
-
-- A) Que cada desarrollador agregue el servidor en el scope de usuario mediante `claude mcp add --scope user`.
-- B) Crear un wrapper de servidor MCP que lea los tokens desde un archivo `.env` y haga de proxy para las llamadas a la API de GitHub, y luego agregar el wrapper al `.mcp.json` del proyecto.
-- C) Agregar el servidor al `.mcp.json` del proyecto usando sustitución de variables de entorno (`${GITHUB_TOKEN}`) para la autenticación, y documentar la variable de entorno requerida en el README del proyecto. **[CORRECTO]**
-- D) Configurar el servidor en scope de proyecto con un token placeholder, y luego indicarles a los desarrolladores que lo sobrescriban en su configuración local.
-
-**Por qué C:** Un `.mcp.json` de proyecto con sustitución de variables de entorno es el enfoque idiomático: brinda una única fuente de verdad, bajo control de versiones, para la configuración de MCP, mientras permite que cada desarrollador provea sus credenciales mediante variables de entorno. Documentar la variable facilita el onboarding sin commitear secretos.
-
----
-
-## Pregunta 45 (Escenario: Generación de código con Claude Code)
-
-**Situación:** Estás agregando wrappers de manejo de errores alrededor de llamadas a APIs externas en un codebase de 120 archivos. El trabajo tiene tres fases: (1) descubrir todos los call sites y sus patrones, (2) diseñar colaborativamente el enfoque de manejo de errores, y (3) implementar los wrappers de forma consistente. En la Fase 1, Claude genera una salida extensa que lista cientos de call sites con contexto, llenando rápidamente la ventana de contexto antes de que termine el descubrimiento.
-
-**¿Qué enfoque es más eficaz para completar la tarea manteniendo la consistencia de la implementación?**
-
-- A) Usar un subagente Explore para la Fase 1, de modo que aísle la salida extensa del descubrimiento y devuelva un resumen, y luego continuar las Fases 2 y 3 en la conversación principal. **[CORRECTO]**
-- B) Hacer todas las fases en la conversación principal, usando `/compact` periódicamente para reducir el uso de contexto a medida que se avanza por los archivos.
-- C) Cambiar a modo headless con `--continue`, pasando resúmenes explícitos de contexto entre llamadas batch para mantener la continuidad.
-- D) Definir el patrón de manejo de errores en CLAUDE.md, y luego procesar los archivos en batches a lo largo de múltiples sesiones, confiando en el archivo de memoria compartida para mantener la consistencia.
-
-**Por qué A:** Un subagente Explore aísla la salida extensa del descubrimiento en un contexto separado y devuelve solo un resumen conciso a la conversación principal. Esto preserva la ventana de contexto principal para las fases de diseño colaborativo e implementación consistente, donde el contexto retenido tiene más valor.
-
----
-
-## Escenario: Agente de atención al cliente
-
----
-
-## Pregunta 46 (Escenario: Agente de atención al cliente)
-
-**Situación:** Durante las pruebas, notas que el agente a menudo llama a `get_customer` cuando los usuarios preguntan sobre el estado de un pedido, aunque `lookup_order` sería más apropiado. ¿Qué deberías revisar primero para abordar este problema?
-
-**¿Qué deberías revisar primero?**
-
-- A) Implementar un clasificador de preprocesamiento que detecte solicitudes relacionadas con pedidos y las enrute directamente a `lookup_order`.
-- B) Reducir la cantidad de herramientas disponibles para el agente, para simplificar la elección.
-- C) Agregar ejemplos few-shot al system prompt que cubran todos los patrones posibles de solicitudes de pedidos, para mejorar la selección de herramientas.
-- D) Revisar las descripciones de las herramientas para asegurarse de que diferencien claramente el propósito de cada una. **[CORRECTO]**
-
-**Por qué D:** Las descripciones de las herramientas son el insumo principal que el modelo usa para decidir cuál llamar. Cuando un agente elige consistentemente la herramienta equivocada, el primer paso de diagnóstico es verificar que las descripciones separen con claridad el propósito y los límites de uso de cada herramienta.
-
----
-
-## Pregunta 47 (Escenario: Agente de atención al cliente)
-
-**Situación:** Tu agente maneja solicitudes de un solo problema con 94% de precisión (por ejemplo, “necesito un reembolso para el pedido #1234”). Pero cuando los clientes incluyen varios problemas en un mismo mensaje (por ejemplo, “necesito un reembolso para el pedido #1234 y también quiero actualizar la dirección de envío del pedido #5678”), la precisión en la selección de herramientas cae al 58%. El agente suele resolver solo uno de los problemas o mezcla parámetros entre las solicitudes. ¿Qué enfoque mejora de manera más eficaz la confiabilidad en solicitudes con múltiples problemas?
-
-**¿Qué enfoque es más eficaz?**
-
-- A) Implementar una capa de preprocesamiento que use una llamada al modelo separada para descomponer los mensajes con múltiples problemas en solicitudes individuales, manejar cada una de forma independiente y combinar los resultados.
-- B) Combinar herramientas relacionadas en menos herramientas universales.
-- C) Agregar ejemplos few-shot al prompt que demuestren el razonamiento correcto y la secuenciación de herramientas para solicitudes con múltiples problemas. **[CORRECTO]**
-- D) Implementar validación de respuestas que detecte respuestas incompletas y vuelva a instruir automáticamente al agente para que resuelva los problemas omitidos.
-
-**Por qué C:** Los ejemplos few-shot que demuestran el razonamiento correcto y la secuenciación de herramientas para solicitudes con múltiples problemas son lo más eficaz, porque el agente ya funciona bien con problemas individuales; lo que necesita es orientación sobre el patrón para descomponer y enrutar múltiples problemas manteniendo los parámetros separados.
-
----
-
-## Pregunta 48 (Escenario: Agente de atención al cliente)
-
-**Situación:** Los logs de producción muestran que, para solicitudes simples como “reembolso para el pedido #1234”, tu agente resuelve el problema en 3 o 4 llamadas a herramientas con un 91% de éxito. Pero para solicitudes complejas como “me cobraron dos veces, mi descuento no se aplicó y quiero cancelar”, el agente promedia más de 12 llamadas a herramientas con solo un 54% de éxito —a menudo investigando los problemas de forma secuencial y obteniendo datos redundantes del cliente para cada uno. ¿Qué cambio mejora de manera más eficaz el manejo de solicitudes complejas?
-
-**¿Qué cambio es más eficaz?**
-
-- A) Agregar puntos de verificación explícitos entre etapas, exigiendo que el agente registre el progreso después de resolver cada problema antes de pasar al siguiente.
-- B) Reducir la cantidad de herramientas combinando `get_customer`, `lookup_order` y las herramientas relacionadas con facturación en una sola herramienta `investigate_issue`.
-- C) Descomponer la solicitud en problemas separados, investigar cada uno en paralelo usando el contexto compartido del cliente, y luego sintetizar una resolución final. **[CORRECTO]**
-- D) Agregar ejemplos few-shot al system prompt que demuestren secuencias ideales de llamadas a herramientas para diversos escenarios de facturación con múltiples aristas.
-
-**Por qué C:** Descomponer en problemas separados e investigar en paralelo con contexto compartido del cliente resuelve los dos problemas clave: elimina la recuperación redundante de datos al reutilizar el contexto compartido entre problemas, y reduce el total de loops de llamadas a herramientas al paralelizar la investigación antes de sintetizar una única resolución.
-
----
-
-## Pregunta 49 (Escenario: Agente de atención al cliente)
-
-**Situación:** Tu agente logra un 55% de resolución en el primer contacto, muy por debajo de la meta del 80%. Los logs muestran que escala casos simples (reemplazos estándar por productos dañados con prueba fotográfica) mientras intenta manejar de forma autónoma situaciones complejas que requieren excepciones de política. ¿Cuál es la manera más eficaz de mejorar la calibración de la escalación?
-
-**¿Cuál es la manera más eficaz de mejorar la calibración de la escalación?**
-
-- A) Exigir que el agente autoevalúe su confianza en una escala del 1 al 10 antes de cada respuesta, y enrutar automáticamente a humanos cuando la confianza caiga por debajo de un umbral.
-- B) Desplegar un modelo clasificador separado, entrenado con tickets históricos, para predecir qué solicitudes necesitan escalación antes de que el agente principal empiece a procesarlas.
-- C) Agregar criterios explícitos de escalación al system prompt, con ejemplos few-shot que muestren cuándo escalar frente a cuándo resolver de forma autónoma. **[CORRECTO]**
-- D) Implementar análisis de sentimiento para determinar el nivel de frustración del cliente y escalar automáticamente al superar un umbral de sentimiento negativo.
-
-**Por qué C:** Los criterios explícitos de escalación con ejemplos few-shot abordan directamente la causa raíz: límites de decisión poco claros entre casos simples y complejos. Es la primera intervención más proporcional y eficaz, que le enseña al agente cuándo escalar y cuándo resolver de forma autónoma sin infraestructura adicional.
-
----
-
-## Pregunta 50 (Escenario: Agente de atención al cliente)
-
-**Situación:** Después de llamar a `get_customer` y `lookup_order`, el agente cuenta con todos los datos disponibles del sistema, pero aun así enfrenta incertidumbre. ¿Qué situación justifica más llamar a `escalate_to_human`?
-
-**¿Qué situación está más justificada para la escalación?**
-
-- A) Un cliente quiere cancelar un pedido que se envió ayer y llega mañana. El agente debería escalar porque el cliente podría cambiar de opinión después de recibir el paquete.
-- B) Un cliente afirma que no recibió un pedido, pero el rastreo muestra que fue entregado y firmado en su dirección hace tres días. El agente debería escalar porque presentar evidencia contradictoria podría dañar la relación con el cliente.
-- C) Un cliente solicita igualar el precio de un competidor. Tus políticas permiten ajustes de precio por bajas de precio en tu propio sitio dentro de los 14 días, pero no dicen nada sobre precios de la competencia. El agente debería escalar para que se interprete la política. **[CORRECTO]**
-- D) El mensaje de un cliente contiene tanto una pregunta de facturación como una devolución de producto. El agente debería escalar para que un humano coordine ambos problemas en una sola interacción.
-
-**Por qué C:** Este es un vacío real de política: las reglas de la empresa cubren las bajas de precio en el propio sitio, pero no contemplan igualar precios de la competencia. El agente no debe inventar política y debería escalar para que un humano determine cómo interpretar o extender las reglas existentes.
-
----
-
-## Pregunta 51 (Escenario: Agente de atención al cliente)
-
-**Situación:** Los logs de producción muestran que en el 12% de los casos tu agente omite `get_customer` y llama a `lookup_order` directamente usando solo el nombre proporcionado por el cliente, lo que a veces provoca cuentas mal identificadas y reembolsos incorrectos. ¿Qué cambio resuelve más eficazmente este problema de confiabilidad?
-
-**¿Qué cambio es más eficaz?**
-
-- A) Agregar ejemplos few-shot que muestren que el agente siempre llama primero a `get_customer`, incluso cuando los clientes proporcionan voluntariamente detalles del pedido.
-- B) Implementar un clasificador de enrutamiento que analice cada solicitud y habilite solo un subconjunto de herramientas apropiado para ese tipo de solicitud.
-- C) Agregar una precondición programática que bloquee `lookup_order` y `process_refund` hasta que `get_customer` devuelva un identificador de cliente verificado. **[CORRECTO]**
-- D) Reforzar el system prompt indicando que la verificación del cliente mediante `get_customer` es obligatoria antes de cualquier operación con pedidos.
-
-**Por qué C:** Una precondición programática ofrece una garantía determinista de que se respeta la secuencia requerida. Es el enfoque más eficaz porque elimina la posibilidad de omitir la verificación, sin importar el comportamiento del LLM.
-
----
-
-## Pregunta 52 (Escenario: Agente de atención al cliente)
-
-**Situación:** Las métricas de producción muestran que, al resolver disputas de facturación complejas o devoluciones de múltiples pedidos, los scores de satisfacción del cliente son un 15% más bajos que en los casos simples, incluso cuando la resolución es técnicamente correcta. El análisis de causa raíz muestra que el agente ofrece soluciones precisas pero explica el razonamiento de forma inconsistente: a veces omite detalles relevantes de política, otras veces omite información de plazos o próximos pasos. Los vacíos de contexto específicos varían caso por caso. Quieres mejorar la calidad de las soluciones sin agregar supervisión humana. ¿Qué enfoque es más eficaz?
-
-**¿Qué enfoque es más eficaz?**
-
-- A) Agregar una etapa de autocrítica en la que el agente evalúe la completitud de un borrador de respuesta, asegurándose de que resuelva el problema del cliente, incluya el contexto relevante y anticipe preguntas de seguimiento. **[CORRECTO]**
-- B) Agregar una etapa de confirmación en la que el agente pregunte “¿Esto resuelve por completo tu problema?” antes de cerrar el caso, permitiendo que los clientes soliciten información adicional si la necesitan.
-- C) Actualizar el modelo de Haiku a Sonnet para los casos complejos, enrutando según una métrica de complejidad definida.
-- D) Implementar ejemplos few-shot en el system prompt que muestren explicaciones completas para cinco tipos comunes de casos complejos, demostrando cómo incluir contexto de política, plazos y próximos pasos.
-
-**Por qué A:** Una etapa de autocrítica (el patrón evaluador-optimizador) aborda directamente la inconsistencia en la completitud de las explicaciones al obligar al agente a evaluar su propio borrador contra criterios concretos —como el contexto de política, los plazos y los próximos pasos— antes de presentarlo. Esto detecta vacíos específicos de cada caso sin necesidad de supervisión humana.
-
----
-
-## Pregunta 53 (Escenario: Agente de atención al cliente)
-
-**Situación:** Las métricas de producción muestran que tu agente promedia más de 4 loops de API por resolución. El análisis revela que Claude a menudo solicita `get_customer` y `lookup_order` en turnos secuenciales separados, incluso cuando ambos se necesitan desde el inicio. ¿Cuál es la forma más eficaz de reducir la cantidad de loops?
-
-**¿Cuál es la forma más eficaz de reducir los loops?**
-
-- A) Implementar ejecución especulativa que llame automáticamente a las herramientas que probablemente se necesiten, en paralelo con cualquier herramienta solicitada, y devuelva todos los resultados sin importar lo que se haya pedido.
-- B) Aumentar `max_tokens` para darle a Claude más margen para planificar y combinar de forma natural las solicitudes de herramientas.
-- C) Crear herramientas compuestas como `get_customer_with_orders` que agrupen combinaciones de búsqueda comunes en una sola llamada.
-- D) Indicarle a Claude en el prompt que agrupe las solicitudes de herramientas en un solo turno y devuelva todos los resultados juntos antes de la siguiente llamada a la API. **[CORRECTO]**
-
-**Por qué D:** Indicarle a Claude que agrupe las solicitudes de herramientas relacionadas en un solo turno aprovecha su capacidad nativa de solicitar varias herramientas a la vez. Esto corrige directamente el patrón de llamadas secuenciales con un cambio arquitectónico mínimo.
-
----
-
-## Pregunta 54 (Escenario: Agente de atención al cliente)
-
-**Situación:** Los logs de producción muestran un patrón: los clientes hacen referencia a montos específicos (por ejemplo, “el descuento del 15% que mencioné”), pero el agente responde con valores incorrectos. La investigación revela que esos detalles se mencionaron hace más de 20 turnos y quedaron condensados en resúmenes vagos como “se conversó sobre precios promocionales”. ¿Qué corrección es más eficaz?
-
-**¿Qué corrección es más eficaz?**
-
-- A) Aumentar el umbral de resumen del 70% al 85% para que las conversaciones tengan más margen antes de que se active el resumen.
-- B) Almacenar el historial completo de la conversación en un almacenamiento externo e implementar recuperación cuando el agente detecte referencias como “como mencioné”.
-- C) Extraer los datos transaccionales (montos, fechas, números de pedido) en un bloque persistente de “datos del caso” incluido en cada prompt, por fuera del historial resumido. **[CORRECTO]**
-- D) Revisar el prompt de resumen para que preserve explícitamente y de forma literal todos los números, porcentajes, fechas y expectativas expresadas por el cliente.
-
-**Por qué C:** El resumen pierde inherentemente detalles precisos. Extraer los datos transaccionales en un bloque estructurado de “datos del caso” por fuera del historial resumido preserva la información crítica, de modo que esté disponible de forma confiable en cada prompt sin importar cuántos turnos se hayan resumido.
-
----
-
-## Pregunta 55 (Escenario: Agente de atención al cliente)
-
-**Situación:** Tu herramienta `get_customer` devuelve todas las coincidencias al buscar por nombre. Actualmente, cuando hay varios resultados, Claude elige al cliente con el pedido más reciente, pero los datos de producción muestran que esto selecciona la cuenta incorrecta el 15% de las veces en coincidencias ambiguas. ¿Cómo deberías abordar esto?
-
-**¿Cómo deberías abordar esto?**
-
-- A) Implementar un sistema de scoring de confianza que actúe de forma autónoma por encima del 85% de confianza y solicite aclaración por debajo del umbral.
-- B) Indicarle a Claude que solicite un identificador adicional (correo electrónico, teléfono o número de pedido) cuando `get_customer` devuelva varias coincidencias, antes de realizar cualquier acción específica del cliente. **[CORRECTO]**
-- C) Modificar `get_customer` para que devuelva una sola coincidencia, la más probable, según un algoritmo de clasificación, eliminando la ambigüedad.
-- D) Agregar ejemplos few-shot al prompt que demuestren el razonamiento correcto y la secuencia de herramientas adecuada para coincidencias ambiguas.
-
-**Por qué B:** Pedirle al usuario un identificador adicional es la forma más confiable de resolver la ambigüedad, porque el usuario tiene conocimiento definitivo de su propia identidad. Un turno conversacional extra es un precio bajo a cambio de eliminar una tasa de error del 15% causada por elegir la cuenta incorrecta.
-
----
-
-## Pregunta 56 (Escenario: Agente de atención al cliente)
-
-**Situación:** Los logs de producción muestran un patrón consistente: cuando los clientes incluyen la palabra “cuenta” en su mensaje (por ejemplo, “quiero revisar mi cuenta por un pedido que hice ayer”), el agente llama primero a `get_customer` el 78% de las veces. Cuando los clientes formulan solicitudes similares sin la palabra “cuenta” (por ejemplo, “quiero revisar un pedido que hice ayer”), llama primero a `lookup_order` el 93% de las veces. Las descripciones de las herramientas son claras e inequívocas. ¿Cuál es la causa raíz más probable de esta discrepancia?
-
-**¿Cuál es la causa raíz más probable?**
-
-- A) El system prompt contiene instrucciones sensibles a palabras clave que orientan el comportamiento según términos como “cuenta”, generando patrones de selección de herramientas no deseados. **[CORRECTO]**
-- B) El entrenamiento base del modelo crea asociaciones entre la terminología de “cuenta” y las operaciones relacionadas con clientes, que anulan las descripciones de las herramientas.
-- C) El modelo necesita más datos de entrenamiento sobre mensajes con múltiples conceptos y debería ajustarse (fine-tuning) con ejemplos que contengan terminología tanto de cuenta como de pedido.
-- D) Las descripciones de las herramientas necesitan ejemplos negativos adicionales que especifiquen cuándo NO usar cada herramienta, para prevenir esta confusión inducida por palabras clave.
-
-**Por qué A:** El patrón sistemático impulsado por palabras clave (78% frente a 93%) indica fuertemente que existe lógica de enrutamiento explícita en el system prompt que reacciona a la palabra “cuenta” y orienta al agente hacia las herramientas relacionadas con clientes. Dado que las descripciones de las herramientas ya son claras, la discrepancia apunta a instrucciones a nivel de prompt que generan una orientación de comportamiento no deseada.
-
----
-
-## Pregunta 57 (Escenario: Agente de atención al cliente)
-
-**Situación:** Los logs de producción muestran que el agente suele llamar a `get_customer` cuando los usuarios preguntan sobre pedidos (por ejemplo, “revisa mi pedido #12345”) en lugar de llamar a `lookup_order`. Ambas herramientas tienen descripciones mínimas (“Obtiene información del cliente” / “Obtiene detalles del pedido”) y aceptan formatos de identificador de aspecto similar. ¿Cuál es el primer paso más eficaz para mejorar la confiabilidad de la selección de herramientas?
-
-**¿Cuál es el primer paso más eficaz?**
-
-- A) Implementar una capa de enrutamiento que analice la entrada del usuario antes de cada turno y preseleccione la herramienta correcta según las palabras clave y los patrones de ID detectados.
-- B) Combinar ambas herramientas en una sola `lookup_entity` que acepte cualquier identificador y decida internamente qué backend consultar.
-- C) Agregar ejemplos few-shot al system prompt que demuestren patrones correctos de selección de herramientas, con 5 a 8 ejemplos que enruten las consultas relacionadas con pedidos hacia `lookup_order`.
-- D) Ampliar la descripción de cada herramienta para incluir formatos de entrada, consultas de ejemplo, casos límite y límites que expliquen cuándo usarla frente a herramientas similares. **[CORRECTO]**
-
-**Por qué D:** Ampliar las descripciones de las herramientas con formatos de entrada, consultas de ejemplo, casos límite y límites claros corrige directamente la causa raíz: descripciones mínimas que no le dan al LLM suficiente información para distinguir herramientas similares. Es un primer paso de bajo esfuerzo y alto impacto que mejora el mecanismo principal que el LLM usa para seleccionar herramientas.
-
----
-
-## Pregunta 58 (Escenario: Agente de atención al cliente)
-
-**Situación:** Estás implementando el loop del agente para tu agente de soporte. Después de cada llamada a la API de Claude, debes decidir si continuar el loop (ejecutar las herramientas solicitadas y volver a llamar a Claude) o detenerlo (presentar la respuesta final al cliente). ¿Qué determina esta decisión?
-
-**¿Qué determina esta decisión?**
-
-- A) Revisar el campo `stop_reason` en la respuesta de Claude: continuar si es `tool_use` y detenerse si es `end_turn`. **[CORRECTO]**
-- B) Analizar el texto de Claude en busca de frases como “ya terminé” o “¿puedo ayudarte con algo más?”: las señales en lenguaje natural indican que la tarea se completó.
-- C) Establecer un número máximo de iteraciones (por ejemplo, 10 llamadas) y detenerse al alcanzarlo, sin importar si Claude indica que se necesita más trabajo.
-- D) Verificar si la respuesta contiene contenido de texto del asistente: si Claude generó texto explicativo, el loop debería terminar.
-
-**Por qué A:** `stop_reason` es la señal estructurada y explícita de Claude para controlar el loop: `tool_use` indica que Claude quiere ejecutar una herramienta y recibir los resultados, mientras que `end_turn` indica que Claude completó su respuesta y el loop debe terminar.
-
----
-
-## Pregunta 59 (Escenario: Agente de atención al cliente)
-
-**Situación:** Los logs de producción muestran que el agente interpreta mal las salidas de tus herramientas MCP: timestamps Unix de `get_customer`, fechas ISO 8601 de `lookup_order` y códigos de estado numéricos (1=pendiente, 2=enviado). Algunas herramientas son servidores MCP de terceros que no puedes modificar. ¿Qué enfoque de normalización de formato de datos es más fácil de mantener?
-
-**¿Qué enfoque es más fácil de mantener?**
-
-- A) Usar un hook PostToolUse para interceptar las salidas de las herramientas y aplicar transformaciones de formato antes de que el agente las procese. **[CORRECTO]**
-- B) Modificar las herramientas que controlas para que devuelvan formatos legibles por humanos y crear wrappers para las herramientas de terceros.
-- C) Crear una herramienta `normalize_data` que el agente llame después de cada recuperación de datos para transformar los valores.
-- D) Agregar documentación detallada de formato al system prompt explicando las convenciones de datos de cada herramienta.
-
-**Por qué A:** Un hook PostToolUse ofrece un punto centralizado y determinista para interceptar y normalizar todas las salidas de las herramientas —incluidos los datos de servidores MCP de terceros— antes de que el agente las procese. Es más fácil de mantener porque las transformaciones viven en código y se aplican de manera uniforme, en lugar de depender de la interpretación del LLM.
-
----
-
-## Pregunta 60 (Escenario: Agente de atención al cliente)
-
-**Situación:** Los logs de producción muestran que el agente a veces elige `get_customer` cuando `lookup_order` sería más apropiado, especialmente en consultas ambiguas como “necesito ayuda con mi compra reciente”. Decides agregar ejemplos few-shot al system prompt para mejorar la selección de herramientas. ¿Qué enfoque aborda el problema de forma más eficaz?
-
-**¿Qué enfoque es más eficaz?**
-
-- A) Agregar en cada descripción de herramienta indicaciones explícitas de “usar cuando” y “no usar cuando” que cubran los casos ambiguos.
-- B) Agregar ejemplos agrupados por herramienta: primero todos los escenarios de `get_customer` y luego todos los de `lookup_order`.
-- C) Agregar de 4 a 6 ejemplos enfocados en escenarios ambiguos, cada uno con la justificación de por qué se eligió una herramienta sobre otras alternativas plausibles. **[CORRECTO]**
-- D) Agregar de 10 a 15 ejemplos de solicitudes claras y no ambiguas que demuestren la elección correcta de herramienta para escenarios típicos de cada una.
-
-**Por qué C:** Enfocar los ejemplos few-shot en los escenarios ambiguos específicos donde ocurren los errores, con una justificación explícita de por qué una herramienta es preferible a las alternativas, le enseña al modelo el proceso de decisión comparativa necesario para los casos límite. Esto es más eficaz que ejemplos genéricos o reglas declarativas.
-
----
-
-## Pregunta 61 (Escenario: Patrones de arquitectura de IA conversacional)
-
-**Situación:** Tu herramienta `remove_team_member` usa un parámetro `dry_run: boolean` para previsualizar impactos antes de ejecutar. El monitoreo de producción muestra que el agente omite el paso de previsualización y llama directamente con `dry_run=false`. Necesitas garantizar que cada eliminación esté precedida por una previsualización que el usuario confirme explícitamente.
-
-**¿Cuál es el enfoque más confiable?**
-
-- A) Agregar validación en el servidor que permita `dry_run=false` solo cuando una llamada con `dry_run=true` con parámetros idénticos ocurrió en los últimos 60 segundos.
-- B) Anotar la herramienta como que requiere confirmación y configurar la capa de orquestación para solicitar aprobación del usuario antes de reenviar llamadas a herramientas anotadas.
-- C) Agregar instrucciones detalladas y ejemplos few-shot en la descripción de la herramienta exigiendo que el agente siempre llame primero con `dry_run=true` y espere la confirmación del usuario.
-- D) Reemplazar con dos herramientas: `preview_remove_member` devuelve detalles del impacto y un token de confirmación de uso único; `execute_remove_member` requiere ese token, vinculando la ejecución a la previsualización. **[CORRECTA]**
-
-**Por qué D:** El enfoque de vinculación por token hace arquitectónicamente imposible ejecutar sin una previsualización previa. La herramienta de ejecución literalmente requiere un token que solo la herramienta de previsualización puede generar. Es el único enfoque que aplica la restricción a nivel de código, no dependiendo del cumplimiento de instrucciones por el LLM (C), heurísticas de tiempo (A) o infraestructura de orquestación (B).
-
----
-
-## Pregunta 62 (Escenario: Patrones de arquitectura de IA conversacional)
-
-**Situación:** El monitoreo de producción muestra que tu herramienta `search_catalog` falla el 12% del tiempo: el 8% son tiempos de espera de red que tienen éxito al reintentarse, y el 4% son errores de sintaxis de consulta que nunca tienen éxito. Actualmente ambos tipos de error se devuelven de forma idéntica, causando reintentos desperdiciados.
-
-**¿Cómo deberías modificar el manejo de errores de la herramienta?**
-
-- A) Agregar ejemplos few-shot al prompt del sistema demostrando cómo distinguir errores de red de errores de sintaxis.
-- B) Aplicar lógica de reintento con retroceso exponencial uniformemente a todos los errores.
-- C) Implementar reintento automático con retroceso para tiempos de espera de red dentro de la herramienta; devolver errores de sintaxis inmediatamente con detalles de validación de parámetros. **[CORRECTA]**
-- D) Devolver todos los errores con un indicador booleano `retryable` y detalles del tipo de error.
-
-**Por qué C:** Manejar reintentos a nivel de la herramienta para errores transitorios es la abstracción correcta—la herramienta tiene conocimiento definitivo del tipo de error y puede implementar lógica de reintento determinista sin depender del agente para interpretar un indicador (D) o seguir instrucciones del prompt (A). El retroceso uniforme (B) desperdicia tiempo en errores de sintaxis que nunca tendrán éxito.
-
----
-
-## Pregunta 63 (Escenario: Patrones de arquitectura de IA conversacional)
-
-**Situación:** En varios turnos discutiendo estrategia de inversión, un usuario declaró "Tengo una tolerancia al riesgo muy baja" y luego "Quiero maximizar mis retornos." Ahora pregunta: "¿En qué debería invertir?"
-
-**¿Qué enfoque garantiza mejor que la recomendación se alinee con la prioridad real del usuario?**
-
-- A) Sacar a la luz la contradicción y pedir al usuario que aclare qué importa más. **[CORRECTA]**
-- B) Proporcionar recomendaciones separadas para ambos escenarios.
-- C) Proceder con la preferencia declarada más recientemente.
-- D) Recomendar una cartera equilibrada sin abordar el conflicto.
-
-**Por qué A:** Cuando las preferencias del usuario se contradicen directamente, sacar a la luz el conflicto y pedir aclaración es la única forma de garantizar que la recomendación se alinee con la verdadera intención del usuario. Maximizar retornos y tolerancia al riesgo baja son objetivos fundamentalmente incompatibles que requieren una decisión humana.
-
----
-
-## Pregunta 64 (Escenario: Patrones de arquitectura de IA conversacional)
-
-**Situación:** Los usuarios refinan preferencias de playlist a lo largo de múltiples turnos. Dos mensajes después de que un usuario dijo "Me encanta el jazz," Claude pregunta "¿Qué géneros disfrutas?"
-
-**¿Cuál es la causa más probable?**
-
-- A) Claude requiere una conexión a base de datos vectorial para mantener memoria de conversación.
-- B) La ventana de contexto del modelo ha sido excedida.
-- C) La API de Claude requiere un parámetro `session_id`.
-- D) Tu aplicación no está incluyendo mensajes anteriores en el array `messages`. **[CORRECTA]**
-
-**Por qué D:** Claude no tiene memoria del lado del servidor—cada llamada a la API es sin estado. Sin incluir el historial completo de conversación en el array `messages` de cada solicitud, Claude no tiene conocimiento de turnos anteriores. Las bases de datos vectoriales (A) y `session_id` (C) no son parte de la arquitectura de Claude; el desbordamiento de ventana de contexto (B) es imposible para intercambios de dos mensajes.
-
----
-
-## Pregunta 65 (Escenario: Patrones de arquitectura de IA conversacional)
-
-**Situación:** Después de una sesión de cocina de 40 minutos, la conversación alcanza 78,000 tokens. El historial incluye alergias, escalado de recetas, términos de cocina aclarados y discusión general. Debes reducir tokens preservando información importante.
-
-**¿Qué enfoque equilibra mejor la preservación con la reducción de tokens?**
-
-- A) Resumir todo el historial de conversación.
-- B) Conservar solo los 20,000 tokens más recientes.
-- C) Extraer datos estructurados críticos (alergias, cantidades, preferencias), resumir la discusión general y mantener los intercambios recientes literalmente. **[CORRECTA]**
-- D) Almacenar la conversación completa externamente y recuperar partes relevantes mediante búsqueda semántica.
-
-**Por qué C:** El enfoque híbrido preserva la información de mayor valor al menor costo. Los hechos críticos como alergias y cantidades de recetas se extraen en un bloque estructurado compacto (previniendo la pérdida de precisión que ocurre durante la resumición), la discusión general se resume, y los intercambios recientes se mantienen literalmente para la coherencia conversacional. Las opciones A y B arriesgan perder información dietética crítica; D es excesiva para una sola sesión de cocina.
-
----
-
-## Pregunta 66 (Escenario: Patrones de arquitectura de IA conversacional)
-
-**Situación:** Los usuarios reportan que durante conversaciones extendidas el asistente pierde el rastro de temas y preferencias anteriores. Tu implementación actual conserva solo los últimos 25 pares de mensajes.
-
-**¿Cuál es la solución más efectiva?**
-
-- A) Enfoque híbrido: resumir mensajes más antiguos mientras se mantienen los recientes literalmente. **[CORRECTA]**
-- B) Búsqueda de similitud vectorial sobre el historial completo de conversación.
-- C) Aumentar la ventana a 50 pares de mensajes.
-- D) Resumir mensajes eliminados en cada turno y anteponer el resumen acumulado.
-
-**Por qué A:** El enfoque híbrido aborda ambas dimensiones del problema: retener contexto reciente exacto (crítico para la coherencia conversacional) mientras se mantiene una representación comprimida de preferencias anteriores. Aumentar la ventana (C) simplemente retrasa el mismo problema. La búsqueda vectorial (B) puede perder contexto importante que no es semánticamente similar a la consulta actual.
-
----
-
-## Pregunta 67 (Escenario: Patrones de arquitectura de IA conversacional)
-
-**Situación:** Los usuarios reportan que la latencia aumenta y los costos suben cuando las conversaciones superan los 50 turnos.
-
-**¿Cuál es la causa principal?**
-
-- A) Todo el historial de conversación se incluye con cada solicitud a la API. **[CORRECTA]**
-- B) El modelo genera respuestas progresivamente más largas.
-- C) Las operaciones de base de datos se ralentizan a medida que crece el historial.
-- D) El modelo construye un perfil de usuario interno que requiere más procesamiento.
-
-**Por qué A:** La API de Claude es completamente sin estado—cada solicitud debe incluir el historial completo de conversación en el array `messages`. A medida que las conversaciones crecen, cada solicitud lleva más tokens, lo que aumenta directamente tanto la latencia de procesamiento como el costo. El modelo no mantiene ningún estado interno entre llamadas (D es falso).
-
----
-
-## Pregunta 68 (Escenario: Patrones de arquitectura de IA conversacional)
-
-**Situación:** Después de tres meses de sesiones semanales, el historial de conversación crece a 85,000 tokens. Cuando un usuario pregunta "¿Qué concluimos sobre el tema del aislamiento?", el asistente da respuestas genéricas en lugar de referenciar discusiones anteriores.
-
-**¿Cuál es el enfoque más efectivo?**
-
-- A) Truncamiento de ventana deslizante.
-- B) Resumición progresiva capturando conclusiones clave.
-- C) Embeddings semánticos con recuperación de intercambios relevantes. **[CORRECTA]**
-- D) Agregar etiquetas XML estructuradas marcando conclusiones de discusión.
-
-**Por qué C:** La búsqueda semántica sobre el historial de conversación es el único enfoque que escala a tres meses de discusión mientras puede sacar a la luz intercambios relevantes específicos a demanda. El truncamiento deslizante (A) descartaría la mayoría del historial. La resumición progresiva (B) comprime las discusiones en abstracciones que pierden las conclusiones específicas que los usuarios buscan.
-
----
-
-## Pregunta 69 (Escenario: Patrones de arquitectura de IA conversacional)
-
-**Situación:** Durante las pruebas de QA, Claude sigue las pautas del prompt del sistema durante los primeros 10–15 turnos, pero las respuestas posteriores se desvían. La conversación sigue dentro de los límites de tokens.
-
-**¿Cuál es la mejor solución?**
-
-- A) Mover las pautas de comportamiento al primer mensaje del usuario.
-- B) Iniciar una nueva conversación después de 20 turnos.
-- C) Insertar mensajes de rol de usuario reforzando las pautas en puntos de interrupción de la conversación. **[CORRECTA]**
-- D) Usar validación post-respuesta para regenerar respuestas no conformes.
-
-**Por qué C:** La inyección periódica de recordatorios de comportamiento combate directamente la deriva de instrucciones reestableciendo restricciones a intervalos regulares a medida que se acumula el historial. Mover las pautas al primer mensaje del usuario (A) reduce su autoridad. La validación post-respuesta (D) es correctiva en lugar de preventiva y añade latencia significativa.
-
----
-
-## Pregunta 70 (Escenario: Patrones de arquitectura de IA conversacional)
-
-**Situación:** Tu tutor de IA tiene un prompt del sistema de 2,800 tokens que define metodología de enseñanza y reglas de adaptación. Después de 12 turnos, el asistente comienza a ignorar los niveles de competencia.
-
-**¿Cuál es la corrección más efectiva?**
-
-- A) Inyectar recordatorios cada 4–5 turnos.
-- B) Reemplazar reglas verbosas con ejemplos few-shot que demuestren adaptación por nivel de competencia. **[CORRECTA]**
-- C) Colocar las reglas críticas al final del prompt del sistema.
-- D) Evaluar respuestas y regenerar si el nivel de dificultad no coincide.
-
-**Por qué B:** Un prompt del sistema de 2,800 tokens con reglas declarativas es vulnerable a la deriva porque las reglas abstractas requieren que el modelo razone sobre ellas en cada turno. Reemplazar reglas verbosas con ejemplos few-shot concretos que demuestran la adaptación correcta por nivel de competencia da al modelo patrones de comportamiento claros para seguir—esto se cumple más confiablemente a lo largo de muchos turnos que las instrucciones abstractas.
-
----
-
-## Pregunta 71 (Escenario: Patrones de arquitectura de IA conversacional)
-
-**Situación:** Tu asistente debe mantener un tono entusiasta, explicar su razonamiento y hacer preguntas aclaratorias. ¿Dónde deben definirse estas pautas de comportamiento?
-
-**¿Dónde deben definirse estas pautas de comportamiento?**
-
-- A) Antepuestas a cada mensaje del usuario.
-- B) En el prompt del sistema. **[CORRECTA]**
-- C) En el primer mensaje del asistente.
-- D) En variables de entorno.
-
-**Por qué B:** El prompt del sistema está específicamente diseñado para restricciones y pautas de comportamiento persistentes que aplican a lo largo de toda la conversación. Anteponer a cada mensaje del usuario (A) es sobrecarga redundante. El primer mensaje del asistente (C) es poco confiable porque el modelo puede desviarse de sus propias declaraciones anteriores. Las variables de entorno (D) no tienen efecto en el comportamiento del modelo.
-
----
-
-## Pregunta 72 (Escenario: Patrones de arquitectura de IA conversacional)
-
-**Situación:** Los usuarios reportan aperturas de respuesta repetitivas como "¡Claro!" y "¡Con gusto te ayudo!"
-
-**¿Cuál es el enfoque más efectivo?**
-
-- A) Anteponer un mensaje de asistente parcial con una apertura de respuesta directa. **[CORRECTA]**
-- B) Reducir la configuración de temperatura.
-- C) Post-procesar respuestas para eliminar saludos.
-- D) Agregar instrucciones al prompt del sistema para evitar esas frases.
-
-**Por qué A:** Prellenar la respuesta del asistente con el inicio de una respuesta directa previene los patrones de saludo a nivel de generación—el modelo continúa desde el prellenado en lugar de generar nuevas frases de apertura. Las instrucciones del prompt del sistema (D) pueden ayudar pero son menos confiables. El post-procesamiento (C) es una solución frágil. La temperatura (B) controla la aleatoriedad, no patrones de frases específicos.
-
----
-
-## Pregunta 73 (Escenario: Patrones de arquitectura de IA conversacional)
-
-**Situación:** Un webhook notifica a tu sistema que el paquete de un usuario ha sido enviado mientras el usuario está chateando activamente. Quieres que el asistente incorpore esto naturalmente en la siguiente respuesta.
-
-**¿Cuál es el mejor enfoque?**
-
-- A) Agregar el estado de envío al prompt del sistema.
-- B) Enviar un mensaje sintético de usuario inmediato.
-- C) Forzar al asistente a llamar a una herramienta de estado en cada turno.
-- D) Anteponer la actualización de estado como prefijo al siguiente mensaje del usuario. **[CORRECTA]**
-
-**Por qué D:** Prefijar la actualización de estado al siguiente mensaje del usuario inyecta contexto en tiempo real en un límite de conversación natural sin interrumpir el flujo. Modificar el prompt del sistema (A) requiere reconstruir la sesión. Un mensaje sintético de usuario (B) puede romper el flujo natural del diálogo. Forzar una llamada de herramienta en cada turno (C) es costoso cuando los eventos son raros.
-
----
-
-## Pregunta 74 (Escenario: Patrones de arquitectura de IA conversacional)
-
-**Situación:** Los usuarios frecuentemente envían solicitudes como "Reserva un lugar para la fiesta." El asistente hace 4+ preguntas aclaratorias, causando un 35% de abandono.
-
-**¿Qué enfoque mejora mejor el equilibrio?**
-
-- A) Proceder con valores predeterminados ocultos.
-- B) Hacer todas las preguntas aclaratorias en un mensaje compuesto.
-- C) Declarar suposiciones explícitamente y proceder invitando correcciones. **[CORRECTA]**
-- D) Usar un formulario de admisión estructurado.
-
-**Por qué C:** Declarar suposiciones explícitamente y proceder le da al usuario una respuesta inmediata y útil mientras preserva su capacidad de corregir suposiciones incorrectas. Los valores predeterminados ocultos (A) dejan al usuario sin saber qué se asumió. Una lista de preguntas compuesta (B) sigue demandando esfuerzo inicial del usuario. Un formulario estructurado (D) agrega más fricción, no menos.
-
----
-
-## Pregunta 75 (Escenario: Patrones de arquitectura de IA conversacional)
-
-**Situación:** Tu asistente usa un prompt del sistema con persona de contratista. Los turnos iniciales siguen las reglas, pero para el turno 7 el asistente da consejos genéricos. La longitud de conversación es solo 2,500 tokens.
-
-**¿Cuál es la causa más probable?**
-
-- A) Los prompts del sistema solo establecen el comportamiento inicial.
-- B) La atención del modelo se debilita a medida que se acumulan los turnos.
-- C) Las respuestas acumuladas del asistente diluyen la influencia del prompt del sistema. **[CORRECTA]**
-- D) El prompt del sistema solo se envía una vez.
-
-**Por qué C:** A medida que las respuestas del asistente se acumulan en el historial de conversación, la proporción de texto que refleja las restricciones de comportamiento del prompt del sistema disminuye en relación al cuerpo creciente de contenido generado por el asistente. El modelo cada vez más sigue el patrón de sus propias salidas anteriores en lugar de las instrucciones del prompt del sistema, compounding la deriva incluso en longitudes de token cortas.
-
----
-
-## Pregunta 76 (Escenario: Patrones de arquitectura de IA conversacional)
-
-**Situación:** Los usuarios hacen solicitudes vagas como "¿Puedes ayudar con el informe?" El asistente responde preguntando múltiples preguntas (¿qué informe? ¿qué ayuda? ¿cuál es el plazo?), causando un 40% de abandono.
-
-**¿Cuál es la mejor solución?**
-
-- A) Hacer suposiciones razonables, declararlas explícitamente y ofrecer ajustes. **[CORRECTA]**
-- B) Clasificar la ambigüedad con un modelo más pequeño antes de responder.
-- C) Usar interpretaciones predefinidas sin declarar suposiciones.
-- D) Limitar al asistente a una pregunta aclaratoria por turno.
-
-**Por qué A:** Proceder con suposiciones declaradas razonables elimina el intercambio de ida y vuelta por completo mientras mantiene al usuario informado y en control. Las interpretaciones silenciosas predefinidas (C) confunden a los usuarios cuando la respuesta no coincide con su intención. Un límite de una pregunta (D) sigue requiriendo turnos de ida y vuelta. Un modelo de clasificación más pequeño (B) agrega latencia y complejidad de infraestructura sin resolver el problema central de UX.
-
----
-
 # Ejercicios prácticos
 
 ## Ejercicio 1: Revisión de agentes y selección de herramientas
@@ -3323,7 +2059,7 @@ Cuando Edit falla por texto no único:
 **Objetivo:** Orquestación de agentes, propagación de errores, provenance, síntesis.
 
 **Tareas:**
-1. Coordinador con 2+ subagentes: búsqueda web, análisis de documentos
+1. Coordinador con 2+ subagentes (`allowedTools` incluye `"Agent"`, llamado `"Task"` en la guía de examen): búsqueda web, análisis de documentos
 2. Contexto explícito en prompts de subagentes
 3. Salida estructurada de subagentes: claim, source URL, fecha, confianza
 4. Simular timeout: coordinador recibe partial results, continúa
@@ -3338,11 +2074,11 @@ Cuando Edit falla por texto no único:
 
 | Tecnología | Aspectos clave |
 |---|---|
-| **Claude Agent SDK** | AgentDefinition, ciclos agentes, `stop_reason`, hooks (PostToolUse), generación de subagentes mediante Task, `allowedTools` |
+| **Claude Agent SDK** | AgentDefinition, ciclos agentes, `stop_reason`, hooks (PostToolUse), generación de subagentes mediante Task (ahora la herramienta Agent), `allowedTools` |
 | **Model Context Protocol (MCP)** | Servidores MCP, herramientas, recursos, `isError`, descripciones de herramientas, `.mcp.json`, variables de entorno |
-| **Claude Code** | Jerarquía CLAUDE.md, `.claude/rules/` con glob-patterns, `.claude/commands/`, `.claude/skills/` con SKILL.md, modo planificación, `/compact`, `--resume`, `fork_session` |
-| **Claude Code CLI** | `-p` / `--print` para modo no interactivo, `--output-format json`, `--json-schema` |
-| **Claude API** | `tool_use` con JSON-schemas, `tool_choice` ("auto"/"any"/fuerza), `stop_reason`, `max_tokens`, prompts del sistema |
+| **Claude Code** | Jerarquía CLAUDE.md, `.claude/rules/` con glob-patterns, `.claude/commands/`, `.claude/skills/` con SKILL.md, modo planificación, `/compact`, `--resume`, `fork_session`, reglas de permisos, hooks en la configuración, `REVIEW.md` |
+| **Claude Code CLI** | `-p` / `--print` para modo no interactivo, `--output-format json`, `--json-schema`, `--max-turns`, `--max-budget-usd`, `--system-prompt`, `--append-system-prompt`, `--fork-session` |
+| **Claude API** | `tool_use` con JSON-schemas, `tool_choice` ("auto"/"any"/fuerza/"none"), `stop_reason`, `max_tokens`, prompts del sistema |
 | **Message Batches API** | Ahorro del 50%, ventana hasta 24 horas, `custom_id`, sin tool calling multi-turn |
 | **JSON Schema** | Required vs optional, campos nullable, tipos enum, `"other"` + detail, modo estricto |
 | **Pydantic** | Validación de estructura, validadores personalizados, auto-generación de schema, ciclos validación/reintento |
@@ -3389,4 +2125,4 @@ Esta guía proporciona una base sólida para el examen Claude Certified Architec
 ---
 
 <!-- claude-guides-cta -->
-> **Practica en línea:** preguntas de práctica gratuitas y exámenes cronometrados para las cinco certificaciones de Claude en [claude-guides.com](https://claude-guides.com/es/) · [test práctico de 60 preguntas](https://claude-guides.com/practice/?lang=es#/ccar-f-practical)
+> **Practica en línea:** preguntas de práctica gratuitas y exámenes cronometrados para las cinco certificaciones de Claude en [claude-guides.com](https://claude-guides.com/es/?utm_source=github&utm_medium=study_guide&utm_campaign=guide_es)

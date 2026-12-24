@@ -9,20 +9,17 @@ For every guide_<lang>.md:
   - epub/guide_<lang>.epub is a valid EPUB container, every XHTML file parses,
     dc:language matches the guide, right-to-left guides are marked rtl, every
     heading is present and no raw ``` fence leaked into the text.
-For every exams/ccar-f/practical/questions.<lang>.json: anki/practical_test_<lang>.apkg
-holds one note per question. README.md and exams/**/*.md: every relative link points to an
+README.md and exams/**/*.md: every relative link points to an
 existing file and, for Markdown targets, an existing anchor.
 
-Usage: python3 utils/check_artifacts.py [--root DIR] [--only pdf,epub,anki,readme,markdown]
+Usage: python3 utils/check_artifacts.py [--root DIR] [--only pdf,epub,readme,markdown]
 Needs PyMuPDF for the PDF checks (pip install pymupdf).
 """
 import argparse
 import functools
 import json
 import re
-import sqlite3
 import sys
-import tempfile
 import unicodedata
 import zipfile
 from pathlib import Path
@@ -219,37 +216,6 @@ def check_epubs(root, guides, rep):
         rep.missing_headings(what, [h for h in heads if squash(h) not in flat], len(heads))
 
 
-def check_anki(root, rep):
-    for bank in sorted(root.glob("exams/ccar-f/practical/questions.*.json")):
-        lang = bank.name[len("questions."):-len(".json")]
-        apkg = root / "anki" / f"practical_test_{lang}.apkg"
-        what = apkg.relative_to(root).as_posix()
-        try:
-            expected = len(json.loads(bank.read_text(encoding="utf-8"))["questions"])
-        except (ValueError, KeyError) as e:
-            rep.fail(bank.name, f"unreadable: {e}")
-            continue
-        if not apkg.exists():
-            rep.fail(what, "missing")
-            continue
-        rep.checked += 1
-        try:
-            with zipfile.ZipFile(apkg) as z, tempfile.TemporaryDirectory() as tmp:
-                db = next((n for n in ("collection.anki21", "collection.anki2") if n in z.namelist()), None)
-                if not db:
-                    rep.fail(what, "no collection database inside")
-                    continue
-                z.extract(db, tmp)
-                con = sqlite3.connect(Path(tmp) / db)
-                notes = con.execute("select count(*) from notes").fetchone()[0]
-                con.close()
-        except (zipfile.BadZipFile, sqlite3.Error) as e:
-            rep.fail(what, f"unreadable: {e}")
-            continue
-        if notes != expected:
-            rep.fail(what, f"{notes} notes, but {bank.name} has {expected} questions")
-
-
 @functools.lru_cache(maxsize=None)
 def anchors(path):
     """Fragment ids a Markdown file defines: explicit id="..." and GitHub heading slugs."""
@@ -285,7 +251,7 @@ def check_readme(root, rep):
 def main(argv):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--root", default=".", type=Path)
-    ap.add_argument("--only", default="markdown,pdf,epub,anki,readme")
+    ap.add_argument("--only", default="markdown,pdf,epub,readme")
     args = ap.parse_args(argv)
     root, only = args.root.resolve(), set(args.only.split(","))
     guides = sorted(root.glob("guide_*.md"))
@@ -300,8 +266,6 @@ def main(argv):
         check_pdfs(root, guides, rep)
     if "epub" in only:
         check_epubs(root, guides, rep)
-    if "anki" in only:
-        check_anki(root, rep)
     if "readme" in only:
         check_readme(root, rep)
 

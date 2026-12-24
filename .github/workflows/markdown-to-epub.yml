@@ -39,6 +39,9 @@ jobs:
           export LC_ALL=C.UTF-8
           mkdir -p epub
           shopt -s nullglob nocaseglob
+          # Tag site links as coming from the EPUB (the Markdown says utm_source=github).
+          # Only this runner's copy changes: commit-generated.sh resets the tree before committing.
+          sed -i 's/utm_source=github/utm_source=epub/g' guide_*.md
           for file in guide_*.md; do
             echo "Processing $file"
             # Extract title from first H1 or filename

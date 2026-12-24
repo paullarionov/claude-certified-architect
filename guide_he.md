@@ -3,7 +3,7 @@
 ## מדריך לימוד (מבוסס על מדריך המבחן הרשמי)
 
 <!-- claude-guides-cta -->
-> **תרגלו אונליין:** שאלות תרגול בחינם ומבחנים עם הגבלת זמן לכל חמשת מבחני ההסמכה של Claude באתר [claude-guides.com](https://claude-guides.com/he/) · [מבחן מעשי של 60 שאלות](https://claude-guides.com/practice/?lang=he#/ccar-f-practical)
+> **תרגלו אונליין:** שאלות תרגול בחינם ומבחנים עם הגבלת זמן לכל חמשת מבחני ההסמכה של Claude באתר [claude-guides.com](https://claude-guides.com/he/?utm_source=github&utm_medium=study_guide&utm_campaign=guide_he)
 
 ---
 
@@ -36,7 +36,7 @@
 | סוג שאלה | בחירה מרובה (1 נכון מתוך 4) |
 | ניקוד | סולם 100–1000, ציון עובר **720** |
 | עונש על ניחוש | אין (תענו על כל שאלה!) |
-| תרחישים | 4 מתוך 8 אפשריים (בחירה אקראית) |
+| תרחישים | 4 מתוך 6 אפשריים (בחירה אקראית) |
 
 ---
 
@@ -72,12 +72,6 @@
 ### תרחיש 6: חילוץ נתונים מובנים
 המערכת מחלצת מידע ממסמכים לא-מובנים, מאמתת פלט מול JSON schema ושומרת על דיוק גבוה. עליה לטפל נכון במקרי קצה.
 
-### תרחיש 7: דפוסי ארכיטקטורת AI שיחתי
-אתם מתכננים מערכות שיחה רב-תורניות שמכסות ניהול חלון הקשר, התמדה של הוראות בין תורים, אסטרטגיות זיכרון, עיצוב כלים לביצוע בטוח, וטיפול בקלט משתמש דו-משמעי או סותר.
-
-### תרחיש 8: כלי AI סוכניים *(תוכן חסר — עזרו לנו להשלים!)*
-תרחיש זה דווח על ידי נבחנים אך טרם כוסה במדריך.
-
 ---
 
 # תיעוד רשמי
@@ -85,16 +79,16 @@
 | משאב | כתובת |
 |---|---|
 | **Claude API — Messages** | https://platform.claude.com/docs/en/api/messages |
-| **Claude API — Tool Use** | https://platform.claude.com/docs/en/build-with-claude/tool-use |
-| **Claude API — Message Batches** | https://platform.claude.com/docs/en/build-with-claude/message-batches |
-| **Claude Agent SDK — Overview** | https://platform.claude.com/docs/en/agent-sdk/overview |
-| **Claude Agent SDK — Hooks** | https://platform.claude.com/docs/en/agent-sdk/hooks |
-| **Claude Agent SDK — Subagents** | https://platform.claude.com/docs/en/agent-sdk/subagents |
-| **Claude Agent SDK — Sessions** | https://platform.claude.com/docs/en/agent-sdk/sessions |
+| **Claude API — Tool Use** | https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview |
+| **Claude API — Message Batches** | https://platform.claude.com/docs/en/build-with-claude/batch-processing |
+| **Claude Agent SDK — Overview** | https://code.claude.com/docs/en/agent-sdk/overview |
+| **Claude Agent SDK — Hooks** | https://code.claude.com/docs/en/agent-sdk/hooks |
+| **Claude Agent SDK — Subagents** | https://code.claude.com/docs/en/agent-sdk/subagents |
+| **Claude Agent SDK — Sessions** | https://code.claude.com/docs/en/agent-sdk/sessions |
 | **Model Context Protocol (MCP)** | https://modelcontextprotocol.io/ |
-| **MCP — Tools** | https://modelcontextprotocol.io/docs/concepts/tools |
-| **MCP — Resources** | https://modelcontextprotocol.io/docs/concepts/resources |
-| **MCP — Servers** | https://modelcontextprotocol.io/docs/concepts/servers |
+| **MCP — Tools** | https://modelcontextprotocol.io/specification/2026-07-28/server/tools |
+| **MCP — Resources** | https://modelcontextprotocol.io/specification/2026-07-28/server/resources |
+| **MCP — Servers** | https://modelcontextprotocol.io/docs/learn/server-concepts |
 | **Claude Code — Documentation** | https://code.claude.com/docs/en/overview |
 | **Claude Code — CLAUDE.md and Memory** | https://code.claude.com/docs/en/memory |
 | **Claude Code — Skills (incl. slash commands)** | https://code.claude.com/docs/en/skills |
@@ -140,7 +134,7 @@
 ```
 
 **שדות מפתח:**
-- `model` — בחירת מודל (`claude-opus-4-6`, `claude-sonnet-4-6`, `claude-haiku-4-5`)
+- `model` — בחירת מודל (`claude-opus-5-6`, `claude-sonnet-5-6`, `claude-haiku-5-5`)
 - `max_tokens` — מספר טוקנים מקסימלי בתגובה
 - `system` — system prompt (מגדיר התנהגות המודל)
 - `messages` — היסטוריית שיחה (**חובה לשלוח את ההיסטוריה המלאה** כדי לשמור על קוהרנטיות)
@@ -187,6 +181,9 @@
 | `"tool_use"` | המודל רוצה לקרוא לכלי | הריצו את הכלי והחזירו תוצאה |
 | `"max_tokens"` | הגעתם לגבול טוקנים | התגובה קטומה; ייתכן שצריך להגדיל גבול |
 | `"stop_sequence"` | נתקלתם ב-stop sequence | טפלו לפי לוגיקת האפליקציה |
+| `"pause_turn"` | כלי שרת ארוך-ריצה השהה את התור | שלחו את התגובה בחזרה כמו שהיא כדי ש-Claude ימשיך |
+| `"refusal"` | מסווגי הבטיחות דחו את הבקשה | אל תנסו שוב עם אותו קלט; בדקו את `stop_details` |
+| `"model_context_window_exceeded"` | חלון ההקשר התמלא | קצצו או סכמו את ההקשר, ואז המשיכו |
 
 במערכות סוכן `"tool_use"` ו-`"end_turn"` הם החשובים ביותר — הם שולטים בלולאת הסוכן.
 
@@ -220,7 +217,7 @@
 
 # פרק 2: Tools ו-`tool_use`
 
-> תיעוד: [Tool Use](https://platform.claude.com/docs/en/build-with-claude/tool-use)
+> תיעוד: [Tool Use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview)
 
 ## 2.1 מה זה `tool_use`
 
@@ -272,10 +269,13 @@
 **תרחישים חשובים:**
 - `tool_choice: "any"` + מספר כלי חילוץ → המודל בוחר את המתאים ביותר אבל אתם עדיין מקבלים פלט מובנה
 - בחירה כפויה → כשחייבים להבטיח פעולה ראשונה מסוימת (למשל `extract_metadata` לפני העשרה)
+- `{"type": "none"}` → הכלים נשארים מוגדרים אבל המודל עונה בטקסט
+
+> **הערה (תיעוד עדכני):** הבחינה בודקת את `auto`, `any` ובחירה כפויה כמתואר למעלה. במודלים החדשים ביותר (Claude Opus 5.6/5.5, Sonnet 5.6/5.5, Fable 5.2/5.1) ה-API דוחה את `any` ואת `tool` הכפוי עם שגיאת 400; שם מקבלים פלט מובנה מובטח מכלים עם `strict: true` או מ-`output_config.format`.
 
 ## 2.4 JSON Schemas לפלט מובנה
 
-שימוש ב-`tool_use` עם JSON schemas הוא הדרך **האמינה ביותר** לקבל פלט מובנה מ-Claude. הוא:
+שימוש ב-`tool_use` עם JSON schemas הוא הדרך **האמינה ביותר** לקבל פלט מובנה מ-Claude. עם `strict: true` על הכלי (או JSON outputs דרך `output_config.format`) הוא:
 - מבטיח JSON תקין מבחינה תחבירית (אין סוגריים חסרים, פסיקים מיותרים)
 - אוכף את המבנה הנדרש (שדות required נוכחים)
 - **לא** מבטיח נכונות סמנטית (ערכים עדיין יכולים להיות שגויים)
@@ -300,14 +300,14 @@
     },
     "confidence": {
       "type": "number",
-      "minimum": 0,
-      "maximum": 1
+      "description": "0 to 1"
     },
     "optional_field": {
       "type": ["string", "null"],
       "description": "Null if the information was not found in the source"
     }
   },
+  "additionalProperties": false,
   "required": ["category", "severity"]
 }
 ```
@@ -329,7 +329,7 @@
 
 # פרק 3: Claude Agent SDK — בניית מערכות סוכן
 
-> תיעוד: [Agent SDK](https://platform.claude.com/docs/en/agent-sdk/overview) | [Hooks](https://platform.claude.com/docs/en/agent-sdk/hooks) | [Subagents](https://platform.claude.com/docs/en/agent-sdk/subagents) | [Sessions](https://platform.claude.com/docs/en/agent-sdk/sessions)
+> תיעוד: [Agent SDK](https://code.claude.com/docs/en/agent-sdk/overview) | [Hooks](https://code.claude.com/docs/en/agent-sdk/hooks) | [Subagents](https://code.claude.com/docs/en/agent-sdk/subagents) | [Sessions](https://code.claude.com/docs/en/agent-sdk/sessions)
 
 ## 3.1 מהי לולאת סוכן (Agentic Loop)
 
@@ -358,20 +358,19 @@
 `AgentDefinition` הוא אובייקט הגדרת הסוכן ב-Claude Agent SDK:
 
 ```python
-agent = AgentDefinition(
-    name="customer_support",
+customer_support_agent = AgentDefinition(
     description="Handles customer requests for returns and order issues",
-    system_prompt="You are a customer support agent...",
-    allowed_tools=["get_customer", "lookup_order", "process_refund", "escalate_to_human"],
-    # For a coordinator:
-    # allowed_tools=["Task", "get_customer", ...]
+    prompt="You are a customer support agent...",
+    tools=["mcp__support__get_customer", "mcp__support__lookup_order",
+           "mcp__support__process_refund", "mcp__support__escalate_to_human"],
 )
+options = ClaudeAgentOptions(agents={"customer_support": customer_support_agent})
 ```
 
 **פרמטרים מרכזיים:**
-- `name` / `description` — זיהוי ותיאור הסוכן
-- `system_prompt` — system prompt עם הוראות
-- `allowed_tools` — רשימת הכלים המותרים (עקרון הרשאה מינימלית)
+- `description` — זיהוי ותיאור הסוכן
+- `prompt` — system prompt עם הוראות
+- `tools` — רשימת הכלים המותרים (עקרון הרשאה מינימלית)
 
 ## 3.3 Hub-and-Spoke: מתאם ותת-סוכנים
 
@@ -402,10 +401,13 @@ agent = AgentDefinition(
 
 תת-סוכנים נוצרים דרך הכלי `Task`:
 
+> **הערה (תיעוד עדכני):** ב-Claude Code v2.1.63 שונה שם הכלי ל-`Agent`, וגם ה-Agent SDK משתמש ב-`Agent`. מדריך המבחן עדיין קורא לו `Task`, אז צפו לשם הזה במבחן.
+
 ```python
-# The coordinator's allowedTools must include "Task"
-coordinator_agent = AgentDefinition(
-    allowed_tools=["Task", "get_customer"]
+# The coordinator's allowedTools must include "Agent" ("Task" in the exam guide and before Claude Code v2.1.63)
+options = ClaudeAgentOptions(
+    allowed_tools=["Agent", "mcp__support__get_customer"],
+    agents={"customer_support": customer_support_agent},
 )
 ```
 
@@ -440,21 +442,32 @@ Hooks מאפשרים יירוט וטרנספורמציה בנקודות ספצי
 
 ```python
 # Example: normalize date formats from different MCP tools
-@hook("PostToolUse")
-def normalize_dates(tool_result):
+async def normalize_dates(input_data, tool_use_id, context):
     # Convert Unix timestamp -> ISO 8601
     # Convert "Mar 5, 2025" -> "2025-03-05"
-    return normalized_result
+    normalized = normalize(input_data["tool_response"])
+    return {"hookSpecificOutput": {"hookEventName": "PostToolUse",
+                                   "updatedToolOutput": normalized}}
+
+options = ClaudeAgentOptions(hooks={"PostToolUse": [
+    HookMatcher(matcher="^mcp__", hooks=[normalize_dates])]})
 ```
 
 **Hook ליירוט קריאות יוצאות** חוסם פעולות שמפרות מדיניות:
 
 ```python
 # Example: block refunds above $500
-@hook("PreToolUse")
-def enforce_refund_limit(tool_call):
-    if tool_call.name == "process_refund" and tool_call.args.amount > 500:
-        return redirect_to_escalation(tool_call)
+async def enforce_refund_limit(input_data, tool_use_id, context):
+    if input_data["tool_input"].get("amount", 0) > 500:
+        return {"hookSpecificOutput": {
+            "hookEventName": "PreToolUse",
+            "permissionDecision": "deny",
+            "permissionDecisionReason": "Refunds above $500 go to escalate_to_human",
+        }}
+    return {}
+
+options = ClaudeAgentOptions(hooks={"PreToolUse": [
+    HookMatcher(matcher="mcp__support__process_refund", hooks=[enforce_refund_limit])]})
 ```
 
 **הבדל מרכזי: hooks מול הוראות בפרומפט**
@@ -469,7 +482,7 @@ def enforce_refund_limit(tool_call):
 
 # פרק 4: Model Context Protocol (MCP)
 
-> תיעוד: [MCP](https://modelcontextprotocol.io/) | [Tools](https://modelcontextprotocol.io/docs/concepts/tools) | [Resources](https://modelcontextprotocol.io/docs/concepts/resources) | [Servers](https://modelcontextprotocol.io/docs/concepts/servers)
+> תיעוד: [MCP](https://modelcontextprotocol.io/) | [Tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) | [Resources](https://modelcontextprotocol.io/specification/2026-07-28/server/resources) | [Servers](https://modelcontextprotocol.io/docs/learn/server-concepts)
 
 ## 4.1 מה זה MCP
 
@@ -494,18 +507,15 @@ Model Context Protocol (MCP) הוא פרוטוקול פתוח לחיבור מע�
 {
   "mcpServers": {
     "github": {
-      "command": "npx",
-      "args": ["-y", "@modelcontextprotocol/server-github"],
-      "env": {
-        "GITHUB_TOKEN": "${GITHUB_TOKEN}"
+      "type": "http",
+      "url": "https://api.githubcopilot.com/mcp/",
+      "headers": {
+        "Authorization": "Bearer ${GITHUB_TOKEN}"
       }
     },
-    "jira": {
-      "command": "npx",
-      "args": ["-y", "mcp-server-jira"],
-      "env": {
-        "JIRA_TOKEN": "${JIRA_TOKEN}"
-      }
+    "atlassian": {
+      "type": "http",
+      "url": "https://mcp.atlassian.com/v2/mcp"
     }
   }
 }
@@ -514,6 +524,7 @@ Model Context Protocol (MCP) הוא פרוטוקול פתוח לחיבור מע�
 **נקודות מפתח:**
 - `.mcp.json` נשמר בשורש הפרויקט ומנוהל ב-VCS
 - משתני סביבה (`${GITHUB_TOKEN}`) משמשים לסודות — הטוקנים עצמם לא מוקמטים
+- שרת Atlassian (Jira, Confluence) לא צריך טוקן בקובץ — כל אחד מתחבר ב-OAuth דרך `/mcp`
 - זמין לכל תורמי הפרויקט
 
 **הגדרת משתמש (`~/.claude.json`)** — לשרתים אישיים/ניסיוניים:
@@ -534,7 +545,10 @@ Model Context Protocol (MCP) הוא פרוטוקול פתוח לחיבור מע�
 ```json
 {
   "isError": true,
-  "content": {
+  "content": [
+    {"type": "text", "text": "The service is temporarily unavailable. Timeout while calling the orders API. order_id=12345"}
+  ],
+  "structuredContent": {
     "errorCategory": "transient",
     "isRetryable": true,
     "message": "The service is temporarily unavailable. Timeout while calling the orders API.",
@@ -549,7 +563,7 @@ Model Context Protocol (MCP) הוא פרוטוקול פתוח לחיבור מע�
 ```json
 {
   "isError": true,
-  "content": "Operation failed"
+  "content": [{"type": "text", "text": "Operation failed"}]
 }
 ```
 
@@ -610,7 +624,7 @@ Project overview is in @README.md and dependencies are in @package.json
 - השתמשו ב-`@` מיד לפני נתיב הקובץ (בלי רווח)
 - נתמכים נתיבים יחסיים ומוחלטים
 - נתיבים יחסיים נפתרים יחסית לקובץ שמכיל את היבוא
-- עומק קינון מקסימלי של יבוא הוא 5
+- קבצים מיובאים יכולים לייבא קבצים אחרים, עד עומק של ארבע קפיצות
 
 זה מונע כפילויות ומאפשר לכל חבילה לכלול רק סטנדרטי רלוונטיים.
 
@@ -648,7 +662,7 @@ Do not mock the database—use a test database.
 ```
 
 **איך זה עובד:**
-- כלל נטען **רק** כש-Claude Code עורך קובץ שמתאים לתבנית `paths`
+- כלל נטען **רק** כש-Claude קורא, כותב או עורך קובץ שמתאים לתבנית `paths`
 - זה חוסך הקשר וטוקנים — כללים לא-רלוונטיים לא נטענים
 - תבניות glob מאפשרות להחיל מוסכמות לפי סוג קובץ ללא תלות במיקום (אידיאלי לבדיקות פזורות)
 
@@ -709,6 +723,8 @@ Output a report on dependencies and architectural patterns.
 | `allowed-tools` | מגביל אילו כלים זמינים (אבטחה — למשל ה-skill לא יכול למחוק קבצים אם לא הותר) |
 | `argument-hint` | רמז שמבקש ארגומנט בעת הפעלה ללא פרמטרים |
 
+> **הערה (תיעוד עדכני):** ב-Claude Code כיום `allowed-tools` מאשר מראש את הכלים הרשומים (בלי בקשת הרשאה בזמן שה-skill רץ) ואינו מסיר כלים אחרים; כדי לחסום כלים, השתמשו ב-`disallowed-tools` או בכלל deny בהגדרות (5.11). `argument-hint` הוא הרמז שמוצג בהשלמה האוטומטית, למשל `[directory]`.
+
 **מתי skill לעומת CLAUDE.md:**
 - **Skill** — הפעלה on-demand למשימה ספציפית (review, ניתוח, יצירה)
 - **CLAUDE.md** — סטנדרטי ומוסכמות כלליים שטעונים תמיד
@@ -756,8 +772,9 @@ Output a report on dependencies and architectural patterns.
 ## 5.8 הפקודה `/memory`
 
 `/memory` היא פקודה מובנית לניהול זיכרון בין סשנים:
-- פותחת את הקובץ `CLAUDE.md` לעריכה, מאפשרת לשמור הערות, העדפות והקשר
-- מידע נמשך בין סשנים ונטען אוטומטית בהפעלה
+- מציגה את `CLAUDE.md`, `CLAUDE.local.md` ושאר קובצי הזיכרון שלכם בהיקפי המשתמש והפרויקט; בחרו אחד כדי לפתוח אותו בעורך (קובץ שעדיין לא קיים נוצר)
+- מאפשרת גם להפעיל או לכבות את ה-auto memory, ופותחת את ההערות ש-Claude שמר שם
+- מה שתשמרו בקבצים האלה נטען אוטומטית בתחילת כל סשן
 - שימושית לשמירת מוסכמות פרויקט, העדפות משתמש, פקודות בשימוש תכוף, והקשר עבודה נוכחי
 - חלופה להסבר חוזר של אותן הוראות בכל סשן
 
@@ -776,12 +793,27 @@ claude -p "Analyze this pull request for security issues"
 **פלט מובנה ל-CI:**
 
 ```bash
-claude -p "Review this PR" --output-format json --json-schema '{"type":"object",...}'
+claude -p "Review this PR" --output-format json \
+  --json-schema '{"type":"object","properties":{"findings":{"type":"array","items":{"type":"string"}}},"required":["findings"]}'
 ```
 
 - `--output-format json` — פלט ב-JSON
 - `--json-schema` — אימות פלט מול סכמה
 - ניתן לפרסר את התוצאה כדי לפרסם הערות inline על ה-PR אוטומטית
+- ה-JSON המאומת נמצא בשדה `structured_output` של התוצאה
+
+**מגבלות ופרומפטים להרצות ללא השגחה:**
+
+```bash
+claude -p "Review this PR" --max-turns 5 --max-budget-usd 2 \
+  --append-system-prompt "Report only security and correctness issues"
+```
+
+- `--max-turns` — מגביל את מספר התורות האגנטיים (במצב print בלבד)
+- `--max-budget-usd` — עוצר את ההרצה כשההוצאה המוערכת מגיעה לסכום (במצב print בלבד)
+- `--system-prompt` מחליף את כל ה-system prompt ברירת המחדל; `--append-system-prompt` מוסיף אליו ושומר על ההוראות המובנות של Claude Code, ובדרך כלל זו הבחירה הבטוחה יותר ב-CI
+
+**`REVIEW.md`** מכיל הוראות מאגר ל-code review בלבד: מה לסמן ומה לדלג. Code Review קורא אותו מענף הבסיס, לעולם לא מהשינויים של ה-pull request עצמו, כך ש-pull request לא יכול לשכתב את כללי ה-review של עצמו. מוסכמות כלליות נשארות ב-CLAUDE.md.
 
 **בידוד הקשר של סשן:**
 אותו סשן Claude שייצר קוד הוא לרוב פחות אפקטיבי בסקירתו (המודל שומר את הקשר השיקול שלו ופחות סביר שיאתגר את ההחלטות של עצמו). השתמשו ב-instance עצמאי ל-review.
@@ -815,11 +847,56 @@ Redux            Context API
 - שני ה-forks יורשים הקשר עד נקודת ההסתעפות
 - אחרי כן הם מתפצלים עצמאית
 - שימושי להשוואת גישות או בדיקת אסטרטגיות
+- `fork_session=True` היא האפשרות ב-Agent SDK; ב-CLI אותו דבר נעשה עם `claude --resume investigation-auth-bug --fork-session`
 
 **מתי להתחיל סשן חדש במקום להמשיך:**
 - תוצאות הכלים מיושנות (קבצים השתנו)
 - עבר הרבה זמן וההקשר ירד באיכותו
 - עדיף להתחיל מחדש עם "הנה סיכום קצר של מה שמצאנו: ..." במקום להמשיך עם נתוני כלי ישנים
+
+## 5.11 כללי הרשאות ו-Hooks
+
+היכן כלל צריך לשבת תלוי עד כמה בקפדנות הוא חייב להתקיים:
+
+| מה צריך | איפה זה יושב | למה |
+|---|---|---|
+| העדפה ("העדיפו pnpm", "שמרו על פונקציות קטנות") | CLAUDE.md | הנחיה שהמודל עוקב אחריה; שום דבר לא אוכף אותה |
+| איסור ("לעולם אל תקראו את `.env`", "בלי `git push`") | כלל הרשאה בהגדרות | Claude Code בודק אותו לפני שהכלי רץ |
+| פעולה שחייבת לרוץ בכל פעם (עיצוב קוד אחרי כל עריכה) | Hook | רץ בכל אירוע תואם, מה שלא יחליט המודל |
+
+**כללי הרשאות** נמצאים ב-`.claude/settings.json` (משותף עם הצוות), ב-`.claude/settings.local.json` (אישי, לא נכנס לקומיט) או ב-`~/.claude/settings.json` (כל הפרויקטים שלכם):
+
+```json
+{
+  "permissions": {
+    "allow": ["Bash(npm run test *)"],
+    "ask": ["Bash(git push *)"],
+    "deny": ["Read(./.env)", "Bash(curl *)"]
+  }
+}
+```
+
+- הכללים נבדקים בסדר deny, אחר כך ask, אחר כך allow; ההתאמה הראשונה קובעת
+- כלל allow צר יותר לא יכול ליצור חריגה מכלל deny רחב
+- גם hook מסוג PreToolUse שעונה "allow" לא עוקף כלל deny תואם
+
+באותם קבצי הגדרות, **Hooks** מריצים פקודה באירוע במחזור החיים:
+
+```json
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [{ "type": "command", "command": "./scripts/format-changed.sh" }]
+      }
+    ]
+  }
+}
+```
+
+- האירועים זהים ל-Hooks של Agent SDK (3.5): `PreToolUse`, `PostToolUse` ואחרים, ומוגדרים בהגדרות במקום בקוד
+- פקודת hook (command hook) מסוג `PreToolUse` חוסמת קריאה ביציאה עם קוד 2 (ה-stderr שלה עובר ל-Claude) או בהדפסת JSON עם `"permissionDecision": "deny"`
 
 ---
 
@@ -1039,7 +1116,7 @@ Pydantic היא ספריית Python לאימות נתונים מבוסס-סכמ�
 
 # פרק 7: Message Batches API
 
-> תיעוד: [Message Batches](https://platform.claude.com/docs/en/build-with-claude/message-batches)
+> תיעוד: [Message Batches](https://platform.claude.com/docs/en/build-with-claude/batch-processing)
 
 ## 7.1 סקירה
 
@@ -1339,15 +1416,15 @@ Status: Pending manager approval
 
 ```python
 # PostToolUse hook: keep only relevant fields
-@hook("PostToolUse", tool="lookup_order")
-def trim_order_fields(result):
-    return {
-        "order_id": result["order_id"],
-        "status": result["status"],
-        "total": result["total"],
-        "items": result["items"],
-        "return_eligible": result["return_eligible"]
-    }
+async def trim_order_fields(input_data, tool_use_id, context):
+    result = json.loads(input_data["tool_response"])
+    keep = ("order_id", "status", "total", "items", "return_eligible")
+    trimmed = {k: result[k] for k in keep}
+    return {"hookSpecificOutput": {"hookEventName": "PostToolUse",
+                                   "updatedToolOutput": json.dumps(trimmed)}}
+
+options = ClaudeAgentOptions(hooks={"PostToolUse": [
+    HookMatcher(matcher="mcp__orders__lookup_order", hooks=[trim_order_fields])]})
 ```
 
 זה חוסך הקשר ומפחית רעש.
@@ -1401,13 +1478,13 @@ Main agent: keeps one line in context instead of 15 files
 **תקציבי הקשר מוגבלים לתת-סוכנים:**
 - שלחו הקשר מינימלי: משימה ספציפית + נתונים נדרשים
 - הנחו את תת-הסוכן להחזיר תוצאות מובנות, לא dumps של נתונים גולמיים
-- השתמשו ב-`allowedTools` כדי להגביל את ערכת הכלים של תת-הסוכן — פחות כלים פירושו פחות הסחות דעת ועלות הקשר נמוכה יותר
+- השתמשו ברשימת `tools` ב-`AgentDefinition` של תת-הסוכן (או ב-`disallowedTools`) כדי להגביל את ערכת הכלים שלו — פחות כלים פירושו פחות הסחות דעת ועלות הקשר נמוכה יותר
 
 ## 11.6 שמירת State מובנה (להתאוששות מקריסה)
 
 כל סוכן מייצא את ה-state שלו למיקום ידוע:
 
-```json
+```jsonc
 // agent-state/web-search-agent.json
 {
   "status": "completed",
@@ -1422,7 +1499,7 @@ Main agent: keeps one line in context instead of 15 files
 ---
 
 
-```json
+```jsonc
 // agent-state/manifest.json
 {
   "web-search": "completed",
@@ -1569,7 +1646,7 @@ Good: "Source A (2023) says 10%, source B (2024) says 15%. Likely +5% growth ove
 ## 1.3 הגדרת קריאות תת-סוכן, העברת הקשר ויצירה
 
 ### ידע מפתח:
-- הכלי `Task` יוצר תת-סוכנים; `allowedTools` של המתאם חייב לכלול `"Task"`
+- הכלי `Task` יוצר תת-סוכנים; `allowedTools` של המתאם חייב לכלול `"Task"` (ב-Claude Code הנוכחי וב-Agent SDK זה `"Agent"`)
 - הקשר תת-סוכן חייב להיכלל מפורשות בפרומפט; תת-סוכנים לא יורשים הקשר הורה
 - הגדרת `AgentDefinition`: תיאורים, system prompts, מגבלות כלים
 - ניהול סשנים דרך `fork_session` לחקירת חלופות
@@ -1711,11 +1788,13 @@ Good: "Source A (2023) says 10%, source B (2024) says 15%. Likely +5% growth ove
 - הגדרות ברמת משתמש חלות רק על משתמש אחד ולא משותפות דרך VCS
 - תחביר `@path` להתייחסות לקבצים חיצוניים (למשל `@./standards/coding-style.md`) למודולריות CLAUDE.md
 - תיקיית `.claude/rules/` לקבצי כללים ממוקדי-נושא במקום CLAUDE.md מונוליטי
+- כללי הרשאות בקבצי הגדרות (`permissions.allow` / `ask` / `deny`, נבדקים בסדר deny → ask → allow) ו-Hooks של Claude Code (`PreToolUse`, `PostToolUse`) אוכפים את מה ש-CLAUDE.md יכול רק לבקש
 
 ### מיומנויות מפתח:
 - אבחנו בעיות היררכיה (חבר צוות חדש מפספס הוראות כי הן ברמת משתמש במקום פרויקט)
 - השתמשו ב-`@path` (למשל `@./standards/testing.md`) להכללה סלקטיבית של standards בכל חבילה
 - פצלו CLAUDE.md גדול לקבצי `.claude/rules/` מרובים (testing.md, api-conventions.md, deployment.md)
+- בחרו בין CLAUDE.md (העדפה), כלל הרשאה (איסור) ו-hook (פעולה שחייבת לרוץ בכל פעם)
 
 ## 3.2 יצירה והגדרה של Custom Slash Commands ו-Skills
 
@@ -1778,6 +1857,8 @@ Good: "Source A (2023) says 10%, source B (2024) says 15%. Likely +5% growth ove
 - `--output-format json` ו-`--json-schema` לפלט מובנה ב-CI
 - CLAUDE.md מספק הקשר פרויקט (סטנדרטי בדיקות, קריטריוני review) ל-Claude Code שמופעל מ-CI
 - **בידוד הקשר סשן**: אותו סשן שייצר קוד הוא פחות אפקטיבי בסקירתו מ-instance עצמאי
+- `--max-turns` ו-`--max-budget-usd` תוחמים הרצות ללא השגחה; `--system-prompt` מחליף את הפרומפט ברירת המחדל, `--append-system-prompt` מוסיף אליו
+- `REVIEW.md`: הוראות מאגר ל-code review בלבד, נקרא מענף הבסיס
 
 ### מיומנויות מפתח:
 - הריצו Claude Code ב-CI עם `-p` כדי להימנע מתליה על קלט אינטראקטיבי
@@ -1785,6 +1866,8 @@ Good: "Source A (2023) says 10%, source B (2024) says 15%. Likely +5% growth ove
 - כללו תוצאות review קודמות בעת הרצה מחדש אחרי קומיטים חדשים (דווחו רק על בעיות חדשות/לא-מתוקנות)
 - תעדו סטנדרטי בדיקות ו-fixtures זמינים ב-CLAUDE.md לשיפור איכות יצירת בדיקות
 - כללו קבצי בדיקה קיימים בהקשר בעת יצירת בדיקות חדשות כדי להימנע מכפילות ולשמור על עקביות סגנון
+- הגבילו הרצות CI עם `--max-turns` ו-`--max-budget-usd`
+- שימו כללים שנוגעים רק ל-review ב-`REVIEW.md` והשאירו מוסכמות כלליות ב-CLAUDE.md
 
 ---
 
@@ -1882,12 +1965,15 @@ Good: "Source A (2023) says 10%, source B (2024) says 15%. Likely +5% growth ove
 - אפקט lost-in-the-middle: מודלים מעבדים אמינות התחלה וסוף של קלטים ארוכים, אבל עלולים לפספס ממצאים מהאמצע
 - פלטי כלי יכולים להצטבר בהקשר באופן לא-פרופורציוני לרלוונטיות (40+ שדות כש-5 נחוצים)
 - חשיבות שליחת היסטוריית השיחה המלאה בבקשות API עוקבות
+- חלונות מתגלגלים (sliding windows) על היסטוריית השיחה ועל תוצאות שאוחזרו: שמרו את התורות האחרונים במלואם, וסכמו או השמיטו ישנים יותר
+- גם הגדרות כלים תופסות הקשר: השם, התיאור והסכמה של כל כלי נשלחים עם כל בקשה
 
 ### מיומנויות מפתח:
 - חלצו עובדות טרנזקציוניות לבלוק "case facts" קבוע מחוץ להיסטוריה המסוכמת
 - קצצו פלטי כלי verbose לשדות רלוונטיים
 - מקמו ממצאי מפתח בתחילת נתונים מצורפים עם כותרות סקציה מפורשות
 - דרשו שתת-סוכנים יכללו מטא-דאטה (תאריכים, מקורות) בפלטים מובנים
+- תנו לסוכן רק את הכלים שהמשימה שלו צריכה, כדי לחסוך הקשר ולשפר את בחירת הכלים
 
 ## 5.2 עיצוב דפוסי הסלמה אפקטיביים ופתרון דו-משמעיות
 
@@ -1962,1351 +2048,6 @@ Good: "Source A (2023) says 10%, source B (2024) says 15%. Likely +5% growth ove
 
 ---
 
-# דוגמאות שאלות מבחן עם הסברים
-
-## שאלה 1 (תרחיש: Customer Support Agent)
-
-**מצב:** הנתונים מראים שב-12% מהמקרים הסוכן מדלג על `get_customer` וקורא ל-`lookup_order` רק עם שם הלקוח, מה שמוביל להחזרים שגויים.
-
-**איזה שינוי הכי אפקטיבי?**
-
-- A) הוסיפו precondition תוכנתי שחוסם `lookup_order` ו-`process_refund` עד שמתקבל ID מ-`get_customer` **[נכון]**
-- B) שפרו את ה-system prompt
-- C) הוסיפו דוגמאות few-shot
-- D) מימשו מסווג ניתוב
-
-**למה A:** כשלוגיקה עסקית קריטית דורשת רצף כלים מסוים, תוכנה מספקת **הבטחות דטרמיניסטיות** שגישות מבוססות-פרומפט (B, C) לא יכולות. D מטפל בזמינות, לא בסדר כלים.
-
----
-
-## שאלה 2 (תרחיש: Customer Support Agent)
-
-**מצב:** הסוכן קורא ל-`get_customer` במקום ל-`lookup_order` לשאלות הקשורות בהזמנה. תיאורי הכלים מינימליים ודומים.
-
-**מה הצעד הראשון?**
-
-- A) דוגמאות few-shot
-- B) הרחיבו את תיאור כל כלי עם פורמטי קלט, דוגמאות וגבולות **[נכון]**
-- C) הוסיפו שכבת ניתוב
-- D) מזגו את הכלים
-
-**למה B:** תיאורי כלים הם מנגנון הבחירה העיקרי של המודל. זה התיקון בעלות הנמוכה ביותר עם ההשפעה הגבוהה ביותר. A מוסיף טוקנים בלי לטפל בשורש הבעיה. C זה over-engineering. D דורש יותר מאמץ מהמוצדק.
-
----
-
-## שאלה 3 (תרחיש: Customer Support Agent)
-
-**מצב:** הסוכן פותר רק 55% מהבעיות במטרת 80%. הוא מסלים מקרים פשוטים ומנסה לטפל באופן אוטונומי בחריגי מדיניות מורכבים.
-
-**איך משפרים את הקליברציה?**
-
-- A) הוסיפו קריטריוני הסלמה מפורשים עם דוגמאות few-shot **[נכון]**
-- B) ביטחון עצמי (1–10) עם הסלמה אוטומטית
-- C) מסווג נפרד שאומן על נתונים היסטוריים
-- D) ניתוח sentiment
-
-**למה A:** מטפל ישירות בשורש הבעיה — גבולות החלטה לא-ברורים. B לא אמין (המודל יכול לטעות בביטחון). C זה over-engineering. D פותר בעיה אחרת (מצב רוח != מורכבות).
-
----
-
-## שאלה 4 (תרחיש: Code Generation with Claude Code)
-
-**מצב:** אתם צריכים פקודה מותאמת `/review` ל-code review סטנדרטי שזמינה לכל הצוות בעת clone של הריפו.
-
-**איפה ליצור את קובץ הפקודה?**
-
-- A) `.claude/commands/` ב-repo הפרויקט **[נכון]**
-- B) `~/.claude/commands/`
-- C) `CLAUDE.md` בשורש
-- D) `.claude/config.json`
-
-**למה A:** פקודות פרויקט הנשמרות ב-`.claude/commands/` הן version-controlled וזמינות אוטומטית לכולם. B לפקודות אישיות. C להוראות, לא להגדרות פקודה. D לא קיים.
-
----
-
-## שאלה 5 (תרחיש: Code Generation with Claude Code)
-
-**מצב:** צריך לבצע ארגון מחדש של מונוליט ל-microservices (עשרות קבצים, החלטות גבולות שירות).
-
-**באיזה גישה להשתמש?**
-
-- A) מצב תכנון: חקרו את ה-codebase, הבינו תלויות, עצבו גישה **[נכון]**
-- B) ביצוע ישיר הדרגתי
-- C) ביצוע ישיר עם הוראות מפורטות מראש
-- D) ביצוע ישיר ומעבר לתכנון כשנהיה קשה
-
-**למה A:** מצב תכנון מתוכנן לשינויים גדולים, מספר גישות אפשריות והחלטות ארכיטקטוניות. B מסכן בעבודה חוזרת יקרה. C מניח שאתם כבר יודעים את המבנה. D ריאקטיבי.
-
----
-
-## שאלה 6 (תרחיש: Code Generation with Claude Code)
-
-**מצב:** ל-codebase יש מוסכמות שונות באזורים שונים (React, API, database). בדיקות ממוקמות יחד עם הקוד. אתם רוצים שמוסכמות יוחלו אוטומטית.
-
-**באיזה גישה להשתמש?**
-
-- A) קבצי `.claude/rules/` עם YAML frontmatter ותבניות glob **[נכון]**
-- B) שמו הכל ב-CLAUDE.md בשורש
-- C) Skills ב-`.claude/skills/`
-- D) CLAUDE.md בכל תיקייה
-
-**למה A:** `.claude/rules/` עם תבניות glob (למשל `**/*.test.tsx`) מאפשר החלת מוסכמות אוטומטית על בסיס נתיבי קבצים — אידיאלי לבדיקות פזורות ב-codebase. B מסתמך על הסקת המודל. C ידני/לפי דרישה. D לא עובד טוב כשקבצים רלוונטיים בהרבה תיקיות.
-
----
-
-## שאלה 7 (תרחיש: Multi-agent Research System)
-
-**מצב:** המערכת חוקרת "השפעת AI על תעשיות יצירה", אבל הדוחות מכסים רק אמנות חזותית. המתאם פירק את הנושא ל: "AI באמנות דיגיטלית", "AI בעיצוב גרפי", "AI בצילום".
-
-**מה הסיבה?**
-
-- A) סוכן הסינתזה לא מזהה פערים
-- B) המתאם פירק את המשימה בצורה צרה מדי **[נכון]**
-- C) סוכן חיפוש האינטרנט לא מחפש מספיק יסודית
-- D) סוכן ניתוח המסמכים מסנן מקורות לא-חזותיים
-
-**למה B:** הלוגים מראים שהמתאם פירק את "תעשיות יצירה" רק לתת-נושאים חזותיים, מפספס לגמרי מוזיקה, ספרות וקולנוע. תת-הסוכנים ביצעו נכון — הבעיה היא במה שהוקצה להם.
-
----
-
-## שאלה 8 (תרחיש: Multi-agent Research System)
-
-**מצב:** subagent של חיפוש אינטרנט נתקל ב-timeout בזמן מחקר על נושא מורכב. אתם צריכים לתכנן איך מידע על השגיאה מועבר חזרה למתאם.
-
-**איזו גישה להעברת שגיאות הכי מאפשרת התאוששות חכמה?**
-
-- A) החזירו למתאם הקשר שגיאה מובנה: סוג הכשל, השאילתה, תוצאות חלקיות וחלופות **[נכון]**
-- B) מימשו ניסיונות חוזרים אוטומטיים עם exponential backoff בתוך ה-subagent, ואז החזירו סטטוס כללי "החיפוש לא זמין"
-- C) תפסו את ה-timeout בתוך ה-subagent והחזירו קבוצת תוצאות ריקה שמסומנת כהצלחה
-- D) העבירו את חריגת ה-timeout ל-handler ברמה העליונה שמפסיק את כל ה-workflow
-
-**למה A:** הקשר שגיאה מובנה נותן למתאם את מה שהוא צריך כדי להחליט אם לנסות שוב עם שאילתה מעודכנת, לנסות גישה חלופית או להמשיך עם תוצאות חלקיות. B מסתיר את ההקשר מאחורי סטטוס כללי. C מסווה כשל כהצלחה. D עוצר את כל ה-workflow בלי צורך.
-
----
-
-## שאלה 9 (תרחיש: Multi-agent Research System)
-
-**מצב:** סוכן הסינתזה צריך לעתים קרובות לאמת טענות ספציפיות בזמן מיזוג התוצאות. כרגע, כשנדרש אימות, סוכן הסינתזה מחזיר את השליטה למתאם, שקורא לסוכן חיפוש האינטרנט ואז מריץ מחדש את הסינתזה עם התוצאות החדשות. זה מוסיף 2–3 סבבים נוספים לכל משימה ומגדיל את ה-latency ב-40%. הבדיקה שלכם מראה ש-85% מהבדיקות האלה הן בדיקות עובדות פשוטות (תאריכים, שמות, סטטיסטיקות), ו-15% דורשות חקירה מעמיקה יותר.
-
-**איך מפחיתים את התקורה תוך שמירה על אמינות?**
-
-- A) תנו לסוכן הסינתזה כלי `verify_fact` מוגבל לבדיקות פשוטות, והמשיכו לנתב אימותים מורכבים דרך המתאם **[נכון]**
-- B) צברו את כל צורכי האימות ל-batch והחזירו אותם למתאם בסוף
-- C) תנו לסוכן הסינתזה גישה מלאה לכל כלי חיפוש האינטרנט
-- D) שמרו מראש ב-cache הקשר נוסף סביב כל מקור
-
-**למה A:** זה מיישם את עקרון ההרשאה המינימלית: סוכן הסינתזה מקבל בדיוק את מה שהוא צריך ל-85% מהמקרים הנפוצים (בדיקות עובדות פשוטות), ובמקביל נשמר המסלול דרך המתאם לחקירות מורכבות. B יוצר תלויות חוסמות (שלבי סינתזה מאוחרים יותר עשויים להיות תלויים בעובדות שאומתו קודם). C שובר את הפרדת האחריות. D מסתמך על caching ספקולטיבי שלא יכול לחזות צרכים באופן אמין.
-
----
-
-## שאלה 10 (תרחיש: Claude Code for CI)
-
-**מצב:** pipeline מריץ `claude "Analyze this pull request for security issues"`, אבל נתקע בהמתנה לקלט אינטראקטיבי.
-
-**מה הגישה הנכונה?**
-
-- A) השתמשו בדגל `-p`: `claude -p "Analyze this pull request for security issues"` **[נכון]**
-- B) הגדירו `CLAUDE_HEADLESS=true`
-- C) הפנו את stdin מ-`/dev/null`
-- D) השתמשו ב-`--batch`
-
-**למה A:** `-p` (או `--print`) הוא הדרך המתועדת להריץ את Claude Code במצב לא-אינטראקטיבי. הוא מעבד את הפרומפט, מדפיס ל-stdout ויוצא. שאר האפשרויות הן פיצ'רים שלא קיימים או מעקפים של Unix.
-
----
-
-## שאלה 11 (תרחיש: Claude Code for CI)
-
-**מצב:** הצוות רוצה להפחית את עלות ה-API של ניתוח אוטומטי. כרגע Claude משרת שני workflows בזמן אמת: (1) בדיקת pre-merge חוסמת שחייבת להסתיים לפני שמפתחים יכולים למזג PR, ו-(2) דוח חוב טכני שנוצר במהלך הלילה לסקירה בבוקר. מנהל מציע להעביר את שניהם ל-Message Batches API כדי לחסוך 50%.
-
-**איך צריך להעריך את ההצעה?**
-
-- A) השתמשו בעיבוד batch רק לדוחות החוב הטכני; השאירו קריאות בזמן אמת לבדיקות pre-merge **[נכון]**
-- B) העבירו את שני ה-workflows לעיבוד batch ובצעו polling לסיום
-- C) השאירו קריאות בזמן אמת לשניהם כדי להימנע מבעיות סדר בתוצאות ה-batch
-- D) העבירו את שניהם לעיבוד batch עם fallback לזמן אמת אם batch לוקח יותר מדי זמן
-
-**למה A:** ה-Message Batches API חוסך 50%, אבל זמן העיבוד יכול להגיע עד 24 שעות בלי SLA מובטח ל-latency. זה הופך אותו ללא מתאים לבדיקות pre-merge חוסמות שבהן מפתחים מחכים, אבל אידיאלי לעומסי batch ליליים כמו דוחות חוב טכני.
-
----
-
-## שאלה 12 (תרחיש: Multi-file Code Review)
-
-**מצב:** pull request משנה 14 קבצים במודול מעקב מלאי. סקירה במעבר יחיד של כל הקבצים מניבה תוצאות לא עקביות: הערות מפורטות לחלק מהקבצים אבל שטחיות לאחרים, באגים ברורים שפוספסו, ומשוב סותר (תבנית מסומנת כבעייתית בקובץ אחד אבל מאושרת בקוד זהה בקובץ אחר).
-
-**איך צריך לבנות מחדש את הסקירה?**
-
-- A) פצלו למעברים ממוקדים: נתחו כל קובץ בנפרד לבעיות מקומיות, ואז הריצו מעבר אינטגרציה נפרד לזרימות נתונים בין קבצים **[נכון]**
-- B) דרשו מהמפתחים לפצל PRs גדולים להגשות של 3–4 קבצים
-- C) עברו למודל ברמה גבוהה יותר עם חלון הקשר גדול יותר כדי לסקור את כל 14 הקבצים במעבר אחד
-- D) הריצו שלושה מעברי סקירה עצמאיים על כל ה-PR ודווחו רק על בעיות שנמצאו לפחות בשתי ריצות
-
-**למה A:** מעברים ממוקדים מטפלים ישירות בשורש הבעיה — דילול הקשב כשמעבדים הרבה קבצים בבת אחת. ניתוח לכל קובץ מבטיח עומק עקבי, ומעבר אינטגרציה נפרד תופס בעיות בין קבצים. B מעביר את הנטל למפתחים בלי לשפר את המערכת. C זו תפיסה שגויה: הקשר גדול יותר לא מתקן את איכות הקשב. D מדכא באגים אמיתיים כי הוא דורש הסכמה בין זיהויים לא עקביים.
-
----
-
-# מבחן תרגול
-
-> 60 שאלות על פני 4 תרחישים. הפורמט ורמת הקושי תואמים את המבחן האמיתי.
-> 
-> לחלופין, אפשר לתרגל את השאלות האלה בקובץ HTML בסגנון מבחן: [Practical Test (EN)](https://claude-guides.com/practice/?lang=he#/ccar-f-practical)
-
-## תרחיש: Multi-agent Research System
-
----
-
-## שאלה 1 (תרחיש: Multi-agent Research System)
-
-**מצב:** סוכן ניתוח מסמכים מגלה ששני מקורות אמינים מכילים סטטיסטיקות סותרות ישירות למדד מרכזי: דוח ממשלתי מציין צמיחה של 40%, בעוד ניתוח תעשייתי מציין 12%. שני המקורות נראים אמינים, והפער עלול להשפיע מהותית על מסקנות המחקר. איך סוכן ניתוח המסמכים צריך לטפל במצב הזה בצורה הכי אפקטיבית?
-
-**איזו גישה הכי אפקטיבית?**
-
-- A) הפעילו היוריסטיקות אמינות כדי לבחור את המספר שהכי סביר שהוא נכון, השלימו את הניתוח עם הערך הזה, והוסיפו הערת שוליים שמזכירה את הפער.
-- B) כללו את שני המספרים בפלט הניתוח בלי לסמן אותם כסותרים, ותנו לסוכן הסינתזה להחליט באיזה להשתמש לפי ההקשר הרחב.
-- C) עצרו את הניתוח והסלימו מיד למתאם, ובקשו ממנו להחליט איזה מקור סמכותי יותר לפני שממשיכים.
-- D) השלימו את הניתוח עם שני המספרים, סמנו במפורש את הסתירה עם ייחוס למקורות, ותנו למתאם להחליט איך ליישב את הנתונים לפני ההעברה לסינתזה. **[נכון]**
-
-**למה D:** הגישה הזו שומרת על הפרדת האחריות: סוכן הניתוח משלים את העבודה העיקרית שלו בלי לחסום, שומר את שני הערכים הסותרים עם ייחוס ברור, ומעביר נכון את היישוב למתאם, שיש לו הקשר רחב יותר.
-
----
-
-## שאלה 2 (תרחיש: Multi-agent Research System)
-
-**מצב:** סוכני חיפוש האינטרנט וניתוח המסמכים השלימו את המשימות שלהם והחזירו תוצאות למתאם. מה הצעד הבא ליצירת דוח מחקר משולב?
-
-**איזה צעד הבא הכי מתאים?**
-
-- A) כל סוכן שולח את התוצאות שלו ישירות לסוכן כתיבת הדוח, בעקיפת המתאם.
-- B) סוכן ניתוח המסמכים מבקש את תוצאות חיפוש האינטרנט וממזג אותן אצלו.
-- C) המתאם מעביר את שתי קבוצות התוצאות לסוכן הסינתזה לאינטגרציה מאוחדת. **[נכון]**
-- D) המתאם משרשר את הפלטים הגולמיים של שני הסוכנים ומחזיר אותם כתוצאה הסופית.
-
-**למה C:** בארכיטקטורת מתאם–subagent, המתאם מעביר את שתי קבוצות התוצאות לסוכן הסינתזה לאינטגרציה מרוכזת, וכך שומר על שליטה ומבטיח מיזוג איכותי.
-
----
-
-## שאלה 3 (תרחיש: Multi-agent Research System)
-
-**מצב:** subagent לניתוח מסמכים נכשל לעתים קרובות בעיבוד קבצי PDF: בחלקם יש קטעים פגומים שגורמים לחריגות parsing, אחרים מוגנים בסיסמה, ולפעמים ספריית ה-parsing נתקעת על קבצים גדולים. כרגע כל חריגה מפסיקה מיד את ה-subagent ומחזירה שגיאה למתאם, שצריך להחליט אם לנסות שוב, לדלג או להכשיל את כל המשימה. זה גורם למעורבות מוגזמת של המתאם בטיפול שגרתי בשגיאות. איזה שיפור ארכיטקטוני הכי אפקטיבי?
-
-**איזה שיפור הכי אפקטיבי?**
-
-- A) צרו סוכן ייעודי לטיפול בשגיאות שמנטר את כל הכשלים דרך תור משותף ומחליט על פעולות התאוששות, ושולח פקודות restart ישירות ל-subagents.
-- B) הגדירו את ה-subagent להחזיר תמיד תוצאות חלקיות עם סטטוס הצלחה, ולהטמיע את פרטי השגיאה ב-metadata; המתאם מתייחס לכל התשובות כמוצלחות.
-- C) גרמו למתאם לאמת את כל המסמכים לפני שליחתם ל-subagent, ולדחות מסמכים שעלולים לגרום לכשלים.
-- D) מימשו התאוששות מקומית ב-subagent לכשלים זמניים, והסלימו למתאם רק שגיאות שהוא לא יכול לפתור, כולל הצעדים שנוסו ותוצאות חלקיות. **[נכון]**
-
-**למה D:** טפלו בשגיאות ברמה הנמוכה ביותר שמסוגלת לפתור אותן. התאוששות מקומית מפחיתה את העומס על המתאם, ועדיין מסלימה בעיות שבאמת אי אפשר להתאושש מהן, עם הקשר מלא והתקדמות חלקית.
-
----
-
-## שאלה 4 (תרחיש: Multi-agent Research System)
-
-**מצב:** אחרי הרצת המערכת על "השפעת AI על תעשיות יצירה", אתם רואים שכל subagent מסיים בהצלחה: סוכן חיפוש האינטרנט מוצא מאמרים רלוונטיים, סוכן ניתוח המסמכים מסכם אותם נכון, וסוכן הסינתזה מפיק טקסט קוהרנטי. אבל הדוחות הסופיים מכסים רק אמנות חזותית ומפספסים לגמרי מוזיקה, ספרות וקולנוע. בלוגים של המתאם אתם רואים שהוא פירק את הנושא לשלוש תת-משימות: "AI באמנות דיגיטלית", "AI בעיצוב גרפי" ו-"AI בצילום". מה הסיבה השורשית הסבירה ביותר?
-
-**מה הסיבה השורשית הסבירה ביותר?**
-
-- A) לסוכן הסינתזה חסרות הוראות לזיהוי פערי כיסוי.
-- B) סוכן ניתוח המסמכים מסנן מקורות לא-חזותיים בגלל קריטריוני רלוונטיות מחמירים מדי.
-- C) פירוק המשימה של המתאם צר מדי, ומקצה ל-subagents עבודה שלא מכסה את כל התחומים הרלוונטיים. **[נכון]**
-- D) השאילתות של סוכן חיפוש האינטרנט לא מספיקות וצריך להרחיב אותן כדי לכסות יותר מגזרים.
-
-**למה C:** המתאם פירק נושא רחב רק לתת-משימות של אמנות חזותית, ופספס לגמרי מוזיקה, ספרות וקולנוע. מכיוון שה-subagents ביצעו את המשימות שלהם נכון, הפירוק הצר הוא הסיבה השורשית הברורה.
-
----
-
-## שאלה 5 (תרחיש: Multi-agent Research System)
-
-**מצב:** ה-subagent של חיפוש האינטרנט מחזיר תוצאות רק ל-3 מתוך 5 קטגוריות מקורות שהתבקשו (אתרי מתחרים ודוחות תעשייה מצליחים, אבל ארכיוני חדשות ופידים חברתיים נתקלים ב-timeout). ה-subagent של ניתוח המסמכים מעבד בהצלחה את כל המסמכים שסופקו. ה-subagent של הסינתזה צריך להפיק סיכום מקלטים באיכות מעורבת מהשלבים הקודמים. איזו אסטרטגיית העברת שגיאות הכי אפקטיבית?
-
-**איזו אסטרטגיית העברת שגיאות הכי אפקטיבית?**
-
-- A) המשיכו בסינתזה רק עם המקורות שהצליחו והפיקו פלט בלי לציין אילו נתונים לא היו זמינים.
-- B) ה-subagent של הסינתזה מחזיר שגיאה למתאם, מה שמפעיל ניסיון חוזר מלא או כישלון המשימה בגלל נתונים חסרים.
-- C) ה-subagent של הסינתזה מבקש מהמתאם לנסות שוב את המקורות שנתקלו ב-timeout עם timeout ארוך יותר לפני תחילת הסינתזה.
-- D) בנו את פלט הסינתזה עם הערות כיסוי שמציינות אילו מסקנות מבוססות היטב ואיפה יש פערים בגלל מקורות לא זמינים. **[נכון]**
-
-**למה D:** הערות כיסוי מממשות graceful degradation עם שקיפות: הן שומרות את הערך מהעבודה שהושלמה ומעבירות הלאה את אי-הוודאות, כדי לאפשר החלטות מושכלות לגבי רמת הביטחון.
-
----
-
-## שאלה 6 (תרחיש: Multi-agent Research System)
-
-**מצב:** ה-subagent של ניתוח המסמכים נתקל בקובץ PDF פגום שהוא לא מצליח לפרסר. בתכנון הטיפול בשגיאות של המערכת, מה הדרך הכי אפקטיבית לטפל בכשל הזה?
-
-**איזו גישה הכי אפקטיבית?**
-
-- A) החזירו שגיאה עם הקשר לסוכן המתאם, כדי שהוא יחליט איך להמשיך. **[נכון]**
-- B) דלגו בשקט על המסמך הפגום והמשיכו לעבד את שאר הקבצים כדי לא לקטוע את ה-workflow.
-- C) נסו שוב אוטומטית לפרסר את המסמך שלוש פעמים עם exponential backoff לפני שמדווחים על כשל.
-- D) זרקו חריגה שמפסיקה את כל ה-workflow של המחקר.
-
-**למה A:** החזרת שגיאה עם הקשר למתאם היא הגישה הכי אפקטיבית, כי היא מאפשרת למתאם לקבל החלטה מושכלת — לדלג על הקובץ, לנסות שיטת parsing חלופית או להודיע למשתמש — תוך שמירה על נראות של הכשל.
-
----
-
-## שאלה 7 (תרחיש: Multi-agent Research System)
-
-**מצב:** לוגים מ-production מראים תבנית קבועה: בקשות כמו "נתח את הדוח הרבעוני שהועלה" מנותבות לסוכן חיפוש האינטרנט ב-45% מהמקרים במקום לסוכן ניתוח המסמכים. בבדיקת הגדרות הכלים אתם מגלים שלסוכן חיפוש האינטרנט יש כלי `analyze_content` עם התיאור "מנתח תוכן ומחלץ מידע מרכזי", בעוד שלסוכן ניתוח המסמכים יש כלי `analyze_document` עם התיאור "מנתח מסמכים ומחלץ מידע מרכזי". איך צריך לתקן את בעיית הניתוב השגוי?
-
-**איך צריך לתקן את בעיית הניתוב השגוי?**
-
-- A) הוסיפו מסווג לפני הניתוב שמזהה אם המשתמש מתכוון לקבצים שהועלו או לתוכן מהאינטרנט, לפני שהמתאם מחליט על האצלה.
-- B) שנו את שם כלי חיפוש האינטרנט ל-`extract_web_results` ועדכנו את התיאור שלו ל-"מעבד ומחזיר מידע שהתקבל מחיפוש אינטרנט ומ-URLs". **[נכון]**
-- C) הוסיפו דוגמאות few-shot לפרומפט של המתאם שמראות ניתוב נכון: "המשתמש מעלה דוח רבעוני → סוכן ניתוח מסמכים" ו-"המשתמש שואל על דף אינטרנט → סוכן חיפוש אינטרנט".
-- D) הרחיבו את תיאור כלי ניתוח המסמכים עם דוגמאות שימוש כמו "השתמש עבור קבצי PDF, מסמכי Word וגיליונות אלקטרוניים שהועלו", ואל תשנו את כלי חיפוש האינטרנט.
-
-**למה B:** שינוי שם כלי חיפוש האינטרנט ל-`extract_web_results` ועדכון התיאור שלו כך שיתייחס במפורש לחיפוש אינטרנט ול-URLs מסירים ישירות את שורש הבעיה, כי הם מבטלים את החפיפה הסמנטית בין שמות שני הכלים ותיאוריהם. כך המטרה של כל כלי חד-משמעית, והמתאם יכול להבחין באופן אמין בין ניתוח מסמכים לחיפוש אינטרנט.
-
----
-
-## שאלה 8 (תרחיש: Multi-agent Research System)
-
-**מצב:** עמית מציע שסוכן ניתוח המסמכים ישלח את התוצאות שלו ישירות לסוכן הסינתזה, בעקיפת המתאם. מה היתרון העיקרי בשמירת המתאם כמוקד המרכזי לכל התקשורת בין ה-subagents?
-
-**מה היתרון העיקרי בשמירת המתאם כמוקד המרכזי?**
-
-- A) המתאם יכול לראות את כל האינטראקציות, לטפל בשגיאות באופן אחיד ולהחליט איזה מידע כל subagent צריך לקבל. **[נכון]**
-- B) המתאם מקבץ כמה בקשות ל-subagents, ומפחית את סך קריאות ה-API ואת ה-latency הכולל.
-- C) ניתוב דרך המתאם מאפשר לוגיקת retry אוטומטית שקריאות ישירות בין סוכנים לא יכולות לתמוך בה.
-- D) ה-subagents משתמשים בזיכרון מבודד, ותקשורת ישירה הייתה דורשת serialization מורכב שרק המתאם יכול לבצע.
-
-**למה A:** תבנית המתאם מספקת נראות מרוכזת של כל האינטראקציות, טיפול אחיד בשגיאות בכל המערכת ושליטה מדויקת באיזה מידע כל subagent מקבל — אלה היתרונות העיקריים של טופולוגיית תקשורת בצורת כוכב.
-
----
-
-## שאלה 9 (תרחיש: Multi-agent Research System)
-
-**מצב:** ה-subagent של חיפוש האינטרנט נתקל ב-timeout בזמן מחקר על נושא מורכב. אתם צריכים לתכנן איך מידע על הכשל הזה מוחזר למתאם. איזו גישה להעברת שגיאות הכי מאפשרת התאוששות חכמה?
-
-**איזו גישה להעברת שגיאות הכי מאפשרת התאוששות חכמה?**
-
-- A) החזירו למתאם הקשר שגיאה מובנה שכולל את סוג הכשל, השאילתה שהורצה, תוצאות חלקיות אם יש, וגישות חלופיות אפשריות. **[נכון]**
-- B) תפסו את ה-timeout בתוך ה-subagent והחזירו קבוצת תוצאות ריקה שמסומנת כמוצלחת.
-- C) מימשו ניסיונות חוזרים אוטומטיים עם exponential backoff בתוך ה-subagent, והחזירו סטטוס כללי "החיפוש לא זמין" רק אחרי שכל הניסיונות מוצו.
-- D) העבירו את חריגת ה-timeout ישירות ל-handler ברמה העליונה, כך שכל ה-workflow של המחקר יופסק.
-
-**למה A:** החזרת הקשר שגיאה מובנה — כולל סוג הכשל, השאילתה שהורצה, תוצאות חלקיות וגישות חלופיות — נותנת למתאם את כל מה שצריך כדי לקבל החלטות התאוששות חכמות (למשל, לנסות שוב עם שאילתה מעודכנת או להמשיך עם תוצאות חלקיות). היא שומרת מקסימום הקשר לקבלת החלטות מושכלת ברמת התיאום.
-
----
-
-## שאלה 10 (תרחיש: Multi-agent Research System)
-
-**מצב:** בתכנון המערכת נתתם לסוכן ניתוח המסמכים גישה לכלי כללי `fetch_url` כדי שיוכל להוריד מסמכים לפי URL. לוגים מ-production מראים שהסוכן הזה מוריד עכשיו לעתים קרובות דפי תוצאות של מנועי חיפוש כדי לבצע חיפוש אינטרנט מאולתר — התנהגות שאמורה להיות מנותבת דרך סוכן חיפוש האינטרנט — וזה גורם לתוצאות לא עקביות. איזה תיקון הכי אפקטיבי?
-
-**איזה תיקון הכי אפקטיבי?**
-
-- A) החליפו את `fetch_url` בכלי `load_document` שמוודא שה-URLs מפנים לפורמטים של מסמכים. **[נכון]**
-- B) הסירו את `fetch_url` מסוכן ניתוח המסמכים ונתבו את כל הורדות ה-URL דרך המתאם לסוכן חיפוש האינטרנט.
-- C) מימשו סינון שחוסם קריאות `fetch_url` לדומיינים ידועים של מנועי חיפוש ומאפשר URLs אחרים.
-- D) הוסיפו לפרומפט של סוכן ניתוח המסמכים הוראות ש-`fetch_url` צריך לשמש רק להורדת URLs של מסמכים, לא לחיפוש.
-
-**למה A:** החלפת כלי כללי בכלי ייעודי למסמכים שמאמת URLs מול פורמטים של מסמכים מתקנת את שורש הבעיה, כי היא מגבילה את היכולת ברמת הממשק. זה תואם את עקרון ההרשאה המינימלית, והופך את התנהגות החיפוש הלא רצויה לבלתי אפשרית במקום רק לא מומלצת.
-
----
-
-## שאלה 11 (תרחיש: Multi-agent Research System)
-
-**מצב:** במחקר על נושא רחב אתם רואים שסוכן חיפוש האינטרנט וסוכן ניתוח המסמכים חוקרים את אותם תת-נושאים, מה שמוביל לכפילות משמעותית בפלטים שלהם. צריכת הטוקנים כמעט מוכפלת בלי עלייה מקבילה ברוחב או בעומק המחקר. מה הדרך הכי אפקטיבית לטפל בזה?
-
-**מה הדרך הכי אפקטיבית לטפל בזה?**
-
-- A) תנו לשני הסוכנים לסיים במקביל, ואז שהמתאם יסיר כפילויות מהתוצאות החופפות לפני ההעברה לסוכן הסינתזה.
-- B) המתאם מחלק במפורש את מרחב המחקר לפני ההאצלה, ומקצה לכל סוכן תת-נושאים או סוגי מקורות נפרדים. **[נכון]**
-- C) מימשו מנגנון shared state שבו הסוכנים רושמים את תחום ההתמקדות הנוכחי שלהם, כדי שסוכנים אחרים יוכלו להימנע דינמית מכפילות בזמן הריצה.
-- D) עברו לריצה סדרתית שבה ניתוח המסמכים רץ רק אחרי שחיפוש האינטרנט מסתיים, ומשתמש בתוצאות החיפוש כהקשר כדי להימנע מכפילות.
-
-**למה B:** חלוקה מפורשת של מרחב המחקר על ידי המתאם לפני ההאצלה היא הכי אפקטיבית, כי היא מטפלת בשורש הבעיה — גבולות משימה לא ברורים — עוד לפני שמתחילה עבודה כלשהי. היא שומרת על מקביליות ומונעת מאמץ כפול ובזבוז טוקנים.
-
----
-
-## שאלה 12 (תרחיש: Multi-agent Research System)
-
-**מצב:** במהלך המחקר, ה-subagent של חיפוש האינטרנט מבצע שאילתות על שלוש קטגוריות מקורות עם תוצאות שונות: מאגרי מידע אקדמיים מחזירים 15 מאמרים רלוונטיים, דוחות תעשייה מחזירים "0 תוצאות", ומאגרי פטנטים מחזירים "Connection timeout". בתכנון העברת השגיאות למתאם, איזו גישה מאפשרת את החלטות ההתאוששות הטובות ביותר?
-
-**איזו גישה מאפשרת את החלטות ההתאוששות הטובות ביותר?**
-
-- A) צברו את התוצאות למדד יחיד של אחוז הצלחה (למשל "67% כיסוי מקורות") עם לוגים מפורטים שזמינים לפי דרישה.
-- B) דווחו גם על "timeout" וגם על "0 תוצאות" ככשלים שדורשים התערבות של המתאם.
-- C) נסו שוב כשלים זמניים באופן פנימי ודווחו רק על שגיאות מתמשכות.
-- D) הבחינו בין כשלי גישה (timeout) שדורשים החלטה על ניסיון חוזר לבין תוצאות ריקות תקינות ("0 תוצאות") שמייצגות שאילתות מוצלחות. **[נכון]**
-
-**למה D:** timeout (כשל גישה) ו-"0 תוצאות" (תוצאה ריקה תקינה) הן תוצאות שונות סמנטית שדורשות תגובות שונות. ההבחנה ביניהן מאפשרת למתאם לנסות שוב את מאגר הפטנטים ובמקביל לקבל את "0 תוצאות" של דוחות התעשייה כממצא תקין ואינפורמטיבי.
-
----
-
-## שאלה 13 (תרחיש: Multi-agent Research System)
-
-**מצב:** ניטור ב-production מראה איכות סינתזה לא עקבית. כשהתוצאות המצטברות הן בערך 75K טוקנים, סוכן הסינתזה מצטט באופן אמין מידע מ-15K הטוקנים הראשונים (כותרות/קטעים מחיפוש האינטרנט) ומ-10K הטוקנים האחרונים (מסקנות ניתוח המסמכים), אבל מפספס לעתים קרובות ממצאים קריטיים ב-50K הטוקנים האמצעיים — גם כשהם עונים ישירות על שאלת המחקר. איך צריך לבנות מחדש את הקלט המצטבר?
-
-**איך צריך לבנות מחדש את הקלט המצטבר?**
-
-- A) סכמו את כל הפלטים של ה-subagents לפחות מ-20K טוקנים לפני הצבירה, כדי שהתוכן יישאר בטווח שהמודל מעבד באופן אמין.
-- B) הזרימו את תוצאות ה-subagents לסוכן הסינתזה באופן הדרגתי: עבדו קודם את תוצאות חיפוש האינטרנט עד הסוף, ואז הוסיפו את תוצאות ניתוח המסמכים.
-- C) שימו סיכום של הממצאים המרכזיים בתחילת הקלט המצטבר וארגנו את התוצאות המפורטות עם כותרות סעיפים מפורשות לניווט קל יותר. **[נכון]**
-- D) מימשו רוטציה שמחליפה את סדר התוצאות של ה-subagents בין משימות מחקר, כדי ששני המקורות יקבלו לאורך זמן מיקום עליון שווה.
-
-**למה C:** סיכום ממצאים מרכזיים בהתחלה מנצל את אפקט הראשוניות, כך שמידע קריטי נמצא במיקום שמעובד בצורה הכי אמינה. הוספת כותרות סעיפים מפורשות לאורך הקלט עוזרת למודל לנווט ולשים לב לתוכן שבאמצע, ומפחיתה ישירות את תופעת "lost in the middle".
-
----
-
-## שאלה 14 (תרחיש: Multi-agent Research System)
-
-**מצב:** בבדיקות, הפלט המשולב של סוכן חיפוש האינטרנט (85K טוקנים כולל תוכן הדפים) וסוכן ניתוח המסמכים (70K טוקנים כולל שרשראות חשיבה) מגיע ל-155K טוקנים, אבל סוכן הסינתזה עובד הכי טוב עם קלטים של פחות מ-50K טוקנים. איזה פתרון הכי אפקטיבי?
-
-**איזה פתרון הכי אפקטיבי?**
-
-- A) שנו את הסוכנים שבשלבים הקודמים כך שיחזירו נתונים מובנים (עובדות מרכזיות, ציטוטים, ציוני רלוונטיות) במקום תוכן והסקה מפורטים. **[נכון]**
-- B) הוסיפו סוכן סיכום ביניים שמתמצת את הממצאים לפני ההעברה לסינתזה.
-- C) גרמו לסוכן הסינתזה לעבד את הממצאים ב-batches סדרתיים, תוך שמירת state בין הקריאות.
-- D) שמרו את הממצאים במסד נתונים וקטורי ותנו לסוכן הסינתזה כלי חיפוש לשאילתות במהלך העבודה.
-
-**למה A:** שינוי הסוכנים שבשלבים הקודמים כך שיחזירו נתונים מובנים מתקן את שורש הבעיה, כי הוא מקטין את נפח הטוקנים במקור ושומר על המידע החיוני. כך נמנעת העברה של תוכן דפים כבד ועקבות הסקה שמנפחים את מספר הטוקנים בלי לשפר את שלב הסינתזה.
-
----
-
-## שאלה 15 (תרחיש: Multi-agent Research System)
-
-**מצב:** בבדיקות אתם רואים שסוכן הסינתזה צריך לעתים קרובות לאמת טענות ספציפיות בזמן מיזוג התוצאות. כרגע, כשנדרש אימות, סוכן הסינתזה מחזיר את השליטה למתאם, שקורא לסוכן חיפוש האינטרנט ואז מפעיל מחדש את הסינתזה עם התוצאות. זה מוסיף 2–3 לולאות נוספות לכל משימה ומגדיל את ה-latency ב-40%. הבדיקה שלכם מראה ש-85% מהאימותים האלה הם בדיקות עובדות פשוטות (תאריכים, שמות, סטטיסטיקות) ו-15% דורשים מחקר מעמיק יותר. איזו גישה הכי אפקטיבית בהפחתת התקורה תוך שמירה על אמינות המערכת?
-
-**איזו גישה הכי אפקטיבית?**
-
-- A) תנו לסוכן הסינתזה גישה לכל כלי חיפוש האינטרנט, כדי שיוכל לטפל בכל צורך אימות ישירות בלי לולאות דרך המתאם.
-- B) גרמו לסוכן הסינתזה לצבור את כל צורכי האימות ולהחזיר אותם כ-batch למתאם בסוף, והמתאם ישלח את כולם לסוכן חיפוש האינטרנט בבת אחת.
-- C) גרמו לסוכן חיפוש האינטרנט לשמור מראש ב-cache הקשר נוסף סביב כל מקור במהלך המחקר הראשוני, בציפייה שהסינתזה תצטרך אימות.
-- D) תנו לסוכן הסינתזה כלי `verify_fact` בהיקף מוגבל לבדיקות פשוטות, ונתבו אימותים מורכבים דרך המתאם לסוכן חיפוש האינטרנט. **[נכון]**
-
-**למה D:** כלי אימות עובדות בהיקף מוגבל מאפשר לסוכן הסינתזה לטפל ישירות ב-85% מהבדיקות הפשוטות ומבטל את רוב הלולאות, ובמקביל שומר את מסלול ההאצלה דרך המתאם ל-15% מהאימותים המורכבים. זה מיישם הרשאה מינימלית ומפחית משמעותית את ה-latency.
-
----
-
-## תרחיש: Claude Code for Continuous Integration
-
----
-
-## שאלה 16 (תרחיש: Claude Code for Continuous Integration)
-
-**מצב:** ה-CI pipeline שלכם מריץ את Claude Code CLI (במצב `--print`) עם CLAUDE.md שמספק הקשר פרויקט ל-code review, והמפתחים בדרך כלל מוצאים את הסקירות מהותיות. אבל הם מדווחים שקשה לשלב את הממצאים ב-workflow — Claude מוציא פסקאות נרטיביות שצריך להעתיק ידנית להערות ב-PR. הצוות רוצה לפרסם אוטומטית כל ממצא כהערת PR inline נפרדת במקום הרלוונטי בקוד, וזה דורש נתונים מובנים עם נתיב קובץ, מספר שורה, רמת חומרה ותיקון מוצע. איזו גישה הכי אפקטיבית?
-
-**איזו גישה הכי אפקטיבית?**
-
-- A) הוסיפו ל-CLAUDE.md סעיף "פורמט פלט לסקירה" עם דוגמאות לממצאים מובנים, כדי ש-Claude ילמד את הפורמט הצפוי מהקשר הפרויקט.
-- B) השתמשו בדגלי ה-CLI `--output-format json` ו-`--json-schema` כדי לאכוף ממצאים מובנים, ואז פרסרו את הפלט כדי לפרסם הערות inline דרך GitHub API. **[נכון]**
-- C) כללו בפרומפט הסקירה הוראות עיצוב מפורשות שמחייבות כל ממצא לעקוב אחרי תבנית שניתנת לפרסור, כמו `[FILE:path] [LINE:n] [SEVERITY:level] ...`.
-- D) השאירו את פורמט הסקירה הנרטיבי, אבל הוסיפו שלב סיכום שמשתמש ב-Claude כדי לייצר סיכום JSON מובנה של הממצאים.
-
-**למה B:** שימוש ב-`--output-format json` עם `--json-schema` אוכף פלט מובנה ברמת ה-CLI, ומבטיח JSON תקין עם השדות הנדרשים (נתיב קובץ, מספר שורה, חומרה, תיקון מוצע) שאפשר לפרסר באופן אמין ולפרסם כהערות PR inline דרך GitHub API. זה מנצל יכולות CLI מובנות שתוכננו במיוחד לפלט מובנה.
-
----
-
-## שאלה 17 (תרחיש: Claude Code for Continuous Integration)
-
-**מצב:** הצוות שלכם משתמש ב-Claude Code ליצירת הצעות קוד, אבל אתם מזהים תבנית: בעיות לא מובנות מאליהן — אופטימיזציות ביצועים ששוברות מקרי קצה, ניקויים שמשנים התנהגות באופן לא צפוי — נתפסות רק כשחבר צוות אחר סוקר את ה-PR. ההסקה של Claude בזמן היצירה מראה שהוא שקל את המקרים האלה אבל הגיע למסקנה שהגישה שלו נכונה. איזו גישה מטפלת ישירות בשורש הבעיה של מגבלת הבדיקה העצמית הזו?
-
-**איזו גישה מטפלת ישירות בשורש הבעיה?**
-
-- A) הריצו instance שני ועצמאי של Claude Code שיסקור את השינויים בלי גישה להסקה של ה-instance שיצר אותם. **[נכון]**
-- B) הפעילו מצב extended thinking בשלב היצירה כדי לאפשר שיקול מעמיק יותר לפני הפקת ההצעות.
-- C) הוסיפו לפרומפט היצירה הוראות מפורשות לסקירה עצמית, שמבקשות מ-Claude לבקר את ההצעות שלו לפני סיום הפלט.
-- D) כללו בהקשר הפרומפט את קבצי הבדיקות המלאים ואת התיעוד, כדי ש-Claude יבין טוב יותר את ההתנהגות הצפויה בזמן היצירה.
-
-**למה A:** instance שני ועצמאי של Claude Code בלי גישה להסקה של היוצר מטפל ישירות בשורש הבעיה, כי הוא נמנע מהטיית אישוש. נקודת המבט של "עיניים רעננות" מקבילה לסקירת עמיתים אנושית, שבה סוקר אחר תופס בעיות שהכותב הצדיק לעצמו.
-
----
-
-## שאלה 18 (תרחיש: Claude Code for Continuous Integration)
-
-**מצב:** רכיב ה-code review שלכם איטרטיבי: Claude מנתח את הקובץ שהשתנה, ואז עשוי לבקש קבצים קשורים (imports, מחלקות בסיס, בדיקות) דרך קריאות לכלים כדי להבין את ההקשר לפני שהוא נותן משוב סופי. האפליקציה שלכם מגדירה כלי שמאפשר ל-Claude לבקש תוכן קבצים; Claude קורא לכלי, מקבל תוצאות וממשיך בניתוח. אתם בוחנים עיבוד batch כדי להפחית את עלות ה-API. מה המגבלה הטכנית העיקרית בשקילת עיבוד batch עבור ה-workflow הזה?
-
-**מה המגבלה הטכנית העיקרית?**
-
-- A) עיבוד batch לא כולל correlation IDs למיפוי הפלטים חזרה לבקשות הקלט.
-- B) המודל האסינכרוני לא יכול להריץ כלים באמצע בקשה ולהחזיר תוצאות כדי ש-Claude ימשיך בניתוח. **[נכון]**
-- C) ה-Batch API לא תומך בהגדרות כלים בפרמטרים של הבקשה.
-- D) ה-latency של עיבוד batch, עד 24 שעות, איטי מדי למשוב על pull requests, אם כי ה-workflow היה עובד בכל מקרה אחר.
-
-**למה B:** במודל אסינכרוני של Batch API בסגנון "fire-and-forget" אין מנגנון ליירט קריאה לכלי במהלך בקשה, להריץ את הכלי ולהחזיר תוצאות כדי ש-Claude ימשיך בניתוח. זה לא תואם באופן יסודי workflows איטרטיביים של קריאה לכלים, שדורשים כמה סבבי בקשה/תשובה של כלים בתוך אינטראקציה לוגית אחת.
-
----
-
-## שאלה 19 (תרחיש: Claude Code for Continuous Integration)
-
-**מצב:** מערכת ה-CI/CD שלכם מריצה שלושה ניתוחים מבוססי Claude: (1) בדיקות סגנון מהירות על כל PR שחוסמות מיזוג עד שהן מסתיימות, (2) ביקורות אבטחה שבועיות מקיפות של כל ה-codebase, ו-(3) יצירה לילית של מקרי בדיקה למודולים שהשתנו לאחרונה. ה-Message Batches API מציע חיסכון של 50%, אבל העיבוד יכול להימשך עד 24 שעות. אתם רוצים לייעל את עלות ה-API תוך שמירה על חוויית מפתחים סבירה. איזה שילוב מתאים נכון כל משימה לגישת API?
-
-**איזה שילוב נכון?**
-
-- A) השתמשו ב-Message Batches API לכל שלוש המשימות כדי למקסם את חיסכון ה-50%, והגדירו את ה-pipeline לבצע polling לסיום ה-batch.
-- B) השתמשו בקריאות סינכרוניות לבדיקות הסגנון ב-PR; השתמשו ב-Message Batches API לביקורות האבטחה השבועיות וליצירת הבדיקות הלילית. **[נכון]**
-- C) השתמשו בקריאות סינכרוניות לכל שלוש המשימות לזמני תגובה עקביים, והסתמכו על prompt caching כדי להפחית עלויות בכל העומסים.
-- D) השתמשו בקריאות סינכרוניות לבדיקות הסגנון ב-PR וליצירת הבדיקות הלילית; השתמשו ב-Message Batches API רק לביקורות האבטחה השבועיות.
-
-**למה B:** בדיקות סגנון ב-PR חוסמות מפתחים ודורשות תגובה מיידית דרך קריאות סינכרוניות, בעוד שביקורות אבטחה שבועיות ויצירת בדיקות לילית הן משימות מתוזמנות עם מועדים גמישים שיכולות לסבול חלון batch של עד 24 שעות — וכך מושג חיסכון של 50% בשתיהן.
-
----
-
-## שאלה 20 (תרחיש: Claude Code for Continuous Integration)
-
-**מצב:** הסקירות האוטומטיות שלכם מוצאות בעיות אמיתיות, אבל המפתחים מדווחים שהמשוב לא ניתן ליישום. הממצאים כוללים ביטויים כמו "לוגיקת ניתוב טיקטים מורכבת" או "null pointer פוטנציאלי" בלי לפרט מה בדיוק לשנות. כשאתם מוסיפים הוראות מפורטות כמו "תמיד כלול הצעות תיקון קונקרטיות", המודל עדיין מפיק פלט לא עקבי — לפעמים מפורט, לפעמים מעורפל. איזו טכניקת prompting הכי אמינה בהפקת משוב שניתן ליישום באופן עקבי?
-
-**איזו טכניקת prompting הכי אמינה?**
-
-- A) חדדו עוד את ההוראות עם דרישות מפורשות יותר לכל חלק בפורמט המשוב (מיקום, בעיה, חומרה, תיקון מוצע).
-- B) הרחיבו את חלון ההקשר כך שיכלול יותר מה-codebase הסובב, כדי שלמודל יהיה מספיק מידע להציע תיקונים קונקרטיים.
-- C) מימשו גישה של שני מעברים שבה פרומפט אחד מזהה בעיות ופרומפט שני מייצר תיקונים, כדי לאפשר התמחות.
-- D) הוסיפו 3–4 דוגמאות few-shot שמראות את הפורמט הנדרש בדיוק: הבעיה שזוהתה, המיקום בקוד, הצעת תיקון קונקרטית. **[נכון]**
-
-**למה D:** דוגמאות few-shot הן הטכניקה הכי אפקטיבית להשגת פורמט פלט עקבי כשהוראות לבדן מניבות תוצאות משתנות. מתן 3–4 דוגמאות שמראות את המבנה הרצוי בדיוק (בעיה, מיקום, תיקון קונקרטי) נותן למודל תבנית קונקרטית לעקוב אחריה, וזה אמין יותר מהוראות מופשטות.
-
----
-
-## שאלה 21 (תרחיש: Claude Code for Continuous Integration)
-
-**מצב:** ה-CI pipeline שלכם כולל שני מצבי code review מבוססי Claude: hook של pre-merge-commit שחוסם מיזוג PR עד שהוא מסתיים, ו"ניתוח מעמיק" שרץ במהלך הלילה, מבצע polling לסיום ה-batch ומפרסם הצעות מפורטות ב-PR. אתם רוצים להפחית את עלות ה-API בעזרת ה-Message Batches API, שמציע חיסכון של 50% אבל דורש polling ויכול להימשך עד 24 שעות. איזה מצב צריך להשתמש בעיבוד batch?
-
-**איזה מצב צריך להשתמש בעיבוד batch?**
-
-- A) רק ה-hook של pre-merge-commit.
-- B) רק הניתוח המעמיק. **[נכון]**
-- C) שני המצבים.
-- D) אף אחד מהמצבים.
-
-**למה B:** הניתוח המעמיק הוא מועמד אידיאלי לעיבוד batch, כי הוא כבר רץ במהלך הלילה, סובל עיכוב ומשתמש במודל polling לפני פרסום התוצאות — וזה תואם את הארכיטקטורה האסינכרונית מבוססת ה-polling של ה-Message Batches API, תוך השגת חיסכון של 50%.
-
----
-
-## שאלה 22 (תרחיש: Claude Code for Continuous Integration)
-
-**מצב:** הסקירה האוטומטית שלכם מנתחת הערות ו-docstrings. הפרומפט הנוכחי מורה ל-Claude "לבדוק שההערות מדויקות ועדכניות". הממצאים מסמנים לעתים קרובות תבניות מקובלות (סימוני TODO, תיאורים פשוטים), ובמקביל מפספסים הערות שמתארות התנהגות שהקוד כבר לא מממש. איזה שינוי מטפל בשורש הבעיה של הניתוח הלא עקבי הזה?
-
-**איזה שינוי מטפל בשורש הבעיה?**
-
-- A) כללו נתוני `git blame` כדי ש-Claude יוכל לזהות הערות שקודמות לשינויי קוד אחרונים.
-- B) הוסיפו דוגמאות few-shot של הערות מטעות כדי לעזור למודל לזהות תבניות דומות ב-codebase.
-- C) סננו תבניות של TODO, FIXME והערות תיאוריות לפני הניתוח כדי להפחית רעש.
-- D) הגדירו קריטריונים מפורשים: סמנו הערות רק כשההתנהגות שהן טוענות לה סותרת את ההתנהגות בפועל של הקוד. **[נכון]**
-
-**למה D:** קריטריונים מפורשים — סימון הערות רק כשההתנהגות הנטענת סותרת את התנהגות הקוד בפועל — מטפלים ישירות בשורש הבעיה, כי הם מחליפים הוראה מעורפלת בהגדרה מדויקת של מה נחשב בעיה. זה מפחית false positives על תבניות מקובלות ופספוסים של הערות מטעות באמת.
-
----
-
-## שאלה 23 (תרחיש: Claude Code for Continuous Integration)
-
-**מצב:** מערכת ה-code review האוטומטית שלכם מציגה דירוגי חומרה לא עקביים — בעיות דומות כמו סיכוני null pointer מדורגות "קריטי" בחלק מה-PRs אבל רק "בינוני" באחרים. סקרי מפתחים מראים חוסר אמון גובר — רבים מתחילים לדחות ממצאים בלי לקרוא אותם כי "חצי מהם שגויים". קטגוריות עם הרבה false positives שוחקות את האמון גם בקטגוריות המדויקות. איזו גישה הכי משקמת את אמון המפתחים תוך שיפור המערכת?
-
-**איזו גישה הכי משקמת את אמון המפתחים?**
-
-- A) השביתו זמנית קטגוריות עם הרבה false positives (סגנון, שמות, תיעוד) והשאירו רק קטגוריות בעלות דיוק גבוה בזמן שאתם משפרים את הפרומפטים. **[נכון]**
-- B) השאירו את כל הקטגוריות פעילות, אבל הציגו ציוני ביטחון לכל ממצא כדי שהמפתחים יחליטו מה לבדוק.
-- C) השאירו את כל הקטגוריות פעילות והוסיפו דוגמאות few-shot כדי לשפר את הדיוק בכל קטגוריה במהלך השבועות הקרובים.
-- D) הפחיתו באופן אחיד את רמת ההחמרה בכל הקטגוריות כדי להוריד את שיעור ה-false positives הכולל.
-
-**למה A:** השבתה זמנית של קטגוריות עם הרבה false positives עוצרת מיד את שחיקת האמון, כי היא מסירה את הממצאים הרועשים שגורמים למפתחים לדחות הכל, ובמקביל שומרת את הערך מקטגוריות בעלות דיוק גבוה כמו אבטחה ונכונות. היא גם יוצרת מרחב לשפר את הפרומפטים לקטגוריות הבעייתיות לפני שמפעילים אותן מחדש.
-
----
-
-## שאלה 24 (תרחיש: Claude Code for Continuous Integration)
-
-**מצב:** הסקירה האוטומטית שלכם מייצרת הצעות למקרי בדיקה לכל PR. בסקירת PR שמוסיף מעקב אחר השלמת קורסים, Claude מציע 10 מקרי בדיקה, אבל משוב המפתחים מראה ש-6 מהם משכפלים תרחישים שכבר מכוסים בחבילת הבדיקות הקיימת. איזה שינוי הכי אפקטיבי בהפחתת הצעות כפולות?
-
-**איזה שינוי הכי אפקטיבי?**
-
-- A) כללו את קובץ הבדיקות הקיים בהקשר, כדי ש-Claude יוכל לקבוע אילו תרחישים כבר מכוסים. **[נכון]**
-- B) הקטינו את מספר ההצעות המבוקש מ-10 ל-5, בהנחה ש-Claude נותן עדיפות למקרים החשובים ביותר קודם.
-- C) הוסיפו הוראות שמכוונות את Claude להתמקד רק במקרי קצה ובמצבי שגיאה ולא במסלולי הצלחה.
-- D) מימשו post-processing שמסנן הצעות שהתיאורים שלהן תואמים שמות בדיקות קיימות לפי חפיפת מילות מפתח.
-
-**למה A:** הכללת קובץ הבדיקות הקיים מתקנת את שורש הכפילות: Claude יכול להימנע מהצעת תרחישים שכבר מכוסים רק אם הוא יודע אילו בדיקות כבר קיימות. זה נותן ל-Claude את המידע שהוא צריך כדי להציע בדיקות חדשות ובעלות ערך באמת.
-
----
-
-## שאלה 25 (תרחיש: Claude Code for Continuous Integration)
-
-**מצב:** אחרי שסקירה אוטומטית ראשונית מזהה 12 ממצאים, מפתח דוחף commits חדשים כדי לטפל בבעיות. הרצה חוזרת של הסקירה מפיקה 8 ממצאים, אבל המפתחים מדווחים ש-5 מהם משכפלים הערות קודמות על קוד שכבר תוקן ב-commits החדשים. מה הדרך הכי אפקטיבית לבטל את המשוב המיותר הזה תוך שמירה על יסודיות?
-
-**מה הדרך הכי אפקטיבית לבטל משוב מיותר?**
-
-- A) הריצו סקירה רק כשה-PR נוצר ובמצב הסופי לפני המיזוג, ודלגו על commits ביניים.
-- B) הוסיפו מסנן post-processing שמסיר ממצאים שתואמים ממצאים קודמים לפי נתיבי קבצים ותיאורי בעיות לפני פרסום ההערות.
-- C) הגבילו את היקף הסקירה לקבצים שהשתנו ב-push האחרון, והוציאו קבצים מ-commits קודמים.
-- D) כללו בהקשר את ממצאי הסקירה הקודמת והורו ל-Claude לדווח רק על בעיות חדשות או כאלה שעדיין לא נפתרו. **[נכון]**
-
-**למה D:** הכללת ממצאי הסקירה הקודמת בהקשר מאפשרת ל-Claude להבחין בין בעיות חדשות לבין כאלה שכבר טופלו ב-commits האחרונים. זה שומר על יסודיות הסקירה ומשתמש ביכולת ההסקה של Claude כדי להימנע ממשוב מיותר על קוד שתוקן.
-
----
-
-## שאלה 26 (תרחיש: Claude Code for Continuous Integration)
-
-**מצב:** סקריפט ה-pipeline שלכם מריץ `claude "Analyze this pull request for security issues"`, אבל ה-job נתקע ללא הגבלת זמן. הלוגים מראים ש-Claude Code ממתין לקלט אינטראקטיבי. מהי הדרך הנכונה להריץ את Claude Code ב-pipeline אוטומטי?
-
-**מהי הגישה הנכונה?**
-
-- A) הוסיפו דגל `--batch`: `claude --batch "Analyze this pull request for security issues"`.
-- B) הוסיפו את הדגל `-p`: `claude -p "Analyze this pull request for security issues"`. **[נכון]**
-- C) הפנו את stdin מ-`/dev/null`: `claude "Analyze this pull request for security issues" < /dev/null`.
-- D) הגדירו את משתנה הסביבה `CLAUDE_HEADLESS=true` לפני הרצת הפקודה.
-
-**למה B:** הדגל `-p` (או `--print`) הוא הדרך המתועדת להריץ את Claude Code באופן לא-אינטראקטיבי. הוא מעבד את הפרומפט, מדפיס את התוצאה ל-stdout ויוצא בלי להמתין לקלט מהמשתמש — אידיאלי ל-pipelines של CI/CD.
-
----
-
-## שאלה 27 (תרחיש: Claude Code for Continuous Integration)
-
-**מצב:** PR משנה 14 קבצים במודול למעקב מלאי. סקירה במעבר יחיד שמנתחת את כל הקבצים יחד מפיקה תוצאות לא עקביות: משוב מפורט על חלק מהקבצים אבל הערות שטחיות על אחרים, באגים ברורים שפוספסו, ומשוב סותר (דפוס מסוים מסומן כבעייתי בקובץ אחד, אבל קוד זהה מאושר בקובץ אחר באותו PR). איך כדאי לבנות מחדש את הסקירה?
-
-**איך כדאי לבנות מחדש את הסקירה?**
-
-- A) הריצו שלושה מעברי סקירה עצמאיים על כל ה-PR וסמנו רק בעיות שמופיעות לפחות בשתיים משלוש ההרצות.
-- B) פצלו למעברים ממוקדים: סקרו כל קובץ בנפרד לאיתור בעיות מקומיות, ואז הריצו מעבר נפרד ממוקד אינטגרציה שבוחן את זרימות הנתונים בין הקבצים. **[נכון]**
-- C) חייבו מפתחים לפצל PRs גדולים להגשות קטנות של 3–4 קבצים לפני הרצת הסקירה האוטומטית.
-- D) עברו למודל גדול יותר עם חלון הקשר גדול יותר, כדי שיוכל להקדיש תשומת לב מספקת לכל 14 הקבצים במעבר אחד.
-
-**למה B:** מעברים ממוקדים לכל קובץ מטפלים בשורש הבעיה — דילול תשומת הלב — כי הם מבטיחים עומק עקבי וזיהוי אמין של בעיות מקומיות. מעבר נפרד ממוקד אינטגרציה מכסה אחר כך היבטים חוצי-קבצים, כמו תלויות ואינטראקציות של זרימת נתונים.
-
----
-
-## שאלה 28 (תרחיש: Claude Code for Continuous Integration)
-
-**מצב:** ה-code review האוטומטי שלכם מפיק בממוצע 15 ממצאים ל-PR, והמפתחים מדווחים על שיעור false positives של 40%. צוואר הבקבוק הוא זמן הבדיקה: המפתחים צריכים להיכנס לכל ממצא ולקרוא את הנימוק של Claude לפני שהם מחליטים אם לתקן או לדחות. ה-CLAUDE.md שלכם כבר מכיל כללים מקיפים לדפוסים מקובלים, ובעלי העניין דחו כל גישה שמסננת ממצאים לפני שהמפתחים רואים אותם. איזה שינוי מטפל הכי טוב בזמן הבדיקה?
-
-**איזה שינוי מטפל הכי טוב בזמן הבדיקה?**
-
-- A) דרשו מ-Claude לכלול את הנימוק ואת הערכת הביטחון שלו ישירות בכל ממצא. **[נכון]**
-- B) הוסיפו post-processor שמנתח דפוסי ממצאים ומדכא אוטומטית את אלה שתואמים חתימות היסטוריות של false positives.
-- C) סווגו ממצאים כ"בעיות חוסמות" לעומת "הצעות", עם דרישות סקירה שונות לפי רמה.
-- D) הגדירו את Claude להציג רק ממצאים בביטחון גבוה, ולסנן סימונים לא-ודאיים לפני שהמפתחים רואים אותם.
-
-**למה A:** הכללת הנימוק והביטחון ישירות בכל ממצא מקצרת את זמן הבדיקה, כי היא מאפשרת למפתחים למיין במהירות בלי לפתוח כל ממצא. היא עומדת באילוץ "בלי סינון", כי כל הממצאים נשארים גלויים, ובו בזמן מאיצה את קבלת ההחלטות של המפתחים.
-
----
-
-## שאלה 29 (תרחיש: Claude Code for Continuous Integration)
-
-**מצב:** ניתוח של ה-code review האוטומטי שלכם מראה הבדלים גדולים בשיעור ה-false positives לפי קטגוריית ממצא: לממצאי security/correctness יש 8% false positives, לממצאי ביצועים 18%, לממצאי סגנון/שמות 52%, ולממצאי תיעוד 48%. סקרי מפתחים מראים חוסר אמון גובר — רבים מתחילים לדחות ממצאים בלי לקרוא אותם כי "חצי מהם שגויים". קטגוריות עם הרבה false positives שוחקות את האמון גם בקטגוריות המדויקות. איזו גישה הכי טובה להשבת אמון המפתחים תוך שיפור המערכת?
-
-**איזו גישה הכי טובה להשבת אמון המפתחים?**
-
-- A) השביתו זמנית את הקטגוריות עם הרבה false positives (סגנון, שמות, תיעוד) והשאירו רק קטגוריות בדיוק גבוה בזמן שאתם משפרים את הפרומפטים. **[נכון]**
-- B) השאירו את כל הקטגוריות פעילות, אבל הציגו ציון ביטחון לכל ממצא כדי שהמפתחים יחליטו מה לבדוק.
-- C) השאירו את כל הקטגוריות פעילות והוסיפו דוגמאות few-shot לשיפור הדיוק בכל קטגוריה במהלך השבועות הקרובים.
-- D) הפחיתו את רמת ההקפדה באופן אחיד בכל הקטגוריות כדי להוריד את שיעור ה-false positives הכולל.
-
-**למה A:** השבתה זמנית של קטגוריות עם הרבה false positives עוצרת מיד את שחיקת האמון, כי היא מסירה את הממצאים הרועשים שגורמים למפתחים לדחות הכל, ובמקביל שומרת על הערך של קטגוריות בדיוק גבוה כמו security ו-correctness. היא גם מפנה מקום לשיפור הפרומפטים של הקטגוריות הבעייתיות לפני שמפעילים אותן מחדש.
-
----
-
-## שאלה 30 (תרחיש: Claude Code for Continuous Integration)
-
-**מצב:** הצוות שלכם רוצה להוריד את עלויות ה-API של ניתוח אוטומטי. כרגע קריאות סינכרוניות ל-Claude משרתות שני תהליכי עבודה: (1) בדיקת pre-merge חוסמת שחייבת להסתיים לפני שמפתחים יכולים לבצע merge, ו-(2) דוח חוב טכני שנוצר במהלך הלילה לסקירה בבוקר שלמחרת. המנהל שלכם מציע להעביר את שניהם ל-Message Batches API כדי לחסוך 50%. איך כדאי להעריך את ההצעה?
-
-**איך כדאי להעריך את ההצעה?**
-
-- A) העבירו את שניהם לעיבוד batch, עם חזרה לקריאות סינכרוניות אם ה-batches לוקחים יותר מדי זמן.
-- B) העבירו את שני תהליכי העבודה לעיבוד batch, עם polling של הסטטוס כדי לוודא שהעיבוד הסתיים.
-- C) השתמשו בעיבוד batch רק לדוחות החוב הטכני; השאירו קריאות סינכרוניות לבדיקות ה-pre-merge. **[נכון]**
-- D) השאירו קריאות סינכרוניות לשני תהליכי העבודה כדי להימנע מבעיות בסדר תוצאות ה-batch.
-
-**למה C:** עיבוד ב-Message Batches API יכול להימשך עד 24 שעות בלי SLA על זמן תגובה. זה מקובל לדוחות חוב טכני שנוצרים בלילה, אבל לא מקובל לבדיקות pre-merge חוסמות שהמפתחים ממתינים להן. כך כל תהליך עבודה מותאם ל-API הנכון לפי דרישות זמן התגובה שלו.
-
----
-
-## תרחיש: Code Generation with Claude Code
-
----
-
-## שאלה 31 (תרחיש: Code Generation with Claude Code)
-
-**מצב:** ביקשתם מ-Claude Code לממש פונקציה שממירה תגובות API לפורמט פנימי מנורמל. אחרי שתי איטרציות, מבנה הפלט עדיין לא תואם את הציפיות — חלק מהשדות מקוננים אחרת ו-timestamps מפורמטים לא נכון. תיארתם את הדרישות בפרוזה, אבל Claude מפרש אותן אחרת בכל פעם.
-
-**איזו גישה הכי אפקטיבית לאיטרציה הבאה?**
-
-- A) כתבו JSON schema שמתאר את מבנה הפלט הצפוי ובדקו את הפלט של Claude מולו אחרי כל איטרציה.
-- B) ספקו 2–3 דוגמאות קלט-פלט קונקרטיות שמראות את ההמרה הצפויה לתגובות API מייצגות. **[נכון]**
-- C) כתבו מחדש את הדרישות בדיוק טכני רב יותר, עם מיפוי שדות מדויק, כללי קינון ומחרוזות פורמט ל-timestamps.
-- D) בקשו מ-Claude להסביר איך הוא מבין כרגע את הדרישות, כדי לזהות היכן הפרשנויות מתפצלות.
-
-**למה B:** דוגמאות קלט-פלט קונקרטיות מסירות את העמימות הטבועה בתיאורים בפרוזה, כי הן מראות ל-Claude את תוצאות ההמרה המדויקות הצפויות. זה מטפל ישירות בשורש הבעיה — פרשנות שגויה של דרישות טקסטואליות — באמצעות דפוסים חד-משמעיים לקינון שדות ולפורמט timestamps.
-
----
-
-## שאלה 32 (תרחיש: Code Generation with Claude Code)
-
-**מצב:** אתם צריכים להוסיף את Slack כערוץ התראות חדש. ב-codebase הקיים יש דפוסים ברורים ומבוססים לערוצי email, SMS ו-push. אבל ה-API של Slack מציע גישות אינטגרציה שונות מהותית — incoming webhooks (פשוט, חד-כיווני), bot tokens (תומכים באישור מסירה ובשליטה תוכנתית), או Slack Apps (אירועים דו-כיווניים, דורש אישור של ה-workspace). המשימה שלכם אומרת "הוסיפו תמיכה ב-Slack" בלי לציין שיטת אינטגרציה ובלי לדרוש יכולות מתקדמות כמו מעקב מסירה.
-
-**איך כדאי לגשת למשימה?**
-
-- A) התחילו במצב ביצוע ישיר עם incoming webhooks, כדי להתאים לדפוס ההתראות החד-כיווני הקיים.
-- B) עברו למצב תכנון כדי לבחון את אפשרויות האינטגרציה ואת ההשלכות הארכיטקטוניות, ואז הציגו המלצה לפני המימוש. **[נכון]**
-- C) התחילו במצב ביצוע ישיר ובנו שלד של מחלקת ערוץ Slack לפי הדפוסים הקיימים, ודחו את ההחלטה על שיטת האינטגרציה.
-- D) התחילו במצב ביצוע ישיר עם גישת bot token, כדי להבטיח שאישור מסירה יהיה אפשרי.
-
-**למה B:** לאינטגרציה עם Slack יש כמה גישות תקפות עם השלכות ארכיטקטוניות שונות משמעותית, והדרישות עמומות. מצב תכנון מאפשר לשקול את ה-trade-offs בין webhooks, bot tokens ו-Slack Apps ולהסכים על גישה לפני המימוש.
-
----
-
-## שאלה 33 (תרחיש: Code Generation with Claude Code)
-
-**מצב:** קובץ ה-CLAUDE.md שלכם גדל ליותר מ-400 שורות, ומכיל תקני קוד, מוסכמות בדיקות, רשימת תיוג מפורטת ל-PR review, הוראות deploy ונהלי migration של מסד הנתונים. אתם רוצים ש-Claude תמיד יפעל לפי תקני הקוד ומוסכמות הבדיקות, אבל יחיל את ההנחיות ל-PR review, ל-deploy ול-migrations רק כשמבצעים את המשימות האלה.
-
-**איזו גישת ארגון מחדש הכי אפקטיבית?**
-
-- A) העבירו את כל ההנחיות לקבצי Skills נפרדים מאורגנים לפי סוג תהליך העבודה, והשאירו ב-CLAUDE.md רק תיאור קצר של הפרויקט.
-- B) השאירו הכל ב-CLAUDE.md, אבל השתמשו בתחביר `@import` כדי לארגן לקבצים שמתוחזקים בנפרד לפי קטגוריה.
-- C) פצלו את CLAUDE.md לקבצים תחת `.claude/rules/` עם תבניות glob קשורות לנתיבים, כך שכל כלל נטען רק לסוגי הקבצים הרלוונטיים.
-- D) השאירו את התקנים האוניברסליים ב-CLAUDE.md וצרו Skills להנחיות ספציפיות לתהליכי עבודה (PR review, deploy, migrations) עם מילות טריגר. **[נכון]**
-
-**למה D:** תוכן CLAUDE.md נטען בכל סשן, ולכן תקני הקוד ומוסכמות הבדיקות תמיד חלים, בעוד Skills מופעלים לפי דרישה כש-Claude מזהה מילות טריגר — אידיאלי להנחיות ספציפיות לתהליכי עבודה כמו PR review, deploy ו-migrations.
-
----
-
-## שאלה 34 (תרחיש: Code Generation with Claude Code)
-
-**מצב:** הוטל עליכם לארגן מחדש את האפליקציה המונוליתית של הצוות ל-microservices. זה כרוך בשינויים בעשרות קבצים ודורש החלטות לגבי גבולות שירותים ותלויות בין מודולים.
-
-**איזו גישה כדאי לבחור?**
-
-- A) עברו למצב תכנון כדי לחקור את ה-codebase, להבין תלויות ולעצב את גישת המימוש לפני ביצוע שינויים. **[נכון]**
-- B) התחילו במצב ביצוע ישיר ועברו לתכנון רק אחרי שנתקלתם במורכבות בלתי צפויה במהלך המימוש.
-- C) התחילו במצב ביצוע ישיר ובצעו שינויים הדרגתיים, ותנו למימוש לחשוף את גבולות השירותים הטבעיים.
-- D) השתמשו בביצוע ישיר עם הוראות מפורטות מראש שמגדירות את המבנה של כל שירות.
-
-**למה A:** מצב תכנון הוא האסטרטגיה הנכונה לארגון מחדש ארכיטקטוני מורכב כמו פיצול מונוליט: הוא מאפשר חקירה בטוחה והחלטות מושכלות על גבולות לפני שמתחייבים לשינויים שעלולים להיות יקרים בהרבה קבצים.
-
----
-
-## שאלה 35 (תרחיש: Code Generation with Claude Code)
-
-**מצב:** הצוות שלכם יצר skill בשם `/analyze-codebase` שמבצע ניתוח קוד מעמיק — סריקת תלויות, ספירות כיסוי בדיקות ומדדי איכות קוד. אחרי הרצת הפקודה, חברי הצוות מדווחים ש-Claude נעשה פחות responsive בסשן ומאבד את ההקשר של המשימה המקורית.
-
-**איך הכי אפקטיבי לתקן את זה תוך שמירה על יכולות הניתוח המלאות?**
-
-- A) הוסיפו `context: fork` ב-frontmatter של ה-skill כדי להריץ את הניתוח בהקשר subagent מבודד. **[נכון]**
-- B) הוסיפו `model: haiku` ב-frontmatter כדי להשתמש במודל מהיר וזול יותר לניתוח.
-- C) פצלו את ה-skill לשלושה skills קטנים יותר, שכל אחד מהם מפיק פחות פלט.
-- D) הוסיפו ל-skill הוראות לדחוס את כל התוצאות לסיכום קצר לפני הצגתן.
-
-**למה A:** `context: fork` מריץ את הניתוח בהקשר subagent מבודד, כך שהפלט הגדול לא מזהם את חלון ההקשר של הסשן הראשי ו-Claude לא מאבד את המשימה המקורית. זה שומר על יכולת הניתוח המלאה ובו בזמן משאיר את הסשן הראשי responsive.
-
----
-
-## שאלה 36 (תרחיש: Code Generation with Claude Code)
-
-**מצב:** הצוות שלכם משתמש ב-skill בשם `/commit` ב-`.claude/skills/commit/SKILL.md`. מפתח אחד רוצה להתאים אותו לתהליך העבודה האישי שלו (פורמט שונה להודעות commit, בדיקות נוספות) בלי להשפיע על חברי הצוות.
-
-**מה אתם ממליצים?**
-
-- A) צרו גרסה אישית תחת `~/.claude/skills/` עם שם אחר, למשל `/my-commit`.
-- B) הוסיפו לוגיקה מותנית לפי שם המשתמש ב-frontmatter של ה-skill של הפרויקט.
-- C) צרו גרסה אישית ב-`~/.claude/skills/commit/SKILL.md` עם אותו שם. **[נכון]**
-- D) הגדירו `override: true` ב-frontmatter של ה-skill האישי כדי לתת לו עדיפות על פני גרסת הפרויקט.
-
-**למה C:** הרזולוציה של skills תלויה במיקום: enterprise גובר על אישי, ואישי גובר על פרויקט. לכן skill אישי ב-`~/.claude/skills/commit/SKILL.md` מסתיר את `.claude/skills/commit/SKILL.md` של הצוות עבור המפתח הזה בלבד — שום דבר ב-repository לא משתנה, כך שחברי הצוות ממשיכים להריץ את גרסת הפרויקט ו-`/commit` מתנהג אותו דבר אצל כל השאר. A עובד מבחינה טכנית, אבל זו המלצה חלשה יותר: ה-`/commit` של הפרויקט נשאר פעיל לצד `/my-commit`, ושני skills עם שדות `description` כמעט זהים הופכים את הבחירה האוטומטית של Claude ב-skill ללא צפויה, וגם שוברים את הרגלי השימוש ואת תיעוד הצוות שאומרים להריץ `/commit`. B נכשל כי ל-frontmatter של skill אין מנגנון תנאים או שם משתמש, וזה גם היה מחייב לערוך את קובץ הפרויקט המשותף, מה שהתרחיש שולל. D נכשל כי אין שדה `override` — הקדימות נקבעת לפי המיקום, לא לפי הצהרה.
-
----
-
-## שאלה 37 (תרחיש: Code Generation with Claude Code)
-
-**מצב:** הצוות שלכם משתמש ב-Claude Code כבר חודשים. לאחרונה שלושה מפתחים מדווחים ש-Claude פועל לפי ההנחיה "תמיד לכלול טיפול מקיף בשגיאות", אבל מפתח רביעי שהצטרף זה עתה אומר ש-Claude לא פועל לפיה. כל הארבעה עובדים באותו repo ויש להם קוד מעודכן.
-
-**מה הסיבה הסבירה ביותר ומה התיקון?**
-
-- A) ההנחיה נמצאת בקבצי `~/.claude/CLAUDE.md` ברמת המשתמש של המפתחים המקוריים, ולא ב-`.claude/CLAUDE.md` של הפרויקט. העבירו את ההוראה לקובץ ברמת הפרויקט כדי שכל חברי הצוות יקבלו אותה. **[נכון]**
-- B) ה-`~/.claude/CLAUDE.md` של המפתח החדש מכיל הוראות סותרות שגוברות על הגדרות הפרויקט; עליו למחוק את החלק הסותר.
-- C) Claude Code לומד העדפות לכל משתמש לאורך זמן; המפתח החדש צריך לחזור על הדרישה עד ש-Claude "יזכור" אותה.
-- D) Claude Code שומר את CLAUDE.md ב-cache אחרי הקריאה הראשונה; המפתחים המקוריים משתמשים בגרסאות מה-cache. כולם צריכים לנקות את ה-cache של Claude Code.
-
-**למה A:** אם ההנחיה נוספה רק להגדרות ברמת המשתמש של המפתחים המקוריים ולא ל-`.claude/CLAUDE.md` ברמת הפרויקט, חברי צוות חדשים לא יקבלו אותה. העברתה להגדרות ברמת הפרויקט מבטיחה שכל חברי הצוות, הנוכחיים והעתידיים, יקבלו את ההנחיה אוטומטית.
-
----
-
-## שאלה 38 (תרחיש: Code Generation with Claude Code)
-
-**מצב:** גיליתם שהכללת 2–3 דוגמאות מימוש מלאות של endpoints כהקשר משפרת משמעותית את העקביות ביצירת API endpoints חדשים. אבל ההקשר הזה שימושי רק ביצירת endpoints חדשים — לא בדיבוג, ב-code review או בעבודה אחרת בתיקיית ה-API.
-
-**איזו גישת הגדרה הכי אפקטיבית?**
-
-- A) הוסיפו את דוגמאות ה-endpoints ותיעוד הדפוסים ל-CLAUDE.md של הפרויקט כדי שיהיו זמינים תמיד.
-- B) הפנו ידנית לדוגמאות ה-endpoints בכל בקשת יצירה, על ידי העתקת הקוד לפרומפט.
-- C) הגדירו כללים ספציפיים לנתיב ב-`.claude/rules/api/` שכוללים את דוגמאות ה-endpoints ומופעלים בעבודה בתיקיית ה-API.
-- D) צרו skill שמפנה לדוגמאות ה-endpoints ומכיל הוראות לפעול לפי הדפוסים, ומופעל לפי דרישה באמצעות slash command. **[נכון]**
-
-**למה D:** skill שמופעל לפי דרישה טוען את הקשר הדוגמאות רק ביצירת endpoints חדשים, ולא במשימות לא קשורות כמו דיבוג או review. כך ההקשר הראשי נשאר נקי, ואיכות היצירה נשמרת גבוהה כשצריך.
-
----
-
-## שאלה 39 (תרחיש: Code Generation with Claude Code)
-
-**מצב:** הצוות שלכם יצר skill בשם `/migration` שמייצר קבצי migration למסד הנתונים. הוא מקבל את שם ה-migration דרך `$ARGUMENTS`. ב-production אתם רואים שלוש בעיות: (1) מפתחים מריצים לעיתים קרובות את ה-skill בלי ארגומנטים, מה שיוצר קבצים עם שמות גרועים, (2) ה-skill משתמש לפעמים בפרטי schema של מסד הנתונים משיחות קודמות לא קשורות, ו-(3) מפתח הריץ בטעות ניקוי בדיקות הרסני כשל-skill הייתה גישה רחבה לכלים.
-
-**איזו גישת הגדרה פותרת את שלוש הבעיות?**
-
-- A) השתמשו בפרמטרים מיקומיים `$1` ו-`$2` במקום `$ARGUMENTS` כדי לאכוף קלטים ספציפיים, כללו הפניות מפורשות לקבצי schema בתחביר `@` לשליטה בהקשר, והוסיפו ל-frontmatter תיאור שמזהיר מפעולות הרסניות.
-- B) הוסיפו `argument-hint` ב-frontmatter כדי לבקש את הפרמטרים הנדרשים, השתמשו ב-`context: fork` כדי לבודד את הביצוע, והגבילו את `allowed-tools` לפעולות כתיבת קבצים. **[נכון]**
-- C) פצלו ל-skills `/migration-create` ו-`/migration-apply`, הוסיפו הוראות ולידציה שמבקשות את שם ה-migration אם הוא חסר, והשתמשו בהיקפי `allowed-tools` שונים לכל אחד.
-- D) הוסיפו הוראות ולידציה ב-SKILL.md של ה-skill כדי לוודא ש-`$ARGUMENTS` הוא שם תקין, הוסיפו הנחיות להתעלם מהקשר שיחות קודמות, ופרטו פעולות אסורות שיש להימנע מהן.
-
-**למה B:** הגישה הזו משתמשת בשלוש יכולות הגדרה נפרדות כדי לטפל בכל בעיה: `argument-hint` משפר את הזנת הארגומנטים ומצמצם ארגומנטים חסרים, `context: fork` מונע זליגת הקשר משיחות קודמות, ו-`allowed-tools` מגביל את ה-skill לפעולות כתיבת קבצים בטוחות ומונע פעולות הרסניות.
-
----
-
-## שאלה 40 (תרחיש: Code Generation with Claude Code)
-
-**מצב:** ב-codebase שלכם יש אזורים עם מוסכמות קוד שונות: קומפוננטות React משתמשות בסגנון פונקציונלי עם hooks, API handlers משתמשים ב-async/await עם טיפול שגיאות ספציפי, ומודלים של מסד הנתונים פועלים לפי repository pattern. קבצי הבדיקות מפוזרים ב-codebase ליד הקוד הנבדק (למשל `Button.test.tsx` ליד `Button.tsx`), ואתם רוצים שכל הבדיקות יפעלו לפי אותן מוסכמות בלי קשר למיקומן.
-
-**מהי הדרך הנתמכת ביותר לוודא ש-Claude יחיל אוטומטית את המוסכמות הנכונות ביצירת קוד?**
-
-- A) שימו את כל המוסכמות ב-CLAUDE.md בשורש תחת כותרות לכל אזור, וסמכו על Claude שיסיק איזה חלק רלוונטי.
-- B) צרו skills ב-`.claude/skills/` לכל סוג קוד, עם המוסכמות בתוך כל SKILL.md.
-- C) שימו קובץ CLAUDE.md נפרד בכל תת-תיקייה עם המוסכמות של אותו אזור.
-- D) צרו קבצי כללים תחת `.claude/rules/` עם YAML frontmatter שמגדיר תבניות glob, כדי להחיל מוסכמות באופן מותנה לפי נתיבי קבצים. **[נכון]**
-
-**למה D:** קבצי `.claude/rules/` עם YAML frontmatter ותבניות glob (למשל `**/*.test.tsx`, `src/api/**/*.ts`) מאפשרים החלה דטרמיניסטית של מוסכמות לפי נתיב, בלי קשר למבנה התיקיות. זו הגישה הנתמכת ביותר לדפוסים חוצי-codebase כמו קבצי בדיקות מפוזרים.
-
----
-
-## שאלה 41 (תרחיש: Code Generation with Claude Code)
-
-**מצב:** אתם רוצים ליצור slash command מותאם `/review` שמריץ את רשימת התיוג הסטנדרטית של הצוות ל-code review. הוא צריך להיות זמין לכל מפתח כשהוא עושה clone או מעדכן את ה-repository.
-
-**איפה ליצור את קובץ הפקודה?**
-
-- A) ב-`~/.claude/commands/` בתיקיית הבית של כל מפתח.
-- B) ב-repository של הפרויקט תחת `.claude/commands/`. **[נכון]**
-- C) ב-`.claude/config.json` כמערך של פקודות.
-- D) ב-CLAUDE.md בשורש הפרויקט.
-
-**למה B:** הצבת slash commands מותאמים תחת `.claude/commands/` בתוך ה-repository של הפרויקט מבטיחה שהם version-controlled וזמינים אוטומטית לכל מפתח שעושה clone או מעדכן את ה-repo. זה המיקום המיועד לפקודות מותאמות ברמת הפרויקט ב-Claude Code.
-
----
-
-## שאלה 42 (תרחיש: Code Generation with Claude Code)
-
-**מצב:** ה-CLAUDE.md של הצוות שלכם גדל מעבר ל-500 שורות ומערבב מוסכמות TypeScript, הנחיות בדיקות, דפוסי API ונהלי deploy. למפתחים קשה למצוא ולעדכן את החלקים הנכונים.
-
-**באיזו גישה תומך Claude Code לארגון הוראות ברמת הפרויקט למודולים נושאיים ממוקדים?**
-
-- A) הגדירו קובץ `.claude/config.yaml` שממפה תבניות קבצים לחלקים ספציפיים בתוך CLAUDE.md.
-- B) צרו קבצי Markdown נפרדים ב-`.claude/rules/`, שכל אחד מהם מכסה נושא אחד (למשל `testing.md`, `api-conventions.md`). **[נכון]**
-- C) פצלו את ההוראות לקבצי README.md בתת-תיקיות רלוונטיות, ש-Claude טוען אוטומטית כהוראות.
-- D) צרו כמה קבצים בשם CLAUDE.md ברמות שונות של עץ התיקיות, שכל אחד מהם גובר על הוראות ההורה.
-
-**למה B:** Claude Code תומך בתיקיית `.claude/rules/` שבה אפשר ליצור קבצי Markdown נפרדים להנחיות לפי נושא (למשל `testing.md`, `api-conventions.md`), מה שמאפשר לצוותים לארגן סטים גדולים של הוראות במודולים ממוקדים וקלים לתחזוקה.
-
----
-
-## שאלה 43 (תרחיש: Code Generation with Claude Code)
-
-**מצב:** יצרתם skill מותאם `/explore-alternatives` שהצוות שלכם משתמש בו כדי לעשות סיעור מוחות ולהעריך גישות מימוש לפני שבוחרים אחת. מפתחים מדווחים שאחרי הרצת ה-skill, התגובות הבאות של Claude מושפעות מדיון החלופות — לפעמים הוא מפנה לגישות שנדחו או שומר הקשר חקירה שמפריע למימוש בפועל.
-
-**איך הכי אפקטיבי להגדיר את ה-skill הזה?**
-
-- A) השתמשו בקידומת `!` ב-skill כדי להריץ את לוגיקת החקירה כתת-תהליך bash.
-- B) הוסיפו `context: fork` ב-frontmatter של ה-skill. **[נכון]**
-- C) פצלו לשני skills — `/explore-start` ו-`/explore-end` — כדי לסמן גבולות שבהם יש לזרוק את הקשר החקירה.
-- D) צרו את ה-skill ב-`~/.claude/skills/` במקום ב-`.claude/skills/`.
-
-**למה B:** `context: fork` מריץ את ה-skill בהקשר subagent מבודד, כך שדיוני החקירה לא מזהמים את היסטוריית השיחה הראשית. זה מונע מגישות שנדחו ומהקשר סיעור המוחות להשפיע על עבודת המימוש שאחר כך.
-
----
-
-## שאלה 44 (תרחיש: Code Generation with Claude Code)
-
-**מצב:** הצוות שלכם רוצה להוסיף שרת GitHub MCP לחיפוש PRs ולבדיקת סטטוס CI דרך Claude Code. לכל אחד משישת המפתחים יש GitHub access token אישי משלו. אתם רוצים כלים עקביים בכל הצוות בלי לבצע commit של credentials ל-version control.
-
-**איזו גישת הגדרה הכי אפקטיבית?**
-
-- A) כל מפתח יוסיף את השרת ב-user scope באמצעות `claude mcp add --scope user`.
-- B) צרו wrapper לשרת MCP שקורא tokens מקובץ `.env` ומעביר קריאות ל-GitHub API כ-proxy, ואז הוסיפו את ה-wrapper ל-`.mcp.json` של הפרויקט.
-- C) הוסיפו את השרת ל-`.mcp.json` של הפרויקט עם החלפת משתני סביבה (`${GITHUB_TOKEN}`) לאימות, ותעדו את משתנה הסביבה הנדרש ב-README של הפרויקט. **[נכון]**
-- D) הגדירו את השרת ב-project scope עם token זמני (placeholder), ואמרו למפתחים לדרוס אותו בהגדרות המקומיות שלהם.
-
-**למה C:** `.mcp.json` של הפרויקט עם החלפת משתני סביבה הוא הפתרון האידיומטי: הוא מספק מקור אמת יחיד ומנוהל ב-version control להגדרות MCP, ובו בזמן מאפשר לכל מפתח לספק credentials דרך משתני סביבה. תיעוד המשתנה מקל על קליטת מפתחים חדשים בלי לבצע commit של סודות.
-
----
-
-## שאלה 45 (תרחיש: Code Generation with Claude Code)
-
-**מצב:** אתם מוסיפים wrappers לטיפול בשגיאות סביב קריאות ל-API חיצוניים ב-codebase של 120 קבצים. לעבודה שלושה שלבים: (1) גילוי כל נקודות הקריאה והדפוסים, (2) עיצוב משותף של גישת הטיפול בשגיאות, ו-(3) מימוש עקבי של ה-wrappers. בשלב 1, Claude מפיק פלט גדול שמפרט מאות נקודות קריאה עם הקשר, וממלא במהירות את חלון ההקשר לפני שהגילוי מסתיים.
-
-**איזו גישה הכי אפקטיבית להשלמת המשימה תוך שמירה על עקביות המימוש?**
-
-- A) השתמשו ב-Explore subagent לשלב 1 כדי לבודד את פלט הגילוי המפורט ולהחזיר סיכום, ואז המשיכו את שלבים 2–3 בשיחה הראשית. **[נכון]**
-- B) בצעו את כל השלבים בשיחה הראשית, והשתמשו מדי פעם ב-`/compact` כדי לצמצם את השימוש בהקשר תוך כדי מעבר על הקבצים.
-- C) עברו ל-headless mode עם `--continue`, והעבירו סיכומי הקשר מפורשים בין קריאות ה-batch כדי לשמור על רציפות.
-- D) הגדירו את דפוס הטיפול בשגיאות ב-CLAUDE.md, ואז עבדו על הקבצים ב-batches לאורך כמה סשנים, בהסתמך על קובץ הזיכרון המשותף לעקביות.
-
-**למה A:** Explore subagent מבודד את פלט הגילוי המפורט בהקשר נפרד ומחזיר לשיחה הראשית רק סיכום תמציתי. זה שומר את חלון ההקשר הראשי לשלבי העיצוב המשותף והמימוש העקבי, שבהם להקשר השמור יש הכי הרבה ערך.
-
----
-
-## תרחיש: Customer Support Agent
-
----
-
-## שאלה 46 (תרחיש: Customer Support Agent)
-
-**מצב:** במהלך הבדיקות אתם שמים לב שהסוכן קורא לעיתים קרובות ל-`get_customer` כשמשתמשים שואלים על סטטוס הזמנה, למרות ש-`lookup_order` היה מתאים יותר. מה כדאי לבדוק קודם כדי לטפל בבעיה?
-
-**מה כדאי לבדוק קודם?**
-
-- A) מימשו מסווג preprocessing שמזהה בקשות הקשורות בהזמנות ומנתב אותן ישירות ל-`lookup_order`.
-- B) צמצמו את מספר הכלים הזמינים לסוכן כדי לפשט את הבחירה.
-- C) הוסיפו ל-system prompt דוגמאות few-shot שמכסות את כל דפוסי בקשות ההזמנה האפשריים, כדי לשפר את בחירת הכלים.
-- D) בדקו את תיאורי הכלים כדי לוודא שהם מבחינים בבירור בין המטרה של כל כלי. **[נכון]**
-
-**למה D:** תיאורי הכלים הם הקלט העיקרי שהמודל משתמש בו כדי להחליט לאיזה כלי לקרוא. כשסוכן בוחר בעקביות בכלי הלא נכון, צעד האבחון הראשון הוא לוודא שתיאורי הכלים מפרידים בבירור בין המטרה וגבולות השימוש של כל כלי.
-
----
-
-## שאלה 47 (תרחיש: Customer Support Agent)
-
-**מצב:** הסוכן שלכם מטפל בבקשות עם בעיה אחת בדיוק של 94% (למשל "אני צריך החזר כספי על הזמנה #1234"). אבל כשלקוחות כוללים כמה בעיות בהודעה אחת (למשל "אני צריך החזר כספי על הזמנה #1234 ורוצה גם לעדכן את כתובת המשלוח של הזמנה #5678"), הדיוק בבחירת הכלים יורד ל-58%. הסוכן בדרך כלל פותר רק בעיה אחת או מערבב פרמטרים בין הבקשות. איזו גישה משפרת הכי אפקטיבית את האמינות בבקשות עם כמה בעיות?
-
-**איזו גישה הכי אפקטיבית?**
-
-- A) מימשו שכבת preprocessing שמשתמשת בקריאה נפרדת למודל כדי לפרק הודעות עם כמה בעיות לבקשות נפרדות, לטפל בכל אחת באופן עצמאי ולמזג את התוצאות.
-- B) אחדו כלים קשורים לפחות כלים אוניברסליים.
-- C) הוסיפו לפרומפט דוגמאות few-shot שמדגימות חשיבה נכונה וסדר כלים נכון לבקשות עם כמה בעיות. **[נכון]**
-- D) מימשו ולידציה של תגובות שמזהה תשובות חלקיות ומפעילה אוטומטית את הסוכן מחדש כדי לפתור את הבעיות שפוספסו.
-
-**למה C:** דוגמאות few-shot שמדגימות חשיבה נכונה וסדר כלים נכון לבקשות עם כמה בעיות הן האפקטיביות ביותר, כי הסוכן כבר מתפקד היטב בבעיות בודדות — מה שהוא צריך זה הכוונה לגבי הדפוס של פירוק וניתוב של כמה בעיות ושמירה על הפרדת הפרמטרים.
-
----
-
-## שאלה 48 (תרחיש: Customer Support Agent)
-
-**מצב:** לוגים מ-production מראים שבבקשות פשוטות כמו "החזר כספי על הזמנה #1234", הסוכן פותר את הבעיה ב-3–4 קריאות לכלים עם 91% הצלחה. אבל בבקשות מורכבות כמו "חויבתי פעמיים, ההנחה שלי לא הופעלה, ואני רוצה לבטל", הסוכן מבצע בממוצע 12+ קריאות לכלים עם הצלחה של 54% בלבד — לעיתים קרובות הוא חוקר את הבעיות אחת אחרי השנייה ושולף נתוני לקוח מיותרים לכל אחת. איזה שינוי משפר הכי אפקטיבית את הטיפול בבקשות מורכבות?
-
-**איזה שינוי הכי אפקטיבי?**
-
-- A) הוסיפו נקודות ביקורת מפורשות בין השלבים, שמחייבות את הסוכן לתעד התקדמות אחרי פתרון כל בעיה לפני המעבר לבאה.
-- B) צמצמו את מספר הכלים על ידי איחוד `get_customer`, `lookup_order` והכלים הקשורים לחיוב לכלי יחיד `investigate_issue`.
-- C) פרקו את הבקשה לבעיות נפרדות, ואז חקרו כל אחת במקביל עם הקשר לקוח משותף לפני סינתזה של פתרון סופי. **[נכון]**
-- D) הוסיפו ל-system prompt דוגמאות few-shot שמדגימות רצפי קריאות כלים אידיאליים לתרחישי חיוב מורכבים שונים.
-
-**למה C:** פירוק לבעיות נפרדות וחקירה מקבילית עם הקשר לקוח משותף פותרים את שתי הבעיות המרכזיות: הם מבטלים שליפת נתונים מיותרת באמצעות שימוש חוזר בהקשר המשותף בין הבעיות, ומצמצמים את סך לולאות קריאות הכלים באמצעות חקירה מקבילית לפני סינתזה של פתרון יחיד.
-
----
-
-## שאלה 49 (תרחיש: Customer Support Agent)
-
-**מצב:** הסוכן שלכם משיג 55% פתרון במגע ראשון, הרבה מתחת ליעד של 80%. הלוגים מראים שהוא מסלים מקרים פשוטים (החלפות סטנדרטיות של מוצרים פגומים עם הוכחה בתמונה), ובמקביל מנסה לטפל באופן אוטונומי במצבים מורכבים שדורשים חריגות ממדיניות. מהי הדרך האפקטיבית ביותר לשפר את הקליברציה של ההסלמה?
-
-**מהי הדרך האפקטיבית ביותר לשפר את הקליברציה של ההסלמה?**
-
-- A) דרשו מהסוכן לדרג את הביטחון שלו בסולם 1–10 לפני כל תגובה, ונתבו אוטומטית לבני אדם כשהביטחון יורד מתחת לסף.
-
-- B) פרסו מודל מסווג נפרד שאומן על פניות היסטוריות, כדי לחזות אילו בקשות צריכות הסלמה לפני שהסוכן הראשי מתחיל לעבד אותן.
-- C) הוסיפו ל-system prompt קריטריוני הסלמה מפורשים עם דוגמאות few-shot שמראות מתי להסלים ומתי לפתור באופן אוטונומי. **[נכון]**
-- D) מימשו ניתוח sentiment כדי לקבוע את רמת התסכול של הלקוח, והסלימו אוטומטית מעבר לסף sentiment שלילי.
-
-**למה C:** קריטריוני הסלמה מפורשים עם דוגמאות few-shot מטפלים ישירות בשורש הבעיה — גבולות החלטה לא ברורים בין מקרים פשוטים למורכבים. זו התערבות ראשונה מידתית ואפקטיבית ביותר, שמלמדת את הסוכן מתי להסלים ומתי לפתור באופן אוטונומי, בלי תשתית נוספת.
-
----
-
-## שאלה 50 (תרחיש: Customer Support Agent)
-
-**מצב:** אחרי קריאה ל-`get_customer` ול-`lookup_order`, לסוכן יש את כל נתוני המערכת הזמינים, אבל הוא עדיין מתמודד עם אי-ודאות. איזה מצב הוא הטריגר המוצדק ביותר לקריאה ל-`escalate_to_human`?
-
-**איזה מצב הכי מצדיק הסלמה?**
-
-- A) לקוח רוצה לבטל הזמנה שנשלחה אתמול ותגיע מחר. הסוכן צריך להסלים כי הלקוח עשוי לשנות את דעתו אחרי קבלת החבילה.
-- B) לקוח טוען שלא קיבל הזמנה, אבל המעקב מראה שהיא נמסרה ונחתמה בכתובת שלו לפני שלושה ימים. הסוכן צריך להסלים כי הצגת ראיות סותרות עלולה לפגוע בקשר עם הלקוח.
-- C) לקוח מבקש התאמת מחיר למתחרה. המדיניות שלכם מאפשרת התאמות מחיר לירידות מחיר באתר שלכם בתוך 14 ימים, אבל לא אומרת דבר על מחירי מתחרים. הסוכן צריך להסלים לצורך פרשנות מדיניות. **[נכון]**
-- D) הודעת לקוח כוללת גם שאלת חיוב וגם החזרת מוצר. הסוכן צריך להסלים כדי שאדם יתאם את שתי הבעיות באינטראקציה אחת.
-
-**למה C:** זה פער אמיתי במדיניות: כללי החברה מכסים ירידות מחיר באתר שלכם, אבל לא מתייחסים להתאמת מחיר למתחרים. אסור לסוכן להמציא מדיניות, והוא צריך להסלים לשיקול דעת אנושי לגבי האופן שבו יש לפרש או להרחיב את הכללים הקיימים.
-
----
-
-## שאלה 51 (תרחיש: Customer Support Agent)
-
-**מצב:** לוגים מ-production מראים שב-12% מהמקרים הסוכן מדלג על `get_customer` וקורא ישירות ל-`lookup_order` רק עם השם שהלקוח מסר, מה שלפעמים מוביל לזיהוי שגוי של חשבונות ולהחזרים שגויים. איזה שינוי מתקן את בעיית האמינות הזו בצורה הכי אפקטיבית?
-
-**איזה שינוי הכי אפקטיבי?**
-
-- A) הוסיפו דוגמאות few-shot שמראות שהסוכן תמיד קורא קודם ל-`get_customer`, גם כשלקוחות מוסרים פרטי הזמנה מיוזמתם.
-- B) מימשו מסווג ניתוב שמנתח כל בקשה ומפעיל רק תת-קבוצה של כלים שמתאימה לסוג הבקשה.
-- C) הוסיפו precondition תוכנתי שחוסם את `lookup_order` ו-`process_refund` עד ש-`get_customer` מחזיר מזהה לקוח מאומת. **[נכון]**
-- D) חזקו את ה-system prompt עם הצהרה שאימות לקוח דרך `get_customer` הוא חובה לפני כל פעולה על הזמנות.
-
-**למה C:** precondition תוכנתי נותן הבטחה דטרמיניסטית שהרצף הנדרש נשמר. זו הגישה הכי אפקטיבית כי היא מבטלת את האפשרות לדלג על האימות, בלי קשר להתנהגות ה-LLM.
-
----
-
-## שאלה 52 (תרחיש: Customer Support Agent)
-
-**מצב:** מדדי production מראים שבפתרון מחלוקות חיוב מורכבות או החזרות של כמה הזמנות, ציוני שביעות הרצון של הלקוחות נמוכים ב-15% לעומת מקרים פשוטים, גם כשהפתרון נכון מבחינה טכנית. ניתוח שורש הבעיה מראה שהסוכן מספק פתרונות מדויקים, אבל מסביר את הנימוקים בצורה לא עקבית: לפעמים משמיט פרטי מדיניות רלוונטיים, לפעמים חסרים מידע על לוחות זמנים או הצעדים הבאים. פערי ההקשר הספציפיים משתנים ממקרה למקרה. אתם רוצים לשפר את איכות הפתרונות בלי להוסיף פיקוח אנושי. איזו גישה הכי אפקטיבית?
-
-**איזו גישה הכי אפקטיבית?**
-
-- A) הוסיפו שלב ביקורת עצמית שבו הסוכן מעריך טיוטת תשובה מבחינת שלמות: מוודא שהיא פותרת את הבעיה של הלקוח, כוללת הקשר רלוונטי וצופה שאלות המשך. **[נכון]**
-- B) הוסיפו שלב אישור שבו הסוכן שואל "האם זה פותר לגמרי את הבעיה שלך?" לפני הסגירה, כדי לאפשר ללקוחות לבקש מידע נוסף אם צריך.
-- C) שדרגו את המודל מ-Haiku ל-Sonnet במקרים מורכבים, עם ניתוב לפי מדד מורכבות מוגדר.
-- D) הוסיפו ל-system prompt דוגמאות few-shot שמראות הסברים מלאים לחמישה סוגים נפוצים של מקרים מורכבים, ומדגימות איך לכלול הקשר מדיניות, לוחות זמנים וצעדים הבאים.
-
-**למה A:** שלב ביקורת עצמית (תבנית evaluator-optimizer) מטפל ישירות בחוסר העקביות בשלמות ההסברים, כי הוא מכריח את הסוכן להעריך את הטיוטה שלו מול קריטריונים קונקרטיים, כמו הקשר מדיניות, לוחות זמנים וצעדים הבאים, לפני שהוא מציג אותה. כך נתפסים פערים ספציפיים לכל מקרה בלי פיקוח אנושי.
-
----
-
-## שאלה 53 (תרחיש: Customer Support Agent)
-
-**מצב:** מדדי production מראים שהסוכן שלכם מבצע בממוצע 4+ לולאות API לכל פתרון. ניתוח מגלה ש-Claude מבקש לעתים קרובות את `get_customer` ואת `lookup_order` בתורות נפרדים ועוקבים, גם כששניהם נדרשים כבר מההתחלה. מה הדרך הכי אפקטיבית לצמצם את מספר הלולאות?
-
-**מה הדרך הכי אפקטיבית לצמצם לולאות?**
-
-- A) מימשו ביצוע ספקולטיבי שקורא אוטומטית, במקביל לכל כלי שהתבקש, לכלים שכנראה יידרשו, ומחזיר את כל התוצאות בלי קשר למה שהתבקש.
-- B) הגדילו את `max_tokens` כדי לתת ל-Claude יותר מקום לתכנן ולאחד בקשות לכלים באופן טבעי.
-- C) צרו כלים מורכבים כמו `get_customer_with_orders` שמאגדים צירופי חיפוש נפוצים לקריאה אחת.
-- D) הנחו את Claude בפרומפט לאגד בקשות לכלים לתור אחד ולהחזיר את כל התוצאות יחד לפני קריאת ה-API הבאה. **[נכון]**
-
-**למה D:** הנחיה ל-Claude לאגד בקשות לכלים קשורים לתור אחד מנצלת את היכולת המובנית שלו לבקש כמה כלים בבת אחת. זה מתקן ישירות את דפוס הקריאות העוקבות עם שינוי ארכיטקטוני מינימלי.
-
----
-
-## שאלה 54 (תרחיש: Customer Support Agent)
-
-**מצב:** לוגים מ-production מראים דפוס: לקוחות מתייחסים לסכומים ספציפיים (למשל "ההנחה של 15% שהזכרתי"), אבל הסוכן עונה עם ערכים שגויים. בדיקה מראה שהפרטים האלה הוזכרו לפני 20+ תורות ודוחסו לסיכומים מעורפלים כמו "נדון תמחור מבצע". איזה תיקון הכי אפקטיבי?
-
-**איזה תיקון הכי אפקטיבי?**
-
-- A) העלו את סף הסיכום מ-70% ל-85% כדי שלשיחות יהיה יותר מקום לפני שהסיכום מופעל.
-- B) שמרו את היסטוריית השיחה המלאה באחסון חיצוני ומימשו שליפה כשהסוכן מזהה התייחסויות כמו "כמו שהזכרתי".
-- C) חלצו עובדות עסקה (סכומים, תאריכים, מספרי הזמנה) לבלוק קבוע של "עובדות המקרה" שנכלל בכל פרומפט, מחוץ להיסטוריה המסוכמת. **[נכון]**
-- D) שנו את פרומפט הסיכום כך שישמר במפורש, מילה במילה, את כל המספרים, האחוזים, התאריכים והציפיות שהלקוח הביע.
-
-**למה C:** סיכום מאבד מטבעו פרטים מדויקים. חילוץ עובדות העסקה לבלוק מובנה של "עובדות המקרה" מחוץ להיסטוריה המסוכמת שומר על המידע הקריטי, כך שהוא זמין באופן אמין בכל פרומפט, לא משנה כמה תורות כבר סוכמו.
-
----
-
-## שאלה 55 (תרחיש: Customer Support Agent)
-
-**מצב:** הכלי `get_customer` שלכם מחזיר את כל ההתאמות בחיפוש לפי שם. כרגע, כשיש כמה תוצאות, Claude בוחר את הלקוח עם ההזמנה האחרונה, אבל נתוני production מראים שבהתאמות לא-חד-משמעיות זה בוחר בחשבון הלא נכון ב-15% מהמקרים. איך כדאי לטפל בזה?
-
-**איך כדאי לטפל בזה?**
-
-- A) מימשו מערכת ציוני ביטחון שפועלת באופן אוטונומי מעל ביטחון של 85% ומבקשת הבהרה מתחת לסף.
-- B) הנחו את Claude לבקש מזהה נוסף (אימייל, טלפון או מספר הזמנה) כש-`get_customer` מחזיר כמה התאמות, לפני כל פעולה שקשורה ללקוח ספציפי. **[נכון]**
-- C) שנו את `get_customer` כך שיחזיר רק את ההתאמה הסבירה ביותר לפי אלגוריתם דירוג, וכך תבוטל העמימות.
-- D) הוסיפו לפרומפט דוגמאות few-shot שמדגימות חשיבה נכונה ורצף כלים נכון בהתאמות לא-חד-משמעיות.
-
-**למה B:** לבקש מהמשתמש מזהה נוסף זו הדרך הכי אמינה לפתור עמימות, כי למשתמש יש ידיעה ודאית על הזהות שלו. תור שיחה אחד נוסף הוא מחיר קטן כדי לבטל שיעור שגיאה של 15% שנגרם מבחירת חשבון לא נכון.
-
----
-
-## שאלה 56 (תרחיש: Customer Support Agent)
-
-**מצב:** לוגים מ-production מראים דפוס עקבי: כשלקוחות כוללים בהודעה את המילה "account" (למשל "I want to check my account for an order I made yesterday"), הסוכן קורא קודם ל-`get_customer` ב-78% מהמקרים. כשלקוחות מנסחים בקשות דומות בלי "account" (למשל "I want to check an order I made yesterday"), הוא קורא קודם ל-`lookup_order` ב-93% מהמקרים. תיאורי הכלים ברורים וחד-משמעיים. מה שורש הבעיה הסביר ביותר לפער הזה?
-
-**מה שורש הבעיה הסביר ביותר?**
-
-- A) ה-system prompt מכיל הוראות רגישות למילות מפתח שמכוונות את ההתנהגות לפי מונחים כמו "account", ויוצרות דפוסי בחירת כלים לא מכוונים. **[נכון]**
-- B) האימון הבסיסי של המודל יוצר אסוציאציות בין המונח "account" לפעולות שקשורות ללקוח, והן גוברות על תיאורי הכלים.
-- C) המודל צריך יותר נתוני אימון על הודעות עם כמה מושגים, וצריך לעשות לו fine-tuning על דוגמאות שמכילות גם מונחי חשבון וגם מונחי הזמנה.
-- D) תיאורי הכלים צריכים דוגמאות שליליות נוספות שמפרטות מתי לא להשתמש בכל כלי, כדי למנוע את הבלבול שנגרם ממילות המפתח.
-
-**למה A:** הדפוס השיטתי שמונע ממילת מפתח (78% מול 93%) מעיד בבירור על לוגיקת ניתוב מפורשת ב-system prompt שמגיבה למילה "account" ומכוונת את הסוכן לכלים שקשורים ללקוח. מכיוון שתיאורי הכלים כבר ברורים, הפער מצביע על הוראות ברמת הפרומפט שיוצרות הכוונה התנהגותית לא מכוונת.
-
----
-
-## שאלה 57 (תרחיש: Customer Support Agent)
-
-**מצב:** לוגים מ-production מראים שהסוכן קורא לעתים קרובות ל-`get_customer` כשמשתמשים שואלים על הזמנות (למשל "check my order #12345") במקום לקרוא ל-`lookup_order`. לשני הכלים יש תיאורים מינימליים ("Gets customer information" / "Gets order details") והם מקבלים פורמטים של מזהים שנראים דומים. מה הצעד הראשון הכי אפקטיבי לשיפור האמינות של בחירת הכלים?
-
-**מה הצעד הראשון הכי אפקטיבי?**
-
-- A) מימשו שכבת ניתוב שמנתחת את קלט המשתמש לפני כל תור ובוחרת מראש את הכלי הנכון לפי מילות מפתח ודפוסי ID שזוהו.
-- B) אחדו את שני הכלים לכלי אחד `lookup_entity` שמקבל כל מזהה ומחליט בפנים לאיזה backend לפנות.
-- C) הוסיפו ל-system prompt דוגמאות few-shot שמדגימות דפוסי בחירת כלים נכונים, עם 5–8 דוגמאות שמנתבות שאילתות על הזמנות ל-`lookup_order`.
-- D) הרחיבו את התיאור של כל כלי כך שיכלול פורמטי קלט, שאילתות לדוגמה, מקרי קצה וגבולות שמסבירים מתי להשתמש בו לעומת כלים דומים. **[נכון]**
-
-**למה D:** הרחבת תיאורי הכלים עם פורמטי קלט, שאילתות לדוגמה, מקרי קצה וגבולות ברורים מתקנת ישירות את שורש הבעיה: תיאורים מינימליים שלא נותנים ל-LLM מספיק מידע כדי להבחין בין כלים דומים. זה צעד ראשון במאמץ נמוך ובהשפעה גבוהה, שמשפר את המנגנון העיקרי שבו ה-LLM משתמש לבחירת כלים.
-
----
-
-## שאלה 58 (תרחיש: Customer Support Agent)
-
-**מצב:** אתם מממשים את לולאת הסוכן עבור סוכן התמיכה שלכם. אחרי כל קריאה ל-Claude API צריך להחליט אם להמשיך בלולאה (להריץ את הכלים שהתבקשו ולקרוא שוב ל-Claude) או לעצור (להציג ללקוח את התשובה הסופית). מה קובע את ההחלטה הזו?
-
-**מה קובע את ההחלטה הזו?**
-
-- A) בדקו את השדה `stop_reason` בתגובה של Claude: המשיכו אם הוא `tool_use` ועצרו אם הוא `end_turn`. **[נכון]**
-- B) נתחו את הטקסט של Claude וחפשו ביטויים כמו "I'm done" או "Can I help with anything else?", אותות בשפה טבעית מעידים על סיום המשימה.
-- C) הגדירו מספר איטרציות מקסימלי (למשל 10 קריאות) ועצרו כשמגיעים אליו, בלי קשר לשאלה אם Claude מציין שנדרשת עוד עבודה.
-- D) בדקו אם התגובה מכילה תוכן טקסט של ה-assistant: אם Claude יצר טקסט מסביר, הלולאה צריכה להסתיים.
-
-**למה A:** `stop_reason` הוא האות המובנה והמפורש של Claude לשליטה בלולאה: `tool_use` מציין ש-Claude רוצה להריץ כלי ולקבל בחזרה תוצאות, ו-`end_turn` מציין ש-Claude סיים את התשובה שלו והלולאה צריכה להסתיים.
-
----
-
-## שאלה 59 (תרחיש: Customer Support Agent)
-
-**מצב:** לוגים מ-production מראים שהסוכן מפרש לא נכון פלטים מכלי ה-MCP שלכם: Unix timestamps מ-`get_customer`, תאריכי ISO 8601 מ-`lookup_order` וקודי סטטוס מספריים (1=pending, 2=shipped). חלק מהכלים הם שרתי MCP של צד שלישי שאי אפשר לשנות. איזו גישה לנרמול פורמט הנתונים הכי קלה לתחזוקה?
-
-**איזו גישה הכי קלה לתחזוקה?**
-
-- A) השתמשו ב-PostToolUse hook כדי ליירט את פלטי הכלים ולהחיל המרות פורמט לפני שהסוכן מעבד אותם. **[נכון]**
-- B) שנו את הכלים שבשליטתכם כך שיחזירו פורמטים קריאים לבני אדם, וצרו wrappers לכלים של צד שלישי.
-- C) צרו כלי `normalize_data` שהסוכן קורא לו אחרי כל שליפת נתונים כדי להמיר ערכים.
-- D) הוסיפו ל-system prompt תיעוד מפורט של הפורמטים שמסביר את מוסכמות הנתונים של כל כלי.
-
-**למה A:** PostToolUse hook נותן נקודה מרכזית ודטרמיניסטית ליירוט ונרמול של כל פלטי הכלים, כולל נתונים משרתי MCP של צד שלישי, לפני שהסוכן מעבד אותם. זה קל יותר לתחזוקה כי ההמרות נמצאות בקוד וחלות באופן אחיד, במקום להסתמך על הפרשנות של ה-LLM.
-
----
-
-## שאלה 60 (תרחיש: Customer Support Agent)
-
-**מצב:** לוגים מ-production מראים שהסוכן בוחר לפעמים ב-`get_customer` כש-`lookup_order` היה מתאים יותר, במיוחד בשאילתות לא-חד-משמעיות כמו "I need help with my recent purchase". החלטתם להוסיף ל-system prompt דוגמאות few-shot כדי לשפר את בחירת הכלים. איזו גישה מטפלת בבעיה בצורה הכי אפקטיבית?
-
-**איזו גישה הכי אפקטיבית?**
-
-- A) הוסיפו לתיאור של כל כלי הנחיות מפורשות של "use when" ו-"don't use when" שמכסות מקרים לא-חד-משמעיים.
-- B) הוסיפו דוגמאות מקובצות לפי כלי: כל התרחישים של `get_customer` יחד, ואחר כך כל התרחישים של `lookup_order`.
-- C) הוסיפו 4–6 דוגמאות שמכוונות לתרחישים לא-חד-משמעיים, כל אחת עם נימוק למה נבחר כלי אחד על פני חלופות סבירות. **[נכון]**
-- D) הוסיפו 10–15 דוגמאות של בקשות ברורות וחד-משמעיות שמדגימות בחירת כלי נכונה בתרחישים טיפוסיים לכל כלי.
-
-**למה C:** כיוון דוגמאות few-shot לתרחישים הלא-חד-משמעיים הספציפיים שבהם קורות השגיאות, עם נימוק מפורש למה כלי אחד עדיף על החלופות, מלמד את המודל את תהליך ההחלטה ההשוואתי שנדרש במקרי קצה. זה אפקטיבי יותר מדוגמאות כלליות או מכללים הצהרתיים.
-
----
-
-## שאלה 61 (תרחיש: Conversational AI Architecture Patterns)
-
-**מצב:** הכלי `remove_team_member` שלכם משתמש בפרמטר `dry_run: boolean` לתצוגה מקדימה של ההשפעות לפני הביצוע. ניטור ב-production מראה שהסוכן עוקף את שלב התצוגה המקדימה וקורא ישירות עם `dry_run=false`. אתם צריכים לוודא שלפני כל הסרה תהיה תצוגה מקדימה שהמשתמש מאשר במפורש.
-
-**מה הגישה הכי אמינה?**
-
-- A) הוסיפו ולידציה בצד השרת שמתירה `dry_run=false` רק אם הייתה קריאה עם `dry_run=true` ועם פרמטרים זהים ב-60 השניות האחרונות.
-- B) סמנו את הכלי כדורש אישור והגדירו את שכבת התזמור כך שתבקש מהמשתמש אישור לפני העברת כל קריאה לכלים מסומנים.
-- C) הוסיפו לתיאור הכלי הוראות מפורטות ודוגמאות few-shot שמחייבות את הסוכן לקרוא תמיד קודם עם `dry_run=true` ולחכות לאישור המשתמש לפני שהוא קורא שוב.
-- D) החליפו בשני כלים: `preview_remove_member` מחזיר את פרטי ההשפעה ו-token אישור חד-פעמי; `execute_remove_member` דורש את ה-token הזה, וכך הביצוע קשור לתצוגה המקדימה. **[נכון]**
-
-**למה D:** גישת שני הכלים עם קשירת token הופכת ביצוע בלי תצוגה מקדימה קודמת לבלתי אפשרי מבחינה ארכיטקטונית: כלי הביצוע ממש דורש token שרק כלי התצוגה המקדימה יכול ליצור. זו הגישה היחידה שאוכפת את האילוץ ברמת הקוד, במקום להסתמך על כך שה-LLM יציית להוראות (C), על היוריסטיקות תזמון (A) או על תשתית תזמור (B).
-
----
-
-## שאלה 62 (תרחיש: Conversational AI Architecture Patterns)
-
-**מצב:** ניטור ב-production מראה שהכלי `search_catalog` שלכם נכשל ב-12% מהמקרים: 8% הם timeouts של רשת שמצליחים בניסיון חוזר, ו-4% הם שגיאות תחביר בשאילתה שלעולם לא מצליחות, לא משנה כמה ניסיונות חוזרים יהיו. כרגע שני סוגי השגיאות מוחזרים באופן זהה, מה שגורם לניסיונות חוזרים מבוזבזים.
-
-**איך כדאי לשנות את טיפול השגיאות של הכלי?**
-
-- A) הוסיפו ל-system prompt דוגמאות few-shot שמדגימות איך להבחין בין שגיאות רשת לשגיאות תחביר.
-- B) החילו לוגיקת ניסיון חוזר עם exponential backoff על כל השגיאות באופן אחיד.
-- C) מימשו בתוך הכלי ניסיון חוזר אוטומטי עם backoff ל-timeouts של רשת; החזירו שגיאות תחביר מיד עם פרטי ולידציה של הפרמטרים. **[נכון]**
-- D) החזירו את כל השגיאות עם דגל בוליאני `retryable` ופרטי סוג השגיאה.
-
-**למה C:** טיפול בניסיונות חוזרים ברמת הכלי עבור שגיאות חולפות הוא גבול ההפשטה הנכון: לכלי יש ידיעה ודאית על סוג השגיאה, והוא יכול לממש לוגיקת ניסיון חוזר דטרמיניסטית בלי להסתמך על כך שהסוכן יפרש דגל (D) או יציית להוראות ברמת הפרומפט (A). backoff אחיד (B) מבזבז זמן על שגיאות תחביר שלעולם לא יצליחו.
-
----
-
-## שאלה 63 (תרחיש: Conversational AI Architecture Patterns)
-
-**מצב:** לאורך כמה תורות של דיון על אסטרטגיית השקעות, משתמש אמר "I have a very low risk tolerance" ומאוחר יותר "I want to maximize my returns." עכשיו הוא שואל: "What should I invest in?"
-
-**איזו גישה מבטיחה בצורה הטובה ביותר שההמלצה תתאים לעדיפות האמיתית של המשתמש?**
-
-- A) הציפו את הסתירה ובקשו מהמשתמש להבהיר מה חשוב לו יותר. **[נכון]**
-- B) תנו המלצות נפרדות לשני התרחישים.
-- C) המשיכו לפי ההעדפה שנאמרה אחרונה.
-- D) המליצו על תיק מאוזן בלי להתייחס לסתירה.
-
-**למה A:** כשהעדפות המשתמש סותרות זו את זו ישירות, הצפת הסתירה ובקשת הבהרה היא הדרך היחידה להבטיח שההמלצה תתאים לכוונה האמיתית של המשתמש. כל גישה אחרת כרוכה בהנחה שעלולה להיות שגויה: מקסום תשואות וסבילות נמוכה לסיכון הן מטרות שאינן מתיישבות מיסודן, והן דורשות החלטה של אדם.
-
----
-
-## שאלה 64 (תרחיש: Conversational AI Architecture Patterns)
-
-**מצב:** משתמשים מחדדים העדפות לפלייליסט לאורך כמה תורות בשיחה. שתי הודעות אחרי שמשתמש אמר "I love jazz", Claude שואל "What genres do you enjoy?"
-
-**מה הסיבה הסבירה ביותר?**
-
-- A) Claude דורש חיבור למסד נתונים וקטורי כדי לשמור זיכרון שיחה.
-- B) חלון ההקשר של המודל חרג מהמגבלה.
-- C) ה-Claude API דורש פרמטר `session_id`.
-- D) האפליקציה שלכם לא כוללת את ההודעות הקודמות במערך `messages`. **[נכון]**
-
-**למה D:** ל-Claude אין זיכרון בצד השרת: כל קריאת API היא stateless. בלי לכלול את היסטוריית השיחה המלאה במערך `messages` של כל בקשה, ל-Claude אין שום ידיעה על תורות קודמים. מסדי נתונים וקטוריים (A) ו-`session_id` (C) אינם חלק מהארכיטקטורה של Claude; חריגה מחלון ההקשר (B) בלתי אפשרית בחילופי דברים של שתי הודעות.
-
----
-
-## שאלה 65 (תרחיש: Conversational AI Architecture Patterns)
-
-**מצב:** אחרי סשן בישול של 40 דקות, השיחה מגיעה ל-78,000 טוקנים. ההיסטוריה כוללת אלרגיות, שינוי כמויות במתכונים, מונחי בישול שהובהרו ודיון כללי. צריך לצמצם טוקנים ולשמור על המידע החשוב.
-
-**איזו גישה מאזנת הכי טוב בין שימור מידע לצמצום טוקנים?**
-
-- A) סכמו את כל היסטוריית השיחה.
-- B) שמרו רק את 20,000 הטוקנים האחרונים.
-- C) חלצו נתונים מובנים קריטיים (אלרגיות, כמויות, העדפות), סכמו את הדיון הכללי ושמרו את חילופי הדברים האחרונים מילה במילה. **[נכון]**
-- D) שמרו את השיחה המלאה באחסון חיצוני ושלפו חלקים רלוונטיים באמצעות חיפוש סמנטי.
-
-**למה C:** הגישה ההיברידית שומרת על המידע בעל הערך הגבוה ביותר בעלות הנמוכה ביותר. עובדות קריטיות כמו אלרגיות וכמויות במתכון מחולצות לבלוק מובנה וקומפקטי (וכך נמנע אובדן הדיוק שקורה בסיכום), הדיון הכללי מסוכם, וחילופי הדברים האחרונים נשמרים מילה במילה כדי לשמור על רצף השיחה. אפשרויות A ו-B מסכנות אובדן של מידע תזונתי קריטי; D הוא over-engineering ארכיטקטוני לסשן בישול אחד.
-
----
-
-## שאלה 66 (תרחיש: Conversational AI Architecture Patterns)
-
-**מצב:** משתמשים מדווחים שבשיחות ארוכות העוזר מאבד את המעקב אחרי נושאים והעדפות מוקדמים. המימוש הנוכחי שלכם שומר רק את 25 זוגות ההודעות האחרונים.
-
-**מה הפתרון הכי אפקטיבי?**
-
-- A) גישה היברידית: סכמו הודעות ישנות ושמרו את האחרונות מילה במילה. **[נכון]**
-- B) חיפוש דמיון וקטורי על כל היסטוריית השיחה.
-- C) הגדילו את החלון ל-50 זוגות הודעות.
-- D) סכמו בכל תור את ההודעות שנזרקו והוסיפו את הסיכום המצטבר בהתחלה.
-
-**למה A:** הגישה ההיברידית מטפלת בשני הממדים של הבעיה: שמירת ההקשר האחרון במדויק (קריטי לרצף השיחה) לצד ייצוג דחוס של העדפות מוקדמות (מונע אובדן מוחלט כשזוגות נזרקים). הגדלת החלון (C) רק דוחה את אותה בעיה. חיפוש וקטורי (B) עלול לפספס הקשר חשוב שאינו דומה סמנטית לשאילתה הנוכחית. סיכום מלא בכל תור (D) מוסיף תקורה וצובר שגיאות סיכום.
-
----
-
-## שאלה 67 (תרחיש: Conversational AI Architecture Patterns)
-
-**מצב:** משתמשים מדווחים שה-latency עולה והעלויות גדלות כשהשיחות עוברות 50 תורות.
-
-**מה הסיבה העיקרית?**
-
-- A) כל היסטוריית השיחה נכללת בכל בקשת API. **[נכון]**
-- B) המודל מייצר תשובות ארוכות יותר ויותר.
-- C) פעולות מסד הנתונים מאטות ככל שההיסטוריה גדלה.
-- D) המודל בונה פרופיל משתמש פנימי שדורש יותר עיבוד.
-
-**למה A:** ה-API של Claude הוא stateless לחלוטין: כל בקשה חייבת לכלול את היסטוריית השיחה המלאה במערך `messages`. ככל שהשיחות גדלות, כל בקשה נושאת יותר טוקנים, וזה מגדיל ישירות גם את ה-latency של העיבוד וגם את העלות. המודל לא שומר שום מצב פנימי בין קריאות (D שגוי), ואורך התשובה לא קשור מטבעו לאורך השיחה (B).
-
----
-
-## שאלה 68 (תרחיש: Conversational AI Architecture Patterns)
-
-**מצב:** אחרי שלושה חודשים של סשנים שבועיים, היסטוריית השיחה גדלה ל-85,000 טוקנים. כשמשתמש שואל "What did we conclude about the theme of isolation?", העוזר נותן תשובות כלליות במקום להתייחס לדיונים קודמים.
-
-**מה הגישה הכי אפקטיבית?**
-
-- A) קיטוע בחלון מתגלגל.
-- B) סיכום מדורג שלוכד מסקנות מפתח.
-- C) embeddings סמנטיים עם שליפה של חילופי דברים רלוונטיים. **[נכון]**
-- D) הוסיפו תגיות XML מובנות שמסמנות את מסקנות הדיונים.
-
-**למה C:** חיפוש סמנטי על היסטוריית השיחה הוא הגישה היחידה שמתרחבת לשלושה חודשים של דיונים ועדיין יכולה לשלוף לפי דרישה חילופי דברים ספציפיים ורלוונטיים. חלון מתגלגל (A) יזרוק את רוב ההיסטוריה. סיכום מדורג (B) דוחס דיונים להפשטות שמאבדות בדיוק את המסקנות הספציפיות שהמשתמשים שואלים עליהן. תגיות XML (D) דורשות לבנות מחדש את כל התוכן הקודם ולא פותרות את בעיית השליפה בהיקף הזה.
-
----
-
-## שאלה 69 (תרחיש: Conversational AI Architecture Patterns)
-
-**מצב:** בבדיקות QA, Claude מציית להנחיות ה-system prompt ב-10–15 התורות הראשונים, אבל התשובות המאוחרות יותר סוטות. השיחה עדיין בתוך מגבלות הטוקנים.
-
-**מה הפתרון הטוב ביותר?**
-
-- A) העבירו את ההנחיות ההתנהגותיות להודעת המשתמש הראשונה.
-- B) התחילו שיחה חדשה אחרי 20 תורות.
-- C) הכניסו בנקודות מעבר בשיחה הודעות בתפקיד user שמחזקות את ההנחיות. **[נכון]**
-- D) השתמשו בולידציה אחרי התשובה כדי לייצר מחדש תשובות שלא עומדות בהנחיות.
-
-**למה C:** הזרקה תקופתית של תזכורות התנהגותיות נלחמת ישירות בסחיפה מההוראות, כי היא מבססת מחדש את האילוצים במרווחים קבועים בזמן שהיסטוריית השיחה מצטברת. העברת ההנחיות להודעת המשתמש הראשונה (A) מחלישה את הסמכות שלהן. התחלת שיחה חדשה (B) הורסת את ההקשר. ולידציה אחרי התשובה (D) מתקנת ולא מונעת, ומוסיפה latency משמעותי.
-
----
-
-## שאלה 70 (תרחיש: Conversational AI Architecture Patterns)
-
-**מצב:** למורה ה-AI שלכם יש system prompt של 2,800 טוקנים שמגדיר מתודולוגיית הוראה וכללי התאמה. אחרי 12 תורות העוזר מתחיל להתעלם מרמות הבקיאות.
-
-**מה התיקון הכי אפקטיבי?**
-
-- A) הזריקו תזכורות כל 4–5 תורות.
-- B) החליפו כללים מילוליים ארוכים בדוגמאות few-shot שמדגימות התאמה לרמת הבקיאות. **[נכון]**
-- C) מקמו את הכללים הקריטיים בסוף ה-system prompt.
-- D) העריכו את התשובות וייצרו אותן מחדש אם רמת הקושי לא מתאימה.
-
-**למה B:** system prompt של 2,800 טוקנים עם כללים הצהרתיים פגיע לסחיפה, כי כללים מופשטים דורשים מהמודל לחשוב עליהם בכל תור. החלפת כללים מילוליים ארוכים בדוגמאות few-shot קונקרטיות שמדגימות התאמה נכונה לרמת הבקיאות נותנת למודל דפוסי התנהגות ברורים להתאים אליהם, ואלה נשמרים בצורה אמינה יותר לאורך תורות רבים מאשר הוראות מופשטות. הזרקת תזכורות (A) עוזרת אבל מטפלת בסימפטומים; מיקום בסוף (C) עוזר בהתחלה אבל לא מול סחיפה ברמת התור; יצירה מחדש (D) יקרה ומתקנת בדיעבד.
-
----
-
-## שאלה 71 (תרחיש: Conversational AI Architecture Patterns)
-
-**מצב:** העוזר שלכם צריך לשמור על טון נלהב, להסביר את הנימוקים שלו ולשאול שאלות הבהרה. איפה צריך להגדיר את ההנחיות ההתנהגותיות האלה?
-
-**איפה צריך להגדיר את ההנחיות ההתנהגותיות האלה?**
-
-- A) בתחילת כל הודעת משתמש.
-- B) ב-system prompt. **[נכון]**
-- C) בהודעת ה-assistant הראשונה.
-- D) במשתני סביבה.
-
-**למה B:** ה-system prompt מיועד בדיוק לאילוצים ולהנחיות התנהגותיות קבועים שחלים לאורך כל השיחה. הוספה בתחילת כל הודעת משתמש (A) היא תקורה מיותרת. הודעת ה-assistant הראשונה (C) לא אמינה, כי המודל יכול לסטות מהצהרות קודמות שלו. למשתני סביבה (D) אין שום השפעה על התנהגות המודל.
-
----
-
-## שאלה 72 (תרחיש: Conversational AI Architecture Patterns)
-
-**מצב:** משתמשים מדווחים על פתיחות תשובה חוזרות כמו "Certainly!" ו-"I'd be happy to help!"
-
-**מה הגישה הכי אפקטיבית?**
-
-- A) הוסיפו הודעת assistant חלקית עם פתיחה ישירה של התשובה. **[נכון]**
-- B) הורידו את הגדרת ה-temperature.
-- C) עבדו את התשובות בדיעבד כדי להסיר את הברכות.
-- D) הוסיפו ל-system prompt הוראות להימנע מהביטויים האלה.
-
-**למה A:** מילוי מראש (prefill) של תשובת ה-assistant עם תחילת תשובה ישירה מונע את דפוסי הברכה ברמת היצירה: המודל ממשיך מה-prefill במקום לייצר ביטויי פתיחה חדשים. הוראות ב-system prompt (D) יכולות לעזור, אבל הן פחות אמינות כי המודל עדיין עלול לייצר וריאציות. עיבוד בדיעבד (C) הוא מעקף שביר. temperature (B) שולט באקראיות, לא בדפוסי ביטויים ספציפיים.
-
----
-
-## שאלה 73 (תרחיש: Conversational AI Architecture Patterns)
-
-**מצב:** webhook מודיע למערכת שלכם שהחבילה של משתמש נשלחה, בזמן שהמשתמש באמצע שיחה פעילה. אתם רוצים שהעוזר ישלב את המידע הזה באופן טבעי בתשובה הבאה.
-
-**מה הגישה הטובה ביותר?**
-
-- A) הוסיפו את סטטוס המשלוח ל-system prompt.
-- B) שלחו מיד הודעת משתמש סינתטית.
-- C) הכריחו את העוזר לקרוא לכלי סטטוס בכל תור.
-- D) צרפו את עדכון הסטטוס כקידומת להודעת המשתמש הבאה. **[נכון]**
-
-**למה D:** הוספת עדכון הסטטוס כקידומת להודעת המשתמש הבאה מזריקה הקשר בזמן אמת בגבול טבעי של השיחה, בלי לשבש את הזרימה. שינוי ה-system prompt (A) מחייב לבנות מחדש את הסשן או מסורבל מבחינה ארכיטקטונית. הודעת משתמש סינתטית (B) עלולה לשבור את הזרימה הטבעית של הדיאלוג ולבלבל לגבי מקור ההודעה. כפיית קריאה לכלי בכל תור (C) היא בזבוז כשאירועים נדירים.
-
----
-
-## שאלה 74 (תרחיש: Conversational AI Architecture Patterns)
-
-**מצב:** משתמשים שולחים לעתים קרובות בקשות כמו "Book a venue for the party." העוזר שואל 4+ שאלות הבהרה, מה שגורם לנטישה של 35%.
-
-**איזו גישה משפרת הכי טוב את האיזון?**
-
-- A) המשיכו עם ברירות מחדל נסתרות.
-- B) שאלו את כל שאלות ההבהרה בהודעה מורכבת אחת.
-- C) הציגו את ההנחות במפורש והמשיכו, תוך הזמנה לתיקונים. **[נכון]**
-- D) השתמשו בטופס קליטה מובנה.
-
-**למה C:** הצגת ההנחות במפורש והמשך העבודה נותנים למשתמש תשובה מיידית ושימושית, ועדיין משאירים לו את היכולת לתקן הנחות שגויות. ברירות מחדל נסתרות (A) משאירות את המשתמש בלי לדעת מה הונח. רשימת שאלות מורכבת (B) עדיין דורשת מהמשתמש מאמץ מראש. טופס מובנה (D) מוסיף חיכוך במקום להפחית אותו, בניגוד למטרה של צמצום הנטישה.
-
----
-
-## שאלה 75 (תרחיש: Conversational AI Architecture Patterns)
-
-**מצב:** העוזר שלכם משתמש ב-system prompt עם פרסונה של קבלן. בתורות הראשונים הוא מציית לכללים, אבל עד תור 7 הוא נותן עצות כלליות. אורך השיחה הוא רק 2,500 טוקנים.
-
-**מה הסיבה הסבירה ביותר?**
-
-- A) system prompts מבססים רק את ההתנהגות ההתחלתית.
-- B) הקשב של המודל נחלש ככל שהתורות מצטברים.
-- C) תשובות ה-assistant המצטברות מדללות את ההשפעה של ה-system prompt. **[נכון]**
-- D) ה-system prompt נשלח רק פעם אחת.
-
-**למה C:** ככל שתשובות ה-assistant מצטברות בהיסטוריית השיחה, החלק של הטקסט שמשקף את האילוצים ההתנהגותיים של ה-system prompt קטן ביחס לגוף ההולך וגדל של תוכן שה-assistant ייצר. המודל מתאים את עצמו יותר ויותר לפלטים הקודמים שלו ופחות ל-system prompt, וזה מעצים את הסחיפה גם באורכי טוקנים קצרים. ה-system prompt נכלל בכל קריאת API (D שגוי כהסבר עצמאי), ופגיעה בקשב של המודל (B) לא מתרחשת ב-2,500 טוקנים.
-
----
-
-## שאלה 76 (תרחיש: Conversational AI Architecture Patterns)
-
-**מצב:** משתמשים שולחים בקשות מעורפלות כמו "Can you help with the report?" העוזר מגיב בכמה שאלות (איזה דוח? איזו עזרה? מה הדדליין?), מה שגורם לנטישה של 40%.
-
-**מה הפתרון הטוב ביותר?**
-
-- A) הניחו הנחות סבירות, הציגו אותן במפורש והציעו להתאים. **[נכון]**
-- B) סווגו את רמת העמימות בעזרת מודל קטן יותר לפני התשובה.
-- C) השתמשו בפרשנויות מוגדרות מראש בלי להציג את ההנחות.
-- D) הגבילו את העוזר לשאלת הבהרה אחת בכל תור.
-
-**למה A:** המשך העבודה עם הנחות סבירות שמוצגות במפורש מבטל לגמרי את הלוך-ושוב, ועדיין משאיר את המשתמש מעודכן ובשליטה. פרשנויות שקטות מוגדרות מראש (C) משאירות את המשתמשים מבולבלים כשהתשובה לא תואמת את כוונתם. מגבלה של שאלה אחת (D) עדיין דורשת כמה תורות של הלוך-ושוב. מודל סיווג קטן יותר (B) מוסיף latency ומורכבות תשתיתית בלי לפתור את בעיית חוויית המשתמש המרכזית.
-
----
-
 # תרגילים מעשיים
 
 ## תרגיל 1: סוכן רב-כלים עם לוגיקת הסלמה
@@ -3359,7 +2100,7 @@ Good: "Source A (2023) says 10%, source B (2024) says 15%. Likely +5% growth ove
 **מטרה:** אורקסטרציית תת-סוכנים, העברת הקשר, הפצת שגיאות, סינתזה עם מעקב מקורות.
 
 **שלבים:**
-1. מתאם עם 2+ תת-סוכנים (`allowedTools` כולל `"Task"`, הקשר מועבר מפורשות בפרומפטים)
+1. מתאם עם 2+ תת-סוכנים (`allowedTools` כולל `"Agent"`, שנקרא `"Task"` במדריך המבחן; הקשר מועבר מפורשות בפרומפטים)
 2. הריצו תת-סוכנים במקביל דרך מספר קריאות `Task` בתגובה אחת
 3. דרשו פלט תת-סוכן מובנה: טענה, ציטוט, URL מקור, תאריך פרסום
 4. דמו timeout של תת-סוכן: החזירו הקשר שגיאה מובנה למתאם והמשיכו עם תוצאות חלקיות
@@ -3373,18 +2114,18 @@ Good: "Source A (2023) says 10%, source B (2024) says 15%. Likely +5% growth ove
 
 | טכנולוגיה | היבטי מפתח |
 |---|---|
-| **Claude Agent SDK** | AgentDefinition, agent loops, `stop_reason`, hooks (PostToolUse), יצירת תת-סוכנים דרך Task, `allowedTools` |
+| **Claude Agent SDK** | AgentDefinition, agent loops, `stop_reason`, hooks (PostToolUse), יצירת תת-סוכנים דרך Task (כיום הכלי Agent), `allowedTools` |
 | **Model Context Protocol (MCP)** | שרתי MCP, tools, resources, `isError`, תיאורי כלים, `.mcp.json`, משתני סביבה |
-| **Claude Code** | היררכיית CLAUDE.md, `.claude/rules/` עם תבניות glob, `.claude/commands/`, `.claude/skills/` עם SKILL.md, מצב תכנון, `/compact`, `--resume`, `fork_session` |
-| **Claude Code CLI** | `-p` / `--print` למצב לא-אינטראקטיבי, `--output-format json`, `--json-schema` |
-| **Claude API** | `tool_use` עם JSON schemas, `tool_choice` ("auto"/"any"/forced), `stop_reason`, `max_tokens`, system prompts |
+| **Claude Code** | היררכיית CLAUDE.md, `.claude/rules/` עם תבניות glob, `.claude/commands/`, `.claude/skills/` עם SKILL.md, מצב תכנון, `/compact`, `--resume`, `fork_session`, כללי הרשאות, hooks בהגדרות, `REVIEW.md` |
+| **Claude Code CLI** | `-p` / `--print` למצב לא-אינטראקטיבי, `--output-format json`, `--json-schema`, `--max-turns`, `--max-budget-usd`, `--system-prompt`, `--append-system-prompt`, `--fork-session` |
+| **Claude API** | `tool_use` עם JSON schemas, `tool_choice` ("auto"/"any"/forced/"none"), `stop_reason`, `max_tokens`, system prompts |
 | **Message Batches API** | 50% חיסכון, חלון של עד 24 שעות, `custom_id`, אין multi-turn tool calling |
 | **JSON Schema** | Required לעומת optional, שדות nullable, סוגי enum, "other" + פירוט, מצב strict |
 | **Pydantic** | אימות סכמה, שגיאות סמנטיות, לולאות validation/retry |
 | **כלים מובנים** | Read, Write, Edit, Bash, Grep, Glob — מטרה וקריטריוני בחירה |
 | **Few-shot prompting** | דוגמאות ממוקדות למצבים דו-משמעיים, הכללה לדפוסים חדשים |
 | **Prompt chaining** | פירוק סדרתי ל-passes ממוקדים |
-| **חלון הקשר** | תקציבי טוקנים, סיכום פרוגרסיבי, "lost in the middle", קבצי scratchpad |
+| **חלון הקשר** | תקציבי טוקנים, סיכום פרוגרסיבי, "lost in the middle", קבצי scratchpad, חלונות מתגלגלים, גודל הגדרות הכלים |
 | **ניהול סשנים** | Resume, `fork_session`, סשנים בעלי שם, בידוד הקשר |
 | **קליברציית ביטחון** | ניקוד ברמת שדה, קליברציה על סטים מתויגים, stratified sampling |
 
@@ -3440,4 +2181,4 @@ Good: "Source A (2023) says 10%, source B (2024) says 15%. Likely +5% growth ove
 ---
 
 <!-- claude-guides-cta -->
-> **תרגלו אונליין:** שאלות תרגול בחינם ומבחנים עם הגבלת זמן לכל חמשת מבחני ההסמכה של Claude באתר [claude-guides.com](https://claude-guides.com/he/) · [מבחן מעשי של 60 שאלות](https://claude-guides.com/practice/?lang=he#/ccar-f-practical)
+> **תרגלו אונליין:** שאלות תרגול בחינם ומבחנים עם הגבלת זמן לכל חמשת מבחני ההסמכה של Claude באתר [claude-guides.com](https://claude-guides.com/he/?utm_source=github&utm_medium=study_guide&utm_campaign=guide_he)

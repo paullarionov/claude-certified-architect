@@ -2,7 +2,7 @@
 
 Experienced technical leads who own a Claude solution end to end: choosing models, architectures and deployment surfaces, engineering prompts and context, integrating with enterprise systems, evaluating and monitoring quality, and building in security, compliance and governance.
 
-**[▶ Practice CCAR-P online](https://claude-guides.com/practice/#/ccar-p)** · [Practice questions on GitHub](practice.en.md) (50) · [Question bank (JSON)](questions.en.json) · [Official exam guide (PDF)](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf) · [Official sample questions](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf#page=11) · [All exams](../README.md)
+**[▶ Practice CCAR-P online](https://claude-guides.com/practice/#/ccar-p)** · [Exam page and study plan](https://claude-guides.com/exams/ccar-p/) · [Practice questions on GitHub](practice.en.md) (50) · [Question bank (JSON)](questions.en.json) · [Official exam guide (PDF)](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf) · [Official sample questions](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf#page=11) · [All exams](../README.md)
 
 ## Exam format
 
@@ -36,11 +36,11 @@ Questions per domain follow the blueprint weights, rounded to whole questions.
 
 ## Objectives and questions
 
-The guide lists named skills per domain; they are numbered here in their published order. Each question is listed under one objective. Under each domain heading are free Anthropic Academy courses on the topic.
+The guide lists named skills per domain; they are numbered here in their published order. Each question is listed under one objective. Under each domain heading are free Claude Academy courses on the topic.
 
 ### 1. Solution Design and Architecture · 18% · 9 questions
 
-[Building with the Claude API](https://anthropic.skilljar.com/claude-with-the-anthropic-api) · [Introduction to subagents](https://anthropic.skilljar.com/introduction-to-subagents)
+[Building with the Claude API](https://academy.claude.com/courses/building-with-the-claude-api) · [Introduction to subagents](https://academy.claude.com/courses/introduction-to-subagents)
 
 | Objective | Question IDs |
 |---|---|
@@ -53,7 +53,7 @@ The guide lists named skills per domain; they are numbered here in their publish
 
 ### 2. Claude Models, Prompting, and Context Engineering · 13% · 6 questions
 
-[Building with the Claude API](https://anthropic.skilljar.com/claude-with-the-anthropic-api)
+[Building with the Claude API](https://academy.claude.com/courses/building-with-the-claude-api)
 
 | Objective | Question IDs |
 |---|---|
@@ -66,7 +66,7 @@ The guide lists named skills per domain; they are numbered here in their publish
 
 ### 3. Integration · 21% · 11 questions
 
-[Introduction to Model Context Protocol](https://anthropic.skilljar.com/introduction-to-model-context-protocol) · [Model Context Protocol: Advanced Topics](https://anthropic.skilljar.com/model-context-protocol-advanced-topics)
+[Introduction to Model Context Protocol](https://academy.claude.com/courses/introduction-to-model-context-protocol) · [Model Context Protocol: Advanced Topics](https://academy.claude.com/courses/model-context-protocol-advanced-topics)
 
 | Objective | Question IDs |
 |---|---|
@@ -81,7 +81,7 @@ The guide lists named skills per domain; they are numbered here in their publish
 
 ### 4. Evaluation, Testing, and Optimization · 17% · 9 questions
 
-[Building with the Claude API](https://anthropic.skilljar.com/claude-with-the-anthropic-api) · [AI Fluency for Builders](https://anthropic.skilljar.com/ai-fluency-for-builders)
+[Building with the Claude API](https://academy.claude.com/courses/building-with-the-claude-api) · [AI Fluency for Builders](https://academy.claude.com/courses/ai-fluency-for-builders)
 
 | Objective | Question IDs |
 |---|---|
@@ -95,7 +95,7 @@ The guide lists named skills per domain; they are numbered here in their publish
 
 ### 5. Governance, Safety, and Risk Management · 16% · 8 questions
 
-[Model Context Protocol: Advanced Topics](https://anthropic.skilljar.com/model-context-protocol-advanced-topics) · [Deploying Claude Enterprise with Confidence](https://anthropic.skilljar.com/deploying-claude-enterprise-with-confidence)
+[Model Context Protocol: Advanced Topics](https://academy.claude.com/courses/model-context-protocol-advanced-topics) · [Deploying Claude Enterprise with Confidence](https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence)
 
 | Objective | Question IDs |
 |---|---|
@@ -108,7 +108,7 @@ The guide lists named skills per domain; they are numbered here in their publish
 
 ### 6. Stakeholder Communication and Lifecycle Management · 7% · 3 questions
 
-[Deploying Claude Enterprise with Confidence](https://anthropic.skilljar.com/deploying-claude-enterprise-with-confidence) · [AI Fluency for Builders](https://anthropic.skilljar.com/ai-fluency-for-builders)
+[Deploying Claude Enterprise with Confidence](https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence) · [AI Fluency for Builders](https://academy.claude.com/courses/ai-fluency-for-builders)
 
 | Objective | Question IDs |
 |---|---|
@@ -118,7 +118,7 @@ The guide lists named skills per domain; they are numbered here in their publish
 
 ### 7. Developer Productivity and Operational Enablement · 8% · 4 questions
 
-[Claude Code in Action](https://anthropic.skilljar.com/claude-code-in-action) · [Introduction to agent skills](https://anthropic.skilljar.com/introduction-to-agent-skills)
+[Claude Code in Action](https://academy.claude.com/courses/claude-code-in-action) · [Introduction to agent skills](https://academy.claude.com/courses/introduction-to-agent-skills)
 
 | Objective | Question IDs |
 |---|---|

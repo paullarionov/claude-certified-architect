@@ -59,7 +59,6 @@ Each \`claude-certified-architect-guide-<lang>.zip\` contains \`guide_<lang>.pdf
 | Code | Language |
 |---|---|
 ${rows}
-Anki decks for the practical tests are in the [\`anki/\`](https://github.com/${GITHUB_REPOSITORY:-paullarionov/claude-certified-architect}/tree/main/anki) folder.
 EOF
 
 echo "Release $tag at $head (previous: ${last:-none}), $(ls "$out"/*.zip | wc -l | tr -d ' ') archives"

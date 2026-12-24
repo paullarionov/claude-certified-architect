@@ -1,6 +1,6 @@
 # Claude certification exams
 
-Anthropic's Claude certification program has five exams on three tracks. Each exam below has its own page with the official format, the domain weights, a map from every exam objective to practice questions, and links to free Anthropic Academy courses.
+Anthropic's Claude certification program has five exams on three tracks. Each exam below has its own page with the official format, the domain weights, a map from every exam objective to practice questions, and links to free Claude Academy courses.
 
 | Exam | Track and level | Who it is for | Fee | Practice |
 |---|---|---|---:|---:|

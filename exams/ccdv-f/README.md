@@ -2,7 +2,7 @@
 
 Developers who integrate Claude through the Messages API and SDKs, build agents with the Claude Agent SDK, use Claude Code on real codebases, write tools and MCP servers, pick models for cost and latency, debug failures and build securely.
 
-**[▶ Practice CCDV-F online](https://claude-guides.com/practice/#/ccdv-f)** · [Practice questions on GitHub](practice.en.md) (50) · [Question bank (JSON)](questions.en.json) · [Official exam guide (PDF)](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf) · [Official sample questions](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf#page=9) · [All exams](../README.md)
+**[▶ Practice CCDV-F online](https://claude-guides.com/practice/#/ccdv-f)** · [Exam page and study plan](https://claude-guides.com/exams/ccdv-f/) · [Practice questions on GitHub](practice.en.md) (50) · [Question bank (JSON)](questions.en.json) · [Official exam guide (PDF)](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf) · [Official sample questions](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf#page=9) · [All exams](../README.md)
 
 ## Exam format
 
@@ -37,11 +37,11 @@ Questions per domain follow the blueprint weights, rounded to whole questions.
 
 ## Objectives and questions
 
-The guide lists named skills per domain; they are numbered here in their published order. Each question is listed under one objective. Under each domain heading are free Anthropic Academy courses on the topic.
+The guide lists named skills per domain; they are numbered here in their published order. Each question is listed under one objective. Under each domain heading are free Claude Academy courses on the topic.
 
 ### 1. Agents and Workflows · 17% · 9 questions
 
-[Building with the Claude API](https://anthropic.skilljar.com/claude-with-the-anthropic-api) · [Introduction to subagents](https://anthropic.skilljar.com/introduction-to-subagents)
+[Building with the Claude API](https://academy.claude.com/courses/building-with-the-claude-api) · [Introduction to subagents](https://academy.claude.com/courses/introduction-to-subagents)
 
 | Objective | Question IDs |
 |---|---|
@@ -51,7 +51,7 @@ The guide lists named skills per domain; they are numbered here in their publish
 
 ### 2. Applications and Integration · 20% · 10 questions
 
-[Claude Platform 101](https://anthropic.skilljar.com/claude-platform-101) · [Building with the Claude API](https://anthropic.skilljar.com/claude-with-the-anthropic-api)
+[Claude Platform 101](https://academy.claude.com/courses/claude-platform-101) · [Building with the Claude API](https://academy.claude.com/courses/building-with-the-claude-api)
 
 | Objective | Question IDs |
 |---|---|
@@ -62,7 +62,7 @@ The guide lists named skills per domain; they are numbered here in their publish
 
 ### 3. Claude Code · 8% · 4 questions
 
-[Claude Code 101](https://anthropic.skilljar.com/claude-code-101) · [Claude Code in Action](https://anthropic.skilljar.com/claude-code-in-action)
+[Claude Code 101](https://academy.claude.com/courses/claude-code-101) · [Claude Code in Action](https://academy.claude.com/courses/claude-code-in-action)
 
 | Objective | Question IDs |
 |---|---|
@@ -71,7 +71,7 @@ The guide lists named skills per domain; they are numbered here in their publish
 
 ### 4. Eval, Testing, and Debugging · 10% · 5 questions
 
-[Building with the Claude API](https://anthropic.skilljar.com/claude-with-the-anthropic-api) · [AI Fluency for Builders](https://anthropic.skilljar.com/ai-fluency-for-builders)
+[Building with the Claude API](https://academy.claude.com/courses/building-with-the-claude-api) · [AI Fluency for Builders](https://academy.claude.com/courses/ai-fluency-for-builders)
 
 | Objective | Question IDs |
 |---|---|
@@ -80,7 +80,7 @@ The guide lists named skills per domain; they are numbered here in their publish
 
 ### 5. Model Selection and Optimization · 12% · 6 questions
 
-[Claude Platform 101](https://anthropic.skilljar.com/claude-platform-101) · [Building with the Claude API](https://anthropic.skilljar.com/claude-with-the-anthropic-api)
+[Claude Platform 101](https://academy.claude.com/courses/claude-platform-101) · [Building with the Claude API](https://academy.claude.com/courses/building-with-the-claude-api)
 
 | Objective | Question IDs |
 |---|---|
@@ -90,7 +90,7 @@ The guide lists named skills per domain; they are numbered here in their publish
 
 ### 6. Prompt and Context Engineering · 15% · 7 questions
 
-[Building with the Claude API](https://anthropic.skilljar.com/claude-with-the-anthropic-api)
+[Building with the Claude API](https://academy.claude.com/courses/building-with-the-claude-api)
 
 | Objective | Question IDs |
 |---|---|
@@ -101,7 +101,7 @@ The guide lists named skills per domain; they are numbered here in their publish
 
 ### 7. Security and Safety · 8% · 4 questions
 
-[Building with the Claude API](https://anthropic.skilljar.com/claude-with-the-anthropic-api) · [Deploying Claude Enterprise with Confidence](https://anthropic.skilljar.com/deploying-claude-enterprise-with-confidence)
+[Building with the Claude API](https://academy.claude.com/courses/building-with-the-claude-api) · [Deploying Claude Enterprise with Confidence](https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence)
 
 | Objective | Question IDs |
 |---|---|
@@ -111,7 +111,7 @@ The guide lists named skills per domain; they are numbered here in their publish
 
 ### 8. Tools and MCP · 10% · 5 questions
 
-[Introduction to Model Context Protocol](https://anthropic.skilljar.com/introduction-to-model-context-protocol) · [Model Context Protocol: Advanced Topics](https://anthropic.skilljar.com/model-context-protocol-advanced-topics)
+[Introduction to Model Context Protocol](https://academy.claude.com/courses/introduction-to-model-context-protocol) · [Model Context Protocol: Advanced Topics](https://academy.claude.com/courses/model-context-protocol-advanced-topics)
 
 | Objective | Question IDs |
 |---|---|

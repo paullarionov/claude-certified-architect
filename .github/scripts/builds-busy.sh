@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Print busy=<n> to $GITHUB_OUTPUT: how many "Build ..." workflows are still
-# running on main. The PDF, EPUB and Anki builds run in parallel; a job that
+# running on main. The PDF and EPUB builds run in parallel; a job that
 # reads their output should wait for the last one, whose completion triggers
 # it again.
 set -euo pipefail

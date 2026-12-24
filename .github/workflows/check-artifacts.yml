@@ -16,7 +16,6 @@ on:
     workflows:
       - Build Guide Markdown to PDF and Commit
       - Build Guide Markdown to EPUB and Commit
-      - Build Practical Tests to Anki and Commit
     types: [completed]
     branches: [main]
   schedule:
@@ -51,7 +50,7 @@ jobs:
       - name: Practice pages match the question bank
         run: python3 utils/build_exam_pages.py --check
 
-  # Artifacts: PDF, EPUB and Anki files are rebuilt by other workflows after a
+  # Artifacts: PDF and EPUB files are rebuilt by other workflows after a
   # merge, so they are checked on main once those builds finish.
   artifacts:
     if: >-
@@ -81,6 +80,6 @@ jobs:
         if: steps.builds.outputs.busy == '0'
         run: pip install pymupdf
 
-      - name: PDF, EPUB, Anki and README links are complete and current
+      - name: PDF, EPUB and README links are complete and current
         if: steps.builds.outputs.busy == '0'
         run: python3 utils/check_artifacts.py

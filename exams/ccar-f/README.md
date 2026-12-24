@@ -2,25 +2,36 @@
 
 Solution architects who design and ship production applications with Claude: agentic systems on the Claude Agent SDK, Claude Code in team and CI/CD workflows, MCP integrations, structured extraction and the trade-offs between them.
 
-**[▶ Practice CCAR-F online](https://claude-guides.com/practice/#/ccar-f)** · [Practice questions on GitHub](practice.en.md) (60) · [Question bank (JSON)](questions.en.json) · [Official exam guide (PDF)](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf) · [Official sample questions](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=28) · [All exams](../README.md)
+**[▶ Practice CCAR-F online](https://claude-guides.com/practice/#/ccar-f)** · [Exam page and study plan](https://claude-guides.com/exams/ccar-f/) · [Practice questions on GitHub](practice.en.md) (60) · [Question bank (JSON)](questions.en.json) · [Official exam guide (PDF)](https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1796944047/Claude+Certified+Architect+-+Foundations+Exam+Guide+%28v1.2%29.pdf) · [Official sample questions](https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1796944047/Claude+Certified+Architect+-+Foundations+Exam+Guide+%28v1.2%29.pdf#page=28) · [All exams](../README.md)
 
-The repository's [study guide](../../guide_en.md) covers this exam in 18 languages (see the [main page](../../README.md#study-guide)), with a [60-question practical test](https://claude-guides.com/practice/#/ccar-f-practical) in 9 languages and [Anki decks](../../anki/).
+The repository's [study guide](../../guide_en.md) covers this exam in 18 languages (see the [main page](../../README.md#study-guide)).
 
 ## Exam format
 
-From the official exam guide (blueprint of November 2026). Check the guide before booking: Anthropic may change these details.
+From the official exam guide (version 1.2, effective December 2026). Check the guide before booking: Anthropic may change these details.
 
 | | |
 |---|---|
 | Level | Architect · Foundations |
 | Items | 60 |
-| Item format | Multiple choice and multiple response; 4 scenarios drawn from a bank of 6 |
+| Item format | Scenario-based multiple choice; 4 scenarios drawn from a bank of 6 |
 | Time limit | 120 minutes |
 | Delivery | Proctored, online or at a test center |
 | Passing score | 720 on a 100–1,000 scale |
 | Fee | $125 USD |
 | Validity | 12 months |
 | Prerequisites | None. |
+
+## What changed in exam guide 1.2
+
+- All items are now scenario-based multiple choice. Version 1.1 also listed multiple-response items, where each item said how many answers to pick.
+- Item count, time limit, passing score, fee, domain weights and the six scenarios are the same as in 1.1.
+- The 30 task statements keep their numbers and titles. The 12 official sample questions did not change.
+- 3.1 now covers permission rules in Claude Code settings files and Claude Code hooks, and choosing between a CLAUDE.md instruction (a preference), a permission rule (a prohibition) and a hook (an action that must run every time).
+- 3.6 now covers `--max-turns` and `--max-budget-usd` to cap turns and spend in non-interactive runs, `--system-prompt` and `--append-system-prompt`, and `REVIEW.md` as review-only repository instructions.
+- 5.1 now covers sliding windows over conversation history and retrieved results, and the context that tool definitions take up.
+- The in-scope topic list gained a line for these Claude Code controls and CI/CD limits.
+- Not yet covered here: no question in this bank tests the points added to 3.1, 3.6 and 5.1. Questions 028, 029, 038, 039 and 052 test the points that were already in 1.1.
 
 ## Domains
 
@@ -36,11 +47,11 @@ Questions per domain follow the blueprint weights, rounded to whole questions.
 
 ## Objectives and questions
 
-Objective numbers are the official task numbers. Each question is listed under one objective. Under each domain heading are free Anthropic Academy courses on the topic.
+Objective numbers are the official task numbers. Each question is listed under one objective. Under each domain heading are free Claude Academy courses on the topic.
 
 ### 1. Agentic Architecture & Orchestration · 27% · 16 questions
 
-[Building with the Claude API](https://anthropic.skilljar.com/claude-with-the-anthropic-api) · [Introduction to subagents](https://anthropic.skilljar.com/introduction-to-subagents)
+[Building with the Claude API](https://academy.claude.com/courses/building-with-the-claude-api) · [Introduction to subagents](https://academy.claude.com/courses/introduction-to-subagents)
 
 | Objective | Question IDs |
 |---|---|
@@ -54,7 +65,7 @@ Objective numbers are the official task numbers. Each question is listed under o
 
 ### 2. Tool Design & MCP Integration · 18% · 11 questions
 
-[Introduction to Model Context Protocol](https://anthropic.skilljar.com/introduction-to-model-context-protocol) · [Model Context Protocol: Advanced Topics](https://anthropic.skilljar.com/model-context-protocol-advanced-topics)
+[Introduction to Model Context Protocol](https://academy.claude.com/courses/introduction-to-model-context-protocol) · [Model Context Protocol: Advanced Topics](https://academy.claude.com/courses/model-context-protocol-advanced-topics)
 
 | Objective | Question IDs |
 |---|---|
@@ -66,7 +77,7 @@ Objective numbers are the official task numbers. Each question is listed under o
 
 ### 3. Claude Code Configuration & Workflows · 20% · 12 questions
 
-[Claude Code in Action](https://anthropic.skilljar.com/claude-code-in-action) · [Introduction to agent skills](https://anthropic.skilljar.com/introduction-to-agent-skills)
+[Claude Code in Action](https://academy.claude.com/courses/claude-code-in-action) · [Introduction to agent skills](https://academy.claude.com/courses/introduction-to-agent-skills)
 
 | Objective | Question IDs |
 |---|---|
@@ -79,7 +90,7 @@ Objective numbers are the official task numbers. Each question is listed under o
 
 ### 4. Prompt Engineering & Structured Output · 20% · 12 questions
 
-[Building with the Claude API](https://anthropic.skilljar.com/claude-with-the-anthropic-api)
+[Building with the Claude API](https://academy.claude.com/courses/building-with-the-claude-api)
 
 | Objective | Question IDs |
 |---|---|
@@ -92,7 +103,7 @@ Objective numbers are the official task numbers. Each question is listed under o
 
 ### 5. Context Management & Reliability · 15% · 9 questions
 
-[Claude Code in Action](https://anthropic.skilljar.com/claude-code-in-action) · [Introduction to subagents](https://anthropic.skilljar.com/introduction-to-subagents)
+[Claude Code in Action](https://academy.claude.com/courses/claude-code-in-action) · [Introduction to subagents](https://academy.claude.com/courses/introduction-to-subagents)
 
 | Objective | Question IDs |
 |---|---|
@@ -105,7 +116,7 @@ Objective numbers are the official task numbers. Each question is listed under o
 
 ## About these questions
 
-- Each has one best answer, even where the real exam uses multiple-response items.
+- Each has one best answer, like the multiple-choice items on the real exam.
 - Every option has an explanation, and every question links the documentation section it is based on.
 - Status `ai-checked`: reviewed by AI, not yet by a human. 5 questions are marked volatile because they depend on prices, limits or model support that change.
 - Found a mistake? Open an issue or a pull request against `questions.en.json`; `python3 utils/validate_questions.py` checks the format.

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Commit generated build outputs (PDF, EPUB, Anki) back to the branch.
+# Commit generated build outputs (PDF, EPUB) back to the branch.
 #
 # Usage: commit-generated.sh "<commit message>" <dir> [<dir>...]
 #

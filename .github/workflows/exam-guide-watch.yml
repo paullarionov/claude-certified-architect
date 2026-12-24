@@ -1,0 +1,54 @@
+name: Watch Official Exam Guides
+
+# Every morning: is there an exam guide the exam pages do not link yet?
+# A new version gets a new address, so a hit means Anthropic published a new
+# guide. The run opens one issue per new guide (and never the same one twice).
+
+on:
+  schedule:
+    - cron: '0 7 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Compare the official guides with the exam pages
+        id: check
+        run: |
+          set +e
+          python3 utils/check_exam_guides.py | tee report.txt
+          echo "code=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
+
+      - name: Open an issue for each new guide
+        if: steps.check.outputs.code == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          grep '^  NEW ' report.txt | sed 's/^  NEW //' | while read -r url; do
+            name=$(basename "$url" .pdf)
+            title="New official exam guide: $name"
+            if gh issue list --state all --search "\"$title\" in:title" --json title --jq '.[].title' | grep -Fxq "$title"; then
+              echo "already reported: $name"; continue
+            fi
+            gh issue create --title "$title" --body "Anthropic published an exam guide that no \`exams/*/README.md\` links yet:
+
+          $url
+
+          Compare it with the guide the exam page uses now, update the exam page (facts table, link, what changed) and the question bank where the blueprint moved."
+          done
+
+      - name: The FAQ page could not be read
+        if: steps.check.outputs.code == '2'
+        run: exit 1

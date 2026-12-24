@@ -1222,7 +1222,7 @@ Sources: [Use examples effectively](https://platform.claude.com/docs/en/build-wi
 - ❌ **C.** Examples guide generation without enforcing keys.
 - ❌ **D.** Tool input validation targets another boundary.
 
-Sources: [Send a schema and a strict tool](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/combine-with-strict-tool-use.md) · [Basic usage](https://platform.claude.com/docs/en/build-with-claude/structured-outputs.md)
+Sources: [How structured outputs work](https://platform.claude.com/docs/en/build-with-claude/structured-outputs.md) · [Basic usage](https://platform.claude.com/docs/en/build-with-claude/structured-outputs.md)
 
 </details>
 
@@ -1249,7 +1249,7 @@ Sources: [Send a schema and a strict tool](https://platform.claude.com/docs/en/b
 - ❌ **C.** That validates the response instead of the call.
 - ✅ **D.** JSON outputs control what Claude says, while strict tool use validates how Claude calls your functions; setting strict: true on the tool enforces its input_schema, so arguments arrive correctly typed with required fields present.
 
-Sources: [Send a schema and a strict tool](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/combine-with-strict-tool-use.md) · [How structured outputs work](https://platform.claude.com/docs/en/build-with-claude/structured-outputs.md) · [Forcing tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools.md) · [Why strict tool use matters for agents](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use.md)
+Sources: [When to use structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs.md) · [How structured outputs work](https://platform.claude.com/docs/en/build-with-claude/structured-outputs.md) · [Forcing tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools.md) · [Why strict tool use matters for agents](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use.md)
 
 </details>
 

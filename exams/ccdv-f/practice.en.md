@@ -1118,12 +1118,12 @@ Sources: [Claude refuses the request](https://platform.claude.com/docs/en/build-
 
 **Correct: A**
 
-- ✅ **A.** JSON outputs control the format of Claude's response, while strict tool use validates the parameters of its tool calls; the docs say they solve different problems and combine for valid tool calls plus a structured final output.
+- ✅ **A.** JSON outputs control the format of Claude's response, while strict tool use validates the parameters of its tool calls; the docs say the response schema covers only Claude's direct output, not tool calls, and that the two can be used together in the same request.
 - ❌ **B.** Selection does not enforce both schemas.
 - ❌ **C.** Tool parameters remain unconstrained by that schema.
 - ❌ **D.** The final response remains outside that constraint.
 
-Sources: [Send a schema and a strict tool](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/combine-with-strict-tool-use.md)
+Sources: [When to use structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs.md)
 
 </details>
 

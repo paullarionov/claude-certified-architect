@@ -2,7 +2,7 @@
 
 Experienced engineers who answer for the reliability, quality, cost and safety of live Claude systems, and who direct fleets of coding agents doing engineering work under their supervision.
 
-**[▶ Practice CCDV-P online](https://claude-guides.com/practice/#/ccdv-p)** · [Practice questions on GitHub](practice.en.md) (50) · [Question bank (JSON)](questions.en.json) · [Official exam guide (PDF)](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794947325/Claude_Certified_Developer-Professional_Exam_Guide.pdf) · [Official sample questions](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794947325/Claude_Certified_Developer-Professional_Exam_Guide.pdf#page=9) · [All exams](../README.md)
+**[▶ Practice CCDV-P online](https://claude-guides.com/practice/#/ccdv-p)** · [Exam page and study plan](https://claude-guides.com/exams/ccdv-p/) · [Practice questions on GitHub](practice.en.md) (50) · [Question bank (JSON)](questions.en.json) · [Official exam guide (PDF)](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794947325/Claude_Certified_Developer-Professional_Exam_Guide.pdf) · [Official sample questions](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794947325/Claude_Certified_Developer-Professional_Exam_Guide.pdf#page=9) · [All exams](../README.md)
 
 ## Exam format
 
@@ -37,11 +37,11 @@ Questions per domain follow the blueprint weights, rounded to whole questions.
 
 ## Objectives and questions
 
-The guide lists named skills per domain; they are numbered here in their published order. Each question is listed under one objective. Under each domain heading are free Anthropic Academy courses on the topic.
+The guide lists named skills per domain; they are numbered here in their published order. Each question is listed under one objective. Under each domain heading are free Claude Academy courses on the topic.
 
 ### 1. Advanced Agent Architecture and Orchestration · 17% · 9 questions
 
-[Building with the Claude API](https://anthropic.skilljar.com/claude-with-the-anthropic-api) · [Introduction to subagents](https://anthropic.skilljar.com/introduction-to-subagents)
+[Building with the Claude API](https://academy.claude.com/courses/building-with-the-claude-api) · [Introduction to subagents](https://academy.claude.com/courses/introduction-to-subagents)
 
 | Objective | Question IDs |
 |---|---|
@@ -52,7 +52,7 @@ The guide lists named skills per domain; they are numbered here in their publish
 
 ### 2. Production Integration, Reliability, and Knowledge Grounding · 20% · 10 questions
 
-[Building with the Claude API](https://anthropic.skilljar.com/claude-with-the-anthropic-api) · [Model Context Protocol: Advanced Topics](https://anthropic.skilljar.com/model-context-protocol-advanced-topics)
+[Building with the Claude API](https://academy.claude.com/courses/building-with-the-claude-api) · [Model Context Protocol: Advanced Topics](https://academy.claude.com/courses/model-context-protocol-advanced-topics)
 
 | Objective | Question IDs |
 |---|---|
@@ -63,7 +63,7 @@ The guide lists named skills per domain; they are numbered here in their publish
 
 ### 3. Observability and Production Monitoring · 12% · 6 questions
 
-[Claude Platform 101](https://anthropic.skilljar.com/claude-platform-101) · [Building with the Claude API](https://anthropic.skilljar.com/claude-with-the-anthropic-api)
+[Claude Platform 101](https://academy.claude.com/courses/claude-platform-101) · [Building with the Claude API](https://academy.claude.com/courses/building-with-the-claude-api)
 
 | Objective | Question IDs |
 |---|---|
@@ -73,7 +73,7 @@ The guide lists named skills per domain; they are numbered here in their publish
 
 ### 4. Advanced Debugging and Incident Response · 10% · 5 questions
 
-[Claude Code in Action](https://anthropic.skilljar.com/claude-code-in-action) · [Building with the Claude API](https://anthropic.skilljar.com/claude-with-the-anthropic-api)
+[Claude Code in Action](https://academy.claude.com/courses/claude-code-in-action) · [Building with the Claude API](https://academy.claude.com/courses/building-with-the-claude-api)
 
 | Objective | Question IDs |
 |---|---|
@@ -82,7 +82,7 @@ The guide lists named skills per domain; they are numbered here in their publish
 
 ### 5. Evaluation Engineering and Quality Assurance · 12% · 6 questions
 
-[Building with the Claude API](https://anthropic.skilljar.com/claude-with-the-anthropic-api) · [AI Fluency for Builders](https://anthropic.skilljar.com/ai-fluency-for-builders)
+[Building with the Claude API](https://academy.claude.com/courses/building-with-the-claude-api) · [AI Fluency for Builders](https://academy.claude.com/courses/ai-fluency-for-builders)
 
 | Objective | Question IDs |
 |---|---|
@@ -92,7 +92,7 @@ The guide lists named skills per domain; they are numbered here in their publish
 
 ### 6. Cost and Latency Optimization at Scale · 8% · 4 questions
 
-[Building with the Claude API](https://anthropic.skilljar.com/claude-with-the-anthropic-api)
+[Building with the Claude API](https://academy.claude.com/courses/building-with-the-claude-api)
 
 | Objective | Question IDs |
 |---|---|
@@ -101,7 +101,7 @@ The guide lists named skills per domain; they are numbered here in their publish
 
 ### 7. Runtime Guardrails and Production Security · 11% · 5 questions
 
-[Model Context Protocol: Advanced Topics](https://anthropic.skilljar.com/model-context-protocol-advanced-topics) · [Deploying Claude Enterprise with Confidence](https://anthropic.skilljar.com/deploying-claude-enterprise-with-confidence)
+[Model Context Protocol: Advanced Topics](https://academy.claude.com/courses/model-context-protocol-advanced-topics) · [Deploying Claude Enterprise with Confidence](https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence)
 
 | Objective | Question IDs |
 |---|---|
@@ -111,7 +111,7 @@ The guide lists named skills per domain; they are numbered here in their publish
 
 ### 8. Agent Fleet Operations for Software Delivery · 10% · 5 questions
 
-[Claude Code in Action](https://anthropic.skilljar.com/claude-code-in-action) · [Introduction to subagents](https://anthropic.skilljar.com/introduction-to-subagents)
+[Claude Code in Action](https://academy.claude.com/courses/claude-code-in-action) · [Introduction to subagents](https://academy.claude.com/courses/introduction-to-subagents)
 
 | Objective | Question IDs |
 |---|---|
