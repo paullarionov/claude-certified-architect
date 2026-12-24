@@ -135,6 +135,7 @@ Also worth a look: [Top 80 Claude Skills, agents and GitHub repos](https://x.com
 
 - **Translations:** add a `guide_<lang>.md`. The PDF and EPUB are built automatically after the merge.
 - **Practice questions:** see [CONTRIBUTING.md](CONTRIBUTING.md). Questions recalled from a real exam are not accepted.
+- **Questions about the exams or the guide?** Ask in [Discussions](https://github.com/paullarionov/claude-certified-architect/discussions).
 - **Found a wrong answer?** [Report it](https://github.com/paullarionov/claude-certified-architect/issues/new?template=wrong-answer.yml). The question banks are in [`exams/`](exams/): `exams/<exam>/questions.en.json` for the five exams.
 
 ## License
