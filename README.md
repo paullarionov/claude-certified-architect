@@ -15,6 +15,9 @@ Free practice questions with explained answers, timed exams at the real pace, an
 
 In your browser · free · no sign-up · works offline
 
+<!-- New Year offer: remove after 10 January 2027 -->
+**New Year offer until 10 January:** [Premium](https://claude-guides.com/practice/#premium) is 10% off at checkout. 500 harder questions and full-length mock exams for all five exams, $29 once, 10-day money-back guarantee.
+
 <sub>[English](https://claude-guides.com/) · [Español](https://claude-guides.com/es/) · [Français](https://claude-guides.com/fr/) · [Deutsch](https://claude-guides.com/de/) · [Italiano](https://claude-guides.com/it/) · [Português (Brasil)](https://claude-guides.com/pt-br/) · [Русский](https://claude-guides.com/ru/) · [Українська](https://claude-guides.com/uk/) · [Türkçe](https://claude-guides.com/tr/) · [简体中文](https://claude-guides.com/zh/) · [繁體中文 (台灣)](https://claude-guides.com/zh-tw/) · [日本語](https://claude-guides.com/ja/) · [한국어](https://claude-guides.com/ko/) · [Tiếng Việt](https://claude-guides.com/vi/) · [हिन्दी](https://claude-guides.com/hi/) · [اردو](https://claude-guides.com/ur/) · [العربية](https://claude-guides.com/ar/) · [עברית](https://claude-guides.com/he/)</sub>
 
 </div>
