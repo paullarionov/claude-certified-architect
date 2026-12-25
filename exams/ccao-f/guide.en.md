@@ -67,7 +67,7 @@ Domain 2 carries the most weight. If you have little time, spend it on verificat
 
 | Resource | URL |
 |---|---|
-| Official exam guide (PDF) | [Claude Certified Associate – Foundations Exam Guide](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf) |
+| Official exam guide (PDF) | [Claude Certified Associate – Foundations Exam Guide](https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1798161305/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf) |
 | Projects | https://support.claude.com/en/articles/9517075-what-are-projects |
 | RAG for Projects | https://support.claude.com/en/articles/11473015-retrieval-augmented-generation-rag-for-projects |
 | Personalization (profile instructions) | https://support.claude.com/en/articles/10185728-use-claude-s-personalization-features |

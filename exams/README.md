@@ -35,7 +35,8 @@ You can [practice in the browser](https://claude-guides.com/practice/): pick an 
 - One best answer per question. Each option has an explanation, and each question links the documentation section it is based on.
 - Questions per domain follow the blueprint weights, rounded to whole questions. Each correct letter (A–D) is used about equally.
 - Status `ai-checked` means AI review only; a human review is still to come. Questions marked `volatile` depend on prices, limits or model support that change, so check their sources.
-- CCAR-F and CCDV-P blueprints are dated November 2026 only; their `version` field uses `2026-11-01`. The other three are dated December 7, 2026.
+- The CCDV-P guide (version 1.0) is dated November 2026 only, so its `version` field uses `2026-11-01`. The CCAR-F guide (version 1.2) is dated December 2026 only; its `version` field uses `2026-12-09`, the date of the PDF. The other three guides (version 1.1) are dated December 7, 2026.
+- All five guides were re-issued at new addresses in December 2026. Checked on December 25, 2026: the only change in each is the accommodations address, so no question changed.
 
 ## Files
 

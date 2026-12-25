@@ -2,7 +2,7 @@
 
 Experienced engineers who answer for the reliability, quality, cost and safety of live Claude systems, and who direct fleets of coding agents doing engineering work under their supervision.
 
-**[▶ Practice CCDV-P online](https://claude-guides.com/practice/#/ccdv-p)** · [Exam page and study plan](https://claude-guides.com/exams/ccdv-p/) · [Practice questions on GitHub](practice.en.md) (50) · [Question bank (JSON)](questions.en.json) · [Official exam guide (PDF)](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794947325/Claude_Certified_Developer-Professional_Exam_Guide.pdf) · [Official sample questions](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794947325/Claude_Certified_Developer-Professional_Exam_Guide.pdf#page=9) · [All exams](../README.md)
+**[▶ Practice CCDV-P online](https://claude-guides.com/practice/#/ccdv-p)** · [Exam page and study plan](https://claude-guides.com/exams/ccdv-p/) · [Practice questions on GitHub](practice.en.md) (50) · [Question bank (JSON)](questions.en.json) · [Official exam guide (PDF)](https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1798161300/Claude_Certified_Developer-Professional_Exam_Guide.pdf) · [Official sample questions](https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1798161300/Claude_Certified_Developer-Professional_Exam_Guide.pdf#page=9) · [All exams](../README.md)
 
 ## Exam format
 
@@ -19,6 +19,10 @@ From the official exam guide (blueprint of November 2026). Check the guide befor
 | Fee | $175 USD |
 | Validity | 12 months |
 | Prerequisites | None. CCDV-F is recommended preparation. |
+
+## What changed in this guide
+
+Checked on December 25, 2026: Anthropic re-issued this guide as a new PDF at a new address, under the same file name. Compared with the file linked here before, the only change is the accommodations link, which now goes to [Pearson VUE's accommodations page for Anthropic exams](https://www.pearsonvue.com/us/en/test-takers/accommodations/pearson_approve.anthropic.html) instead of the general Pearson VUE accommodations page. The version, effective date, format, domains, weights, objectives and sample questions are the same, so the practice questions did not change.
 
 ## Domains
 

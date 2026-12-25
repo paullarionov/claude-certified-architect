@@ -2,7 +2,7 @@
 
 Developers who integrate Claude through the Messages API and SDKs, build agents with the Claude Agent SDK, use Claude Code on real codebases, write tools and MCP servers, pick models for cost and latency, debug failures and build securely.
 
-**[▶ Practice CCDV-F online](https://claude-guides.com/practice/#/ccdv-f)** · [Exam page and study plan](https://claude-guides.com/exams/ccdv-f/) · [Practice questions on GitHub](practice.en.md) (50) · [Question bank (JSON)](questions.en.json) · [Official exam guide (PDF)](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf) · [Official sample questions](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf#page=9) · [All exams](../README.md)
+**[▶ Practice CCDV-F online](https://claude-guides.com/practice/#/ccdv-f)** · [Exam page and study plan](https://claude-guides.com/exams/ccdv-f/) · [Practice questions on GitHub](practice.en.md) (50) · [Question bank (JSON)](questions.en.json) · [Official exam guide (PDF)](https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1798161303/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf) · [Official sample questions](https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1798161303/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf#page=9) · [All exams](../README.md)
 
 **Study guide:** [CCDV-F study guide in English](guide.en.md)
 
@@ -21,6 +21,10 @@ From the official exam guide (blueprint of December 7, 2026). Check the guide be
 | Fee | $125 USD |
 | Validity | 12 months |
 | Prerequisites | None. |
+
+## What changed in this guide
+
+Checked on December 25, 2026: Anthropic re-issued this guide as a new PDF at a new address, under the same file name. Compared with the file linked here before, the only change is the accommodations link, which now goes to [Pearson VUE's accommodations page for Anthropic exams](https://www.pearsonvue.com/us/en/test-takers/accommodations/pearson_approve.anthropic.html) instead of the general Pearson VUE accommodations page. The version, effective date, format, domains, weights, objectives and sample questions are the same, so the practice questions did not change.
 
 ## Domains
 

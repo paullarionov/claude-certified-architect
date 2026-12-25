@@ -67,7 +67,7 @@ Domains 1, 2 and 6 make up more than half the exam.
 
 | Resource | URL |
 |---|---|
-| Official exam guide (PDF) | [Claude Certified Developer – Foundations Exam Guide](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf) |
+| Official exam guide (PDF) | [Claude Certified Developer – Foundations Exam Guide](https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1798161303/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf) |
 | Models overview | https://platform.claude.com/docs/en/models/overview |
 | Choosing a model | https://platform.claude.com/docs/en/about-claude/models/choosing-a-model |
 | Messages | https://platform.claude.com/docs/en/build-with-claude/working-with-messages |

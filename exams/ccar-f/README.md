@@ -2,7 +2,7 @@
 
 Solution architects who design and ship production applications with Claude: agentic systems on the Claude Agent SDK, Claude Code in team and CI/CD workflows, MCP integrations, structured extraction and the trade-offs between them.
 
-**[▶ Practice CCAR-F online](https://claude-guides.com/practice/#/ccar-f)** · [Exam page and study plan](https://claude-guides.com/exams/ccar-f/) · [Practice questions on GitHub](practice.en.md) (60) · [Question bank (JSON)](questions.en.json) · [Official exam guide (PDF)](https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1796944047/Claude+Certified+Architect+-+Foundations+Exam+Guide+%28v1.2%29.pdf) · [Official sample questions](https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1796944047/Claude+Certified+Architect+-+Foundations+Exam+Guide+%28v1.2%29.pdf#page=28) · [All exams](../README.md)
+**[▶ Practice CCAR-F online](https://claude-guides.com/practice/#/ccar-f)** · [Exam page and study plan](https://claude-guides.com/exams/ccar-f/) · [Practice questions on GitHub](practice.en.md) (60) · [Question bank (JSON)](questions.en.json) · [Official exam guide (PDF)](https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1798161298/Claude_Certified_Architect_-_Foundations_Exam_Guide_v1.2.pdf) · [Official sample questions](https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1798161298/Claude_Certified_Architect_-_Foundations_Exam_Guide_v1.2.pdf#page=28) · [All exams](../README.md)
 
 The repository's [study guide](../../guide_en.md) covers this exam in 18 languages (see the [main page](../../README.md#study-guide)).
 
@@ -21,6 +21,10 @@ From the official exam guide (version 1.2, effective December 2026). Check the g
 | Fee | $125 USD |
 | Validity | 12 months |
 | Prerequisites | None. |
+
+## What changed in this guide
+
+Checked on December 25, 2026: Anthropic re-issued version 1.2 as a new PDF at a new address. Compared with the version 1.2 file linked here before, the only change is the printed accommodations address, which now spells out [Pearson VUE's accommodations page for Anthropic exams](https://www.pearsonvue.com/us/en/test-takers/accommodations/pearson_approve.anthropic.html), the page the link already pointed to. The format, domains, weights, scenarios, task statements and sample questions are the same, so the practice questions did not change. The changes from version 1.1 to 1.2 are listed in the next section.
 
 ## What changed in exam guide 1.2
 
